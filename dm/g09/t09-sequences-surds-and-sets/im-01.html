@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Media 1 - Pattern 100</title>
+    <style>
+        :root { --primary: #1a365d; --secondary: #2b6cb0; --accent: #ebf8ff; --success: #38a169; --danger: #e53e3e; --warn: #dd6b20; --bg-color: #f7fafc; --border-color: #e2e8f0; }
+        * { box-sizing: border-box; }
+        html { font-size: 16px; }
+        body.proj { font-size: 1.3rem; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-color); color: #2d3748; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: var(--primary); color: white; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 10; }
+        header h1 { margin: 0; font-size: 1.4em; }
+        .hdr-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .badge { background: var(--secondary); padding: 5px 10px; border-radius: 5px; font-size: 0.85em; }
+        .hdr-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 5px; padding: 6px 10px; font-size: 0.85em; cursor: pointer; font-family: inherit; }
+        .hdr-btn:hover, .hdr-btn.on { background: rgba(255,255,255,0.28); }
+        .tabs { display: flex; background: #2d3748; padding: 0 16px; overflow-x: auto; }
+        .tab-btn { background: none; border: none; color: #a0aec0; padding: 14px; font-size: 1.02em; cursor: pointer; font-weight: bold; border-bottom: 4px solid transparent; white-space: nowrap; font-family: inherit; }
+        .tab-btn:hover { color: white; }
+        .tab-btn.active { color: white; border-bottom-color: #63b3ed; }
+        .main-content { flex: 1; padding: 22px; display: flex; flex-direction: column; align-items: center; }
+        .section-container { display: none; width: 100%; max-width: 1200px; animation: fadeIn 0.4s ease-in-out; }
+        .section-container.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .module { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .module h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 1.35em; }
+        .lv { font-size: 0.62em; padding: 3px 9px; border-radius: 12px; color: #fff; font-weight: bold; }
+        .lv.core { background: var(--success); } .lv.ext { background: #3182ce; } .lv.chal { background: #805ad5; }
+        .prompt { font-size: 1.15em; margin: 4px 0 12px; }
+        .stage { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; justify-content: center; background: #edf2f7; border-radius: 8px; padding: 16px; min-height: 120px; }
+        .pcard { background: #fff; border: 2px solid #cbd5e0; border-radius: 8px; padding: 10px 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .pcard.new { animation: fadeIn 0.4s; }
+        .pcard .pname { font-weight: bold; color: var(--primary); }
+        .pcard svg { display: block; }
+        .count-btn { background: var(--accent); border: 2px dashed var(--secondary); color: var(--secondary); border-radius: 6px; padding: 4px 12px; font-size: 1em; font-weight: bold; cursor: pointer; font-family: inherit; min-width: 90px; }
+        .count-btn.shown { border-style: solid; background: #fff; color: var(--primary); cursor: default; }
+        .ghost-card { border: 2px dashed #a0aec0; border-radius: 8px; padding: 10px 18px; color: #718096; font-weight: bold; align-self: stretch; display: flex; align-items: center; }
+        .controls-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+        button.action-btn { background: var(--secondary); color: white; border: none; padding: 10px 18px; border-radius: 6px; font-size: 1.02em; font-weight: bold; cursor: pointer; font-family: inherit; }
+        button.action-btn:hover { background: var(--primary); }
+        button.action-btn.alt { background: var(--warn); }
+        button.action-btn.ghost { background: #718096; }
+        button.action-btn:disabled { background: #a0aec0; cursor: not-allowed; }
+        .step-box { background: #f7fafc; border-left: 5px solid var(--secondary); padding: 14px 16px; border-radius: 5px; margin-top: 16px; }
+        .step-box h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.12em; }
+        .step-box.locked { opacity: 0.45; pointer-events: none; }
+        .big-q { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .big-num { font-size: 2.6em; font-weight: bold; color: var(--primary); min-width: 140px; text-align: center; background: #fff; border: 3px solid var(--secondary); border-radius: 10px; padding: 4px 18px; }
+        .big-num.hidden { color: #a0aec0; border-style: dashed; }
+        input.txt { padding: 9px 10px; font-size: 1.05em; border: 2px solid #cbd5e0; border-radius: 6px; font-family: inherit; }
+        input.txt:focus { outline: none; border-color: var(--secondary); }
+        input.num { width: 130px; }
+        input.rule { width: 220px; font-family: Consolas, 'Courier New', monospace; }
+        .rule-line { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 1.1em; }
+        .fb { margin-top: 10px; font-weight: bold; min-height: 1.4em; }
+        .fb.ok { color: var(--success); } .fb.bad { color: var(--danger); } .fb.info { color: var(--primary); }
+        .note { margin-top: 8px; color: #4a5568; }
+        .note.trap { background: #fffaf0; border-left: 4px solid var(--warn); padding: 6px 10px; border-radius: 4px; color: #7b341e; }
+        .tblwrap { overflow-x: auto; margin-top: 10px; }
+        table.vals { border-collapse: collapse; background: white; min-width: 100%; }
+        table.vals th, table.vals td { border: 1px solid #cbd5e0; padding: 7px 12px; text-align: center; white-space: nowrap; }
+        table.vals th { background: var(--accent); color: var(--primary); }
+        table.vals th.l { text-align: left; }
+        td.m { background: #f0fff4; color: #276749; font-weight: bold; }
+        td.x { background: #fff5f5; color: #c53030; font-weight: bold; }
+        .explain { margin-top: 10px; background: #fff; border: 2px solid var(--success); border-radius: 8px; padding: 10px 14px; display: none; }
+        .explain.show { display: block; animation: fadeIn 0.4s; }
+        .explain b { color: var(--primary); }
+        .kbd { font-size: 0.85em; color: #718096; margin-top: 14px; text-align: center; }
+        kbd { background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 3px; padding: 0 5px; font-family: inherit; }
+        @media (max-width: 600px) {
+            header { padding: 10px 14px; } header h1 { font-size: 1.15em; }
+            .main-content { padding: 12px 8px; }
+            .module { padding: 14px 12px; }
+            .big-num { font-size: 2em; min-width: 110px; }
+            input.rule { width: 100%; }
+            .kbd { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔢 Interactive Media 1: Pattern 100</h1>
+        <div class="hdr-tools">
+            <span class="badge">Meeting 1 · Sequences</span>
+            <button class="hdr-btn" id="projBtn" type="button" title="Bigger text for the projector">🔍 Projector size</button>
+            <button class="hdr-btn" id="fsBtn" type="button" title="Full screen">⛶ Full screen</button>
+        </div>
+    </header>
+    <div class="tabs" id="tabs"></div>
+    <div class="main-content" id="panels"></div>
+
+    <script>
+    /* =====================================================================
+       EDIT HERE: the three patterns.
+       - level : 'core' (🟢), 'ext' (🔵). ruleLevel lets the rule step carry
+                 its own tag (e.g. 'chal' = challenge).
+       - show  : how many patterns are revealed one by one before predicting.
+       - draw  : which picture to draw ('sticks' | 'tiles' | 'dots'). The
+                 count for every pattern (and for pattern 100) is counted
+                 from the drawing itself, never typed in.
+       - trap  : a common wrong prediction, shown after the reveal.
+       ===================================================================== */
+    const PATTERNS = [
+        {
+            tab: 'A. Matchsticks', title: 'Matchstick squares', level: 'core',
+            draw: 'sticks', unit: 'matchsticks', show: 4,
+            rule: '3n + 1',
+            explain: 'The first square needs 1 extra stick on the left; every square then adds 3 more. Pattern n has <b>3n + 1</b> matchsticks, so Pattern 100 has 3 × 100 + 1 = <b>301</b>.',
+            trap: 'Common guess: 4 × 100 = 400. But neighbouring squares share a stick, so each new square only adds 3.'
+        },
+        {
+            tab: 'B. Square tiles', title: 'Rectangles of square tiles', level: 'ext',
+            draw: 'tiles', unit: 'tiles', show: 4,
+            rule: 'n^2 + n',
+            explain: 'Pattern n is a rectangle with n rows of (n + 1) tiles. So it has n(n + 1) = <b>n² + n</b> tiles, and Pattern 100 has 100 × 101 = <b>10 100</b>. The differences 4, 6, 8, … are not constant, but the second difference (2) is: the rule is quadratic.',
+            trap: 'Common guess: use the first difference only, e.g. 2 + 4 × 99. The differences keep growing, so a linear rule cannot work.'
+        },
+        {
+            tab: 'C. Triangle dots', title: 'Triangle numbers', level: 'core', ruleLevel: 'chal',
+            draw: 'dots', unit: 'dots', show: 4,
+            rule: 'n(n + 1)/2',
+            explain: 'Row k has k dots, so Pattern 100 has 1 + 2 + … + 100 dots. Two copies of the triangle fit together into an n by (n + 1) rectangle, so Pattern n has <b>n(n + 1)/2</b> dots and Pattern 100 has 100 × 101 ÷ 2 = <b>5050</b>.',
+            trap: 'Common guess: 100 × 100 = 10 000. That is a full square; the triangle is only about half of it.'
+        }
+    ];
+    const BIG_N = 100;                  // the "far" pattern the class predicts
+    const CHECK_NS = [1, 2, 3, 4, 5];   // values of n used to check a rule (plus BIG_N)
+    /* ===================================================================== */
+
+    /* ---------- builders: list every object in pattern n ----------------- */
+    const BUILD = {
+        // n squares in a row; each stick is a unique edge, shared edges count once
+        sticks(n) {
+            const set = new Map();
+            const add = (x1, y1, x2, y2) => set.set([x1, y1, x2, y2].join(','), { k: 'stick', x1, y1, x2, y2 });
+            for (let i = 0; i < n; i++) {
+                add(i, 0, i + 1, 0); add(i, 1, i + 1, 1);
+                add(i, 0, i, 1); add(i + 1, 0, i + 1, 1);
+            }
+            return { items: [...set.values()], w: n, h: 1 };
+        },
+        // n rows by (n + 1) columns of unit tiles
+        tiles(n) {
+            const items = [];
+            for (let r = 0; r < n; r++) for (let c = 0; c <= n; c++) items.push({ k: 'tile', x: c, y: r });
+            return { items, w: n + 1, h: n };
+        },
+        // row k (1..n) has k dots
+        dots(n) {
+            const items = [];
+            for (let r = 1; r <= n; r++) for (let c = 0; c < r; c++) items.push({ k: 'dot', x: (n - r) / 2 + c + 0.5, y: (r - 0.5) * 0.9 });
+            return { items, w: n, h: n * 0.9 };
+        }
+    };
+    function countOf(draw, n) { return BUILD[draw](n).items.length; }
+
+    function svgOf(draw, n, unit) {
+        const b = BUILD[draw](n), pad = 0.35;
+        const W = (b.w + 2 * pad) * unit, H = (b.h + 2 * pad) * unit;
+        const X = v => ((v + pad) * unit).toFixed(1);
+        let g = '';
+        b.items.forEach(it => {
+            if (it.k === 'stick') {
+                g += `<line x1="${X(it.x1)}" y1="${X(it.y1)}" x2="${X(it.x2)}" y2="${X(it.y2)}" stroke="#d69e2e" stroke-width="${Math.max(3, unit * 0.09)}" stroke-linecap="round"/>`;
+                g += `<circle cx="${X(it.x2)}" cy="${X(it.y2)}" r="${Math.max(3, unit * 0.075)}" fill="#c53030"/>`;
+            } else if (it.k === 'tile') {
+                g += `<rect x="${X(it.x + 0.04)}" y="${X(it.y + 0.04)}" width="${(unit * 0.92).toFixed(1)}" height="${(unit * 0.92).toFixed(1)}" rx="${unit * 0.1}" fill="#90cdf4" stroke="#2b6cb0" stroke-width="2"/>`;
+            } else {
+                g += `<circle cx="${X(it.x)}" cy="${X(it.y)}" r="${(unit * 0.3).toFixed(1)}" fill="#805ad5"/>`;
+            }
+        });
+        return `<svg width="${W.toFixed(0)}" height="${H.toFixed(0)}" viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" role="img" aria-label="Pattern ${n}">${g}</svg>`;
+    }
+
+    /* ---------- tiny safe parser for rules in n (no eval) ----------------
+       Accepts 3n+1, 3*n + 1, n^2+n, n²+n, n(n+1)/2, (n^2+n)/2, 2n×3 …     */
+    function parseRule(src) {
+        let s = String(src || '').trim();
+        if (s.includes('=')) s = s.slice(s.lastIndexOf('=') + 1);
+        s = s.toLowerCase().replace(/\s+/g, '')
+            .replace(/[×·∙]/g, '*').replace(/÷/g, '/').replace(/[−–—]/g, '-')
+            .replace(/²/g, '^2').replace(/³/g, '^3').replace(/,/g, '.');
+        if (!s) throw new Error('Type a rule first, e.g. 5n + 2.');
+        const bad = s.replace(/[0-9n.+\-*/^()]/g, '');
+        if (bad) throw new Error(/[a-z]/.test(bad) ? 'Use the letter n for the pattern number.' : 'Unexpected symbol: ' + bad[0]);
+        const toks = s.match(/\d+(\.\d+)?|n|[+\-*/^()]/g) || [];
+        let i = 0;
+        const peek = () => toks[i], next = () => toks[i++];
+        function expr() { let f = term(); while (peek() === '+' || peek() === '-') { const op = next(), a = f, b = term(); f = op === '+' ? (n => a(n) + b(n)) : (n => a(n) - b(n)); } return f; }
+        function term() {
+            let f = unary();
+            for (;;) {
+                const t = peek();
+                if (t === '*' || t === '/') { next(); const a = f, b = unary(); f = t === '*' ? (n => a(n) * b(n)) : (n => a(n) / b(n)); }
+                else if (t === 'n' || t === '(' || (t && /^\d/.test(t))) { const a = f, b = power(); f = n => a(n) * b(n); }  // implicit ×
+                else return f;
+            }
+        }
+        function unary() { if (peek() === '-') { next(); const a = unary(); return n => -a(n); } if (peek() === '+') { next(); return unary(); } return power(); }
+        function power() { const b = primary(); if (peek() === '^') { next(); const e = unary(); return n => Math.pow(b(n), e(n)); } return b; }
+        function primary() {
+            const t = next();
+            if (t === undefined) throw new Error('The rule ends too early.');
+            if (t === 'n') return n => n;
+            if (/^\d/.test(t)) { const v = parseFloat(t); return () => v; }
+            if (t === '(') { const f = expr(); if (next() !== ')') throw new Error('A bracket is not closed.'); return f; }
+            throw new Error('Unexpected "' + t + '".');
+        }
+        const f = expr();
+        if (i < toks.length) throw new Error('Unexpected "' + toks[i] + '".');
+        return f;
+    }
+    const same = (a, b) => Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(b));
+    const diffs = a => a.slice(1).map((v, i) => v - a[i]);
+    const fmt = v => Number.isFinite(v) ? (Number.isInteger(+v.toFixed(9)) ? (Math.abs(v) >= 10000 ? Math.round(v).toLocaleString('en-US').replace(/,/g, ' ') : String(Math.round(v))) : (+v.toFixed(3)).toString()) : '—';
+
+    /* ---------- self-check: every printed rule must match its drawing ---- */
+    PATTERNS.forEach(p => {
+        const f = parseRule(p.rule);
+        [1, 2, 3, 4, 5, 6, BIG_N].forEach(n => {
+            if (!same(f(n), countOf(p.draw, n))) console.error('Pattern "' + p.title + '": rule ' + p.rule + ' does not match the drawing at n = ' + n);
+        });
+    });
+
+    /* ---------- page ------------------------------------------------------ */
+    const lvTag = l => l === 'ext' ? '<span class="lv ext">🔵 Extended</span>' : l === 'chal' ? '<span class="lv chal">⭐ Challenge</span>' : '<span class="lv core">🟢 Core</span>';
+    const S = PATTERNS.map(() => ({ shown: 0, revealed: false }));
+    let active = 0;
+
+    document.getElementById('tabs').innerHTML = PATTERNS.map((p, i) => `<button class="tab-btn${i ? '' : ' active'}" type="button" data-i="${i}">${p.tab}</button>`).join('');
+    document.getElementById('panels').innerHTML = PATTERNS.map((p, i) => `
+        <div class="section-container${i ? '' : ' active'}" id="sec${i}">
+          <div class="module">
+            <h2>${p.title} ${lvTag(p.level)}</h2>
+            <p class="prompt">How many <b>${p.unit}</b> are in each pattern?</p>
+            <div class="stage" id="stage${i}"></div>
+            <div class="controls-row">
+              <button class="action-btn" type="button" id="next${i}">Show next pattern ▶</button>
+              <button class="action-btn ghost" type="button" id="reset${i}">↺ Start again</button>
+            </div>
+
+            <div class="step-box locked" id="pred${i}">
+              <h3>1 · Predict: how many ${p.unit} are in Pattern ${BIG_N}?</h3>
+              <div class="big-q">
+                <div class="big-num hidden" id="bignum${i}">?</div>
+                <div>
+                  <label>Class prediction (optional): <input class="txt num" id="guess${i}" inputmode="numeric" autocomplete="off"></label>
+                  <div class="controls-row"><button class="action-btn alt" type="button" id="reveal${i}">Reveal Pattern ${BIG_N}</button></div>
+                </div>
+              </div>
+              <div class="fb" id="predfb${i}"></div>
+              <div class="note trap" id="trap${i}" hidden>${p.trap}</div>
+            </div>
+
+            <div class="step-box locked" id="rulebox${i}">
+              <h3>2 · Find the rule ${p.ruleLevel ? lvTag(p.ruleLevel) : ''}</h3>
+              <div class="rule-line">
+                <span>Pattern <i>n</i> has</span>
+                <input class="txt rule" id="rule${i}" placeholder="e.g. 5n + 2" autocomplete="off" autocapitalize="off" spellcheck="false">
+                <span>${p.unit}.</span>
+                <button class="action-btn" type="button" id="check${i}">Check</button>
+              </div>
+              <div class="note">Type <code>^</code> for a power (<code>n^2</code>). Brackets are fine: <code>n(n+1)</code>.</div>
+              <div class="tblwrap" id="tbl${i}"></div>
+              <div class="fb" id="rulefb${i}"></div>
+              <div class="controls-row"><button class="action-btn ghost" type="button" id="showrule${i}">Show the rule</button></div>
+              <div class="explain" id="explain${i}">${p.explain}</div>
+            </div>
+          </div>
+          <div class="kbd">Keys: <kbd>→</kbd> or <kbd>N</kbd> next pattern · <kbd>R</kbd> reveal Pattern ${BIG_N} · <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> switch pattern · <kbd>F</kbd> full screen</div>
+        </div>`).join('');
+
+    function unitPx(i) {
+        // one scale for all cards in a pattern, so they grow visibly
+        const p = PATTERNS[i], stage = document.getElementById('stage' + i);
+        const avail = Math.max(260, (stage.clientWidth || 900) - 34);
+        const CARD = 44;                                                   // card padding + border + gap, in px
+        const ws = [], hs = [];
+        for (let n = 1; n <= p.show; n++) { const b = BUILD[p.draw](n); ws.push(b.w + 0.7); hs.push(b.h + 0.7); }
+        const phone = window.innerWidth < 600;
+        // projector: all patterns plus the "Pattern 100?" card in one row; phone: the two widest side by side
+        const rowW = phone ? ws.slice(-2).reduce((a, b) => a + b, 0) : ws.reduce((a, b) => a + b, 0);
+        const cards = phone ? 2 : p.show + 1;
+        const byWidth = (avail - cards * CARD - (phone ? 0 : 150)) / rowW;
+        const byHeight = (phone ? 0.45 : 0.4) * window.innerHeight / Math.max(...hs);
+        const cap = document.body.classList.contains('proj') ? 80 : 56;
+        return Math.max(10, Math.min(cap, byWidth, byHeight));
+    }
+
+    function renderStage(i) {
+        const p = PATTERNS[i], st = S[i], stage = document.getElementById('stage' + i), u = unitPx(i);
+        let h = '';
+        const fresh = st.lastAdded; st.lastAdded = 0;
+        for (let n = 1; n <= st.shown; n++) {
+            const shownCount = stage.querySelector(`[data-n="${n}"].shown`);
+            h += `<div class="pcard${n === fresh ? ' new' : ''}"><span class="pname">Pattern ${n}</span>${svgOf(p.draw, n, u)}
+                  <button class="count-btn${shownCount ? ' shown' : ''}" type="button" data-n="${n}">${shownCount ? countOf(p.draw, n) + ' ' + p.unit : 'Count?'}</button></div>`;
+        }
+        if (st.shown < p.show) h += `<div class="ghost-card">Pattern ${st.shown + 1} …</div>`;
+        else h += `<div class="ghost-card">… Pattern ${BIG_N}?</div>`;
+        stage.innerHTML = h;
+        document.getElementById('next' + i).disabled = st.shown >= p.show;
+        document.getElementById('pred' + i).classList.toggle('locked', st.shown < p.show);
+        document.getElementById('rulebox' + i).classList.toggle('locked', !st.revealed);
+    }
+
+    function nextPattern(i) { const p = PATTERNS[i]; if (S[i].shown < p.show) { S[i].shown++; S[i].lastAdded = S[i].shown; renderStage(i); } }
+
+    function reveal(i) {
+        const p = PATTERNS[i];
+        if (S[i].shown < p.show) return;
+        const v = countOf(p.draw, BIG_N), el = document.getElementById('bignum' + i);
+        el.textContent = fmt(v); el.classList.remove('hidden');
+        const g = document.getElementById('guess' + i).value.replace(/[\s,]/g, ''), fb = document.getElementById('predfb' + i);
+        if (g && !isNaN(+g)) {
+            const d = +g - v;
+            fb.className = 'fb ' + (d === 0 ? 'ok' : 'bad');
+            fb.textContent = d === 0 ? `✓ The class predicted ${fmt(+g)}. Exactly right!` : `The class predicted ${fmt(+g)}: that is ${fmt(Math.abs(d))} too ${d > 0 ? 'many' : 'few'}.`;
+        } else { fb.className = 'fb info'; fb.textContent = `Pattern ${BIG_N} has ${fmt(v)} ${p.unit}. Can you find a rule that gives this?`; }
+        document.getElementById('trap' + i).hidden = false;
+        S[i].revealed = true; renderStage(i);
+    }
+
+    function checkRule(i) {
+        const p = PATTERNS[i], fb = document.getElementById('rulefb' + i), tbl = document.getElementById('tbl' + i);
+        let f;
+        try { f = parseRule(document.getElementById('rule' + i).value); }
+        catch (e) { fb.className = 'fb bad'; fb.textContent = e.message; tbl.innerHTML = ''; return; }
+        const ns = CHECK_NS.concat([BIG_N]);
+        const act = ns.map(n => countOf(p.draw, n)), got = ns.map(n => f(n));
+        const ok = ns.map((n, k) => same(got[k], act[k]));
+        tbl.innerHTML = `<table class="vals"><tr><th class="l">Pattern n</th>${ns.map(n => `<th>${n}</th>`).join('')}</tr>
+            <tr><th class="l">Actual ${p.unit}</th>${act.map(v => `<td>${fmt(v)}</td>`).join('')}</tr>
+            <tr><th class="l">Your rule</th>${got.map((v, k) => `<td class="${ok[k] ? 'm' : 'x'}">${fmt(v)} ${ok[k] ? '✓' : '✗'}</td>`).join('')}</tr></table>`;
+        if (ok.every(Boolean)) { fb.className = 'fb ok'; fb.textContent = `✓ Your rule works for every pattern, including Pattern ${BIG_N}!`; return; }
+        fb.className = 'fb bad';
+        const a = act.slice(0, CHECK_NS.length), g = got.slice(0, CHECK_NS.length);
+        const da = diffs(a), dg = diffs(g), d2a = diffs(da), d2g = diffs(dg);
+        const constA = da.every(v => same(v, da[0])), constG = dg.every(v => same(v, dg[0]));
+        if (ok.slice(0, CHECK_NS.length).every(Boolean)) fb.textContent = `It works for Patterns 1–${CHECK_NS.length} but not for Pattern ${BIG_N}. Check your rule again.`;
+        else if (da.every((v, k) => same(v, dg[k]))) fb.textContent = `Your rule grows by the right amount each time, but it starts at the wrong value. Fix the number you add or subtract.`;
+        else if (constA && constG) fb.textContent = `Your rule goes up by ${fmt(dg[0])} each time, but the pattern goes up by ${fmt(da[0])}.`;
+        else if (!constA && constG) fb.textContent = `Your rule goes up by the same amount each time, but this pattern does not (differences ${da.map(fmt).join(', ')}). Look at the second difference.`;
+        else if (!constA && d2a.every(v => same(v, d2a[0])) && d2g.every(v => same(v, d2g[0])) && !same(d2a[0], d2g[0])) fb.textContent = `Your second difference is ${fmt(d2g[0])}, but the pattern's is ${fmt(d2a[0])}. The number in front of n² is half the second difference.`;
+        else fb.textContent = 'Not yet. Compare your values with the actual counts in the table.';
+    }
+
+    function resetPattern(i) {
+        S[i] = { shown: 0, revealed: false };
+        ['guess', 'rule'].forEach(k => document.getElementById(k + i).value = '');
+        ['predfb', 'rulefb', 'tbl'].forEach(k => { const e = document.getElementById(k + i); e.textContent = ''; e.innerHTML = ''; });
+        const bn = document.getElementById('bignum' + i); bn.textContent = '?'; bn.classList.add('hidden');
+        document.getElementById('trap' + i).hidden = true;
+        document.getElementById('explain' + i).classList.remove('show');
+        document.getElementById('stage' + i).innerHTML = '';
+        renderStage(i);
+    }
+
+    function openTab(i) {
+        active = i;
+        document.querySelectorAll('.tab-btn').forEach((b, k) => b.classList.toggle('active', k === i));
+        document.querySelectorAll('.section-container').forEach((s, k) => s.classList.toggle('active', k === i));
+        renderStage(i);
+    }
+
+    document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('.tab-btn'); if (b) openTab(+b.dataset.i); });
+    PATTERNS.forEach((p, i) => {
+        document.getElementById('next' + i).onclick = () => nextPattern(i);
+        document.getElementById('reset' + i).onclick = () => resetPattern(i);
+        document.getElementById('reveal' + i).onclick = () => reveal(i);
+        document.getElementById('check' + i).onclick = () => checkRule(i);
+        document.getElementById('showrule' + i).onclick = () => document.getElementById('explain' + i).classList.add('show');
+        document.getElementById('rule' + i).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); checkRule(i); } });
+        document.getElementById('guess' + i).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); reveal(i); } });
+        document.getElementById('stage' + i).addEventListener('click', e => {
+            const b = e.target.closest('.count-btn');
+            if (b && !b.classList.contains('shown')) { b.classList.add('shown'); b.textContent = countOf(p.draw, +b.dataset.n) + ' ' + p.unit; }
+        });
+        renderStage(i);
+    });
+
+    /* ---------- projector size, full screen, keyboard -------------------- */
+    const projBtn = document.getElementById('projBtn');
+    function setProj(on) { document.body.classList.toggle('proj', on); projBtn.classList.toggle('on', on); renderStage(active); }
+    projBtn.onclick = () => setProj(!document.body.classList.contains('proj'));
+    if (window.innerWidth >= 1280 && window.innerHeight >= 700) setProj(true);
+
+    function fullScreen() {
+        const d = document;
+        if (d.fullscreenElement) { d.exitFullscreen(); return; }
+        if (d.fullscreenEnabled && d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => window.open(location.href, '_blank'));
+        else window.open(location.href, '_blank');   // inside the kit frame: open on its own, then press F again
+    }
+    document.getElementById('fsBtn').onclick = fullScreen;
+
+    document.addEventListener('keydown', e => {
+        if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === 'ArrowRight' || e.key === 'n' || e.key === 'N') { e.preventDefault(); nextPattern(active); }
+        else if (e.key === 'r' || e.key === 'R') reveal(active);
+        else if (e.key === 'f' || e.key === 'F') fullScreen();
+        else if (/^[1-9]$/.test(e.key) && +e.key <= PATTERNS.length) openTab(+e.key - 1);
+    });
+    let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => renderStage(active), 150); });
+    </script>
+</body>
+</html>

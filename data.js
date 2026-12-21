@@ -248,6 +248,22 @@ const LEARNING_KIT_DATA = {
             },
           },
         },
+        {
+          id: 9,
+          slug: "t09-sequences-surds-and-sets",
+          title: "Sequences, Surds and Sets",
+          sections: {
+            lp: { label: "Lesson Plan", files: [{ file: "lp.html", title: "Chapter 9 Guide" }] },
+            im: {
+              label: "Interactive Media",
+              files: [
+                { index: 1, file: "im-01.html", title: "Interactive Media 1 Pattern 100 (Meeting 1)" },
+                { index: 2, file: "im-02.html", title: "Interactive Media 2 True or False: Surds (Meeting 3)" },
+                { index: 3, file: "im-03.html", title: "Interactive Media 3 Shade the Venn (Meeting 5)" },
+              ],
+            },
+          },
+        },
       ],
     },
     {

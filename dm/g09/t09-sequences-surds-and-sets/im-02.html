@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Media 2 - True or False: Surds</title>
+    <style>
+        :root { --primary: #1a365d; --secondary: #2b6cb0; --accent: #ebf8ff; --success: #38a169; --danger: #e53e3e; --warn: #dd6b20; --bg-color: #f7fafc; --border-color: #e2e8f0; }
+        * { box-sizing: border-box; }
+        body.proj { font-size: 1.3rem; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-color); color: #2d3748; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: var(--primary); color: white; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 1.4em; }
+        .hdr-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .badge { background: var(--secondary); padding: 5px 10px; border-radius: 5px; font-size: 0.85em; }
+        .hdr-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 5px; padding: 6px 10px; font-size: 0.85em; cursor: pointer; font-family: inherit; }
+        .hdr-btn:hover, .hdr-btn.on { background: rgba(255,255,255,0.28); }
+        .main-content { flex: 1; padding: 22px; display: flex; flex-direction: column; align-items: center; }
+        .wrap { width: 100%; max-width: 1100px; }
+        .module { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 20px 24px; margin-bottom: 18px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes pop { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        .dots { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+        .dot { width: 2.1em; height: 2.1em; border-radius: 50%; border: 2px solid #cbd5e0; background: #fff; font-weight: bold; color: #4a5568; cursor: pointer; font-family: inherit; font-size: 0.9em; }
+        .dot.cur { border-color: var(--secondary); color: var(--secondary); box-shadow: 0 0 0 3px var(--accent); }
+        .dot.right { background: var(--success); border-color: var(--success); color: #fff; }
+        .dot.wrong { background: var(--danger); border-color: var(--danger); color: #fff; }
+        .dot.seen { background: #a0aec0; border-color: #a0aec0; color: #fff; }
+
+        .qno { color: #718096; font-weight: bold; text-align: center; }
+        .statement { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; font-size: 3.2em; text-align: center; color: var(--primary); margin: 18px 0 22px; line-height: 1.5; }
+        .statement.anim { animation: fadeIn 0.35s; }
+        .ask { text-align: center; font-size: 1.2em; color: #4a5568; margin-bottom: 14px; }
+
+        /* math typesetting (no external library) */
+        .rad { white-space: nowrap; }
+        .rad .rs { font-size: 1.05em; }
+        .rad .ri { border-top: 0.07em solid currentColor; padding: 0 0.08em; margin-left: -0.05em; }
+        .fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.85em; margin: 0 0.1em; }
+        .fr > span { padding: 0 0.15em; }
+        .fr > span:first-child { border-bottom: 0.06em solid currentColor; }
+        .var { font-style: italic; }
+
+        .votes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; margin: 0 auto; }
+        .vote { border: 3px solid #cbd5e0; background: #fff; border-radius: 12px; padding: 16px 10px 12px; cursor: pointer; font-family: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .vote .lbl { font-size: 2em; font-weight: 800; letter-spacing: 1px; }
+        .vote.t .lbl { color: var(--success); } .vote.f .lbl { color: var(--danger); }
+        .vote.chosen.t { border-color: var(--success); background: #f0fff4; box-shadow: 0 0 0 4px #c6f6d5; }
+        .vote.chosen.f { border-color: var(--danger); background: #fff5f5; box-shadow: 0 0 0 4px #fed7d7; }
+        .tally { display: flex; align-items: center; gap: 6px; font-size: 0.95em; color: #4a5568; }
+        .tally button { width: 1.9em; height: 1.9em; border-radius: 50%; border: 1px solid #cbd5e0; background: #edf2f7; font-weight: bold; cursor: pointer; font-family: inherit; font-size: 1em; }
+        .tally b { min-width: 1.6em; text-align: center; font-size: 1.25em; color: var(--primary); }
+        .hint-line { text-align: center; color: #718096; font-size: 0.9em; margin-top: 8px; }
+
+        .controls-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 18px; }
+        button.action-btn { background: var(--secondary); color: white; border: none; padding: 11px 20px; border-radius: 6px; font-size: 1.05em; font-weight: bold; cursor: pointer; font-family: inherit; }
+        button.action-btn:hover { background: var(--primary); }
+        button.action-btn.alt { background: var(--warn); }
+        button.action-btn.ghost { background: #718096; }
+        button.action-btn:disabled { background: #a0aec0; cursor: not-allowed; }
+
+        .answer { display: none; margin-top: 18px; border-radius: 10px; padding: 14px 18px; }
+        .answer.anim { animation: pop 0.35s; }
+        .answer.show { display: block; }
+        .answer.T { background: #f0fff4; border: 3px solid var(--success); }
+        .answer.F { background: #fff5f5; border: 3px solid var(--danger); }
+        .verdict { font-size: 2em; font-weight: 800; text-align: center; }
+        .answer.T .verdict { color: #276749; } .answer.F .verdict { color: #c53030; }
+        .classres { text-align: center; font-weight: bold; margin-top: 2px; }
+        .numcheck { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px 14px; align-items: center; margin: 12px auto 4px; max-width: 760px; font-size: 1.15em; }
+        .numcheck .side { background: #fff; border: 1px solid #cbd5e0; border-radius: 8px; padding: 8px 12px; text-align: center; }
+        .numcheck .side .ex { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; font-size: 1.15em; color: var(--primary); }
+        .numcheck .side .dec { font-family: Consolas, 'Courier New', monospace; font-weight: bold; }
+        .numcheck .rel { font-size: 2em; font-weight: 800; text-align: center; }
+        .numcheck .rel.eq { color: var(--success); } .numcheck .rel.ne { color: var(--danger); }
+        .with { text-align: center; color: #4a5568; font-size: 0.95em; }
+        .why { text-align: center; margin-top: 10px; font-size: 1.15em; }
+
+        .summary table { width: 100%; border-collapse: collapse; }
+        .summary th, .summary td { border: 1px solid #cbd5e0; padding: 8px 10px; text-align: left; }
+        .summary th { background: var(--accent); color: var(--primary); }
+        .summary td.m { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; font-size: 1.15em; color: var(--primary); }
+        .summary .score { font-size: 1.6em; font-weight: bold; color: var(--primary); text-align: center; margin: 4px 0 14px; }
+        .kbd { font-size: 0.85em; color: #718096; margin-top: 6px; text-align: center; }
+        kbd { background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 3px; padding: 0 5px; font-family: inherit; }
+        @media (max-width: 600px) {
+            header { padding: 10px 14px; } header h1 { font-size: 1.15em; }
+            .main-content { padding: 12px 8px; }
+            .module { padding: 14px 12px; }
+            .statement { font-size: 2.1em; }
+            .vote .lbl { font-size: 1.5em; }
+            .votes { gap: 10px; }
+            .numcheck { grid-template-columns: 1fr; font-size: 1em; }
+            .numcheck .rel { font-size: 1.5em; }
+            .kbd { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>√ Interactive Media 2: True or False? Surds</h1>
+        <div class="hdr-tools">
+            <span class="badge">Meeting 3 · Surds</span>
+            <button class="hdr-btn" id="projBtn" type="button" title="Bigger text for the projector">🔍 Projector size</button>
+            <button class="hdr-btn" id="fsBtn" type="button" title="Full screen">⛶ Full screen</button>
+        </div>
+    </header>
+    <div class="main-content"><div class="wrap" id="app"></div></div>
+
+    <script>
+    /* =====================================================================
+       EDIT HERE: the statements, shown in this order.
+       - show   : how the statement looks. Write √8, √(a+b) for a longer
+                  root, [1/√2] for a stacked fraction, a, b for letters,
+                  × for multiply, ^2 for a square.
+       - answer : true or false.
+       - left / right : the two sides as calculator expressions, used for
+                  the decimal check. Use sqrt(...), *, /, ^ and the letters
+                  given in vals.
+       - vals   : example values for letters, e.g. { a: 9, b: 16 }.
+       - why    : one line shown after the reveal.
+       The page checks itself: a TRUE statement must give equal decimals,
+       a FALSE one must not (otherwise it reports an error in the console).
+       ===================================================================== */
+    const STATEMENTS = [
+        { show: '√8 = 2√2', answer: true,
+          left: 'sqrt(8)', right: '2*sqrt(2)',
+          why: '8 = 4 × 2, so √8 = √4 × √2 = 2√2.' },
+        { show: '√2 + √3 = √5', answer: false,
+          left: 'sqrt(2)+sqrt(3)', right: 'sqrt(5)',
+          why: 'You cannot add the numbers under the root signs. √2 + √3 cannot be simplified.' },
+        { show: '√a × √b = √(ab)', answer: true,
+          left: 'sqrt(a)*sqrt(b)', right: 'sqrt(a*b)', vals: { a: 2, b: 8 },
+          why: 'Roots can be multiplied: multiply the numbers inside. (True for any a, b ≥ 0.)' },
+        { show: '√(a + b) = √a + √b', answer: false,
+          left: 'sqrt(a+b)', right: 'sqrt(a)+sqrt(b)', vals: { a: 9, b: 16 },
+          why: 'The root of a sum is NOT the sum of the roots: √25 = 5, but 3 + 4 = 7.' },
+        { show: '(√5)^2 = 5', answer: true,
+          left: 'sqrt(5)^2', right: '5',
+          why: 'Squaring undoes the square root: √5 × √5 = 5.' },
+        { show: '√12 = 4√3', answer: false,
+          left: 'sqrt(12)', right: '4*sqrt(3)',
+          why: '12 = 4 × 3 and √4 = 2, so √12 = 2√3, not 4√3.' },
+        { show: '3√2 + 5√2 = 8√2', answer: true,
+          left: '3*sqrt(2)+5*sqrt(2)', right: '8*sqrt(2)',
+          why: 'Like surds are added just like like terms: 3x + 5x = 8x, with x = √2.' },
+        { show: '2√3 × 4√3 = 8√3', answer: false,
+          left: '2*sqrt(3)*4*sqrt(3)', right: '8*sqrt(3)',
+          why: '2 × 4 = 8 and √3 × √3 = 3, so the answer is 8 × 3 = 24.' },
+        { show: '[1/√2] = [√2/2]', answer: true,
+          left: '1/sqrt(2)', right: 'sqrt(2)/2',
+          why: 'Rationalise: multiply top and bottom by √2 to get √2 / 2.' }
+    ];
+    const DECIMALS = 6;   // digits shown in the decimal check
+    /* ===================================================================== */
+
+    /* ---------- tiny safe calculator (no eval): + - * / ^ sqrt() letters -- */
+    function calc(src, vals) {
+        const toks = String(src).replace(/\s+/g, '').match(/sqrt|\d+(\.\d+)?|[a-z]|[+\-*/^()]/g) || [];
+        let i = 0;
+        const peek = () => toks[i], next = () => toks[i++];
+        function expr() { let v = term(); while (peek() === '+' || peek() === '-') v = next() === '+' ? v + term() : v - term(); return v; }
+        function term() { let v = unary(); while (peek() === '*' || peek() === '/') v = next() === '*' ? v * unary() : v / unary(); return v; }
+        function unary() { if (peek() === '-') { next(); return -unary(); } return power(); }
+        function power() { const b = primary(); if (peek() === '^') { next(); return Math.pow(b, unary()); } return b; }
+        function primary() {
+            const t = next();
+            if (t === 'sqrt') { if (next() !== '(') throw new Error('sqrt needs ( )'); const v = expr(); if (next() !== ')') throw new Error('missing )'); return Math.sqrt(v); }
+            if (t === '(') { const v = expr(); if (next() !== ')') throw new Error('missing )'); return v; }
+            if (/^\d/.test(t || '')) return parseFloat(t);
+            if (/^[a-z]$/.test(t || '')) { if (!vals || !(t in vals)) throw new Error('no value for ' + t); return vals[t]; }
+            throw new Error('unexpected ' + t);
+        }
+        const v = expr();
+        if (i < toks.length) throw new Error('unexpected ' + toks[i]);
+        return v;
+    }
+    const equal = (x, y) => Math.abs(x - y) < 1e-9 * Math.max(1, Math.abs(x), Math.abs(y));
+
+    /* ---------- typesetting for the "show" strings -------------------------- */
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function typeset(s) {
+        let h = esc(s);
+        h = h.replace(/\[([^\]\/]+)\/([^\]]+)\]/g, (m, a, b) => `<span class="fr"><span>${typeset(a)}</span><span>${typeset(b)}</span></span>`);
+        h = h.replace(/√\(([^()]*)\)/g, (m, a) => `<span class="rad"><span class="rs">√</span><span class="ri">${a}</span></span>`);
+        h = h.replace(/√([0-9]+|[a-z])/g, (m, a) => `<span class="rad"><span class="rs">√</span><span class="ri">${a}</span></span>`);
+        h = h.replace(/\^(\d+)/g, '<sup>$1</sup>');
+        // italic letters, only in text (never inside tags or entities such as &amp;)
+        return h.split(/(<[^>]*>)/).map(seg => seg[0] === '<' ? seg
+            : seg.replace(/&[a-z#0-9]+;|[a-z]/gi, m => m.length === 1 ? '<span class="var">' + m + '</span>' : m)).join('');
+    }
+    function typesetCalc(src, vals) {
+        // show a calculator expression the way it is written by hand, with letters replaced
+        let s = String(src).replace(/\s+/g, '');
+        if (vals) s = s.replace(/\b([a-z])\b/g, (m, v) => (v in vals ? String(vals[v]) : m));
+        s = s.replace(/sqrt\(([^()]*)\)\^/g, '(sqrt($1))^');   // (√5)^2, not √5^2
+        let prev;
+        do { prev = s; s = s.replace(/sqrt\(([^()]*)\)/g, (m, a) => /^[0-9.]+$/.test(a) ? '√' + a : '√(' + a + ')'); } while (s !== prev);
+        s = s.replace(/(^|[^√\d.])(\d+)\*√/g, '$1$2√').replace(/\*/g, ' × ').replace(/\+/g, ' + ').replace(/(\d)-/g, '$1 − ').replace(/\//g, ' ÷ ');
+        return typeset(s);
+    }
+    const dec = v => {
+        if (Number.isInteger(+v.toFixed(12))) return String(Math.round(v));
+        const t = v.toFixed(DECIMALS);
+        return t + (Math.abs(v - +t) > 1e-12 ? '…' : '');
+    };
+
+    /* ---------- self-check ---------------------------------------------------- */
+    STATEMENTS.forEach((s, k) => {
+        try {
+            const L = calc(s.left, s.vals), R = calc(s.right, s.vals);
+            if (equal(L, R) !== s.answer) console.error(`Statement ${k + 1} (${s.show}): marked ${s.answer ? 'TRUE' : 'FALSE'} but the decimals say ${equal(L, R) ? 'equal' : 'not equal'}.`);
+        } catch (e) { console.error(`Statement ${k + 1} (${s.show}): ${e.message}`); }
+    });
+
+    /* ---------- state + render ------------------------------------------------ */
+    const N = STATEMENTS.length;
+    let cur = 0;
+    let anim = { stmt: true, ans: false };   // animate only what just changed
+    let R = STATEMENTS.map(() => ({ choice: null, t: 0, f: 0, shown: false }));
+
+    function dotClass(k) {
+        const r = R[k];
+        let c = 'dot' + (k === cur ? ' cur' : '');
+        if (r.shown) c += r.choice === null ? ' seen' : (r.choice === STATEMENTS[k].answer ? ' right' : ' wrong');
+        return c;
+    }
+
+    function render() { renderInner(); anim = { stmt: false, ans: false }; }
+    function renderInner() {
+        const app = document.getElementById('app');
+        const dots = `<div class="dots">${STATEMENTS.map((s, k) => `<button class="${dotClass(k)}" type="button" data-go="${k}" title="Statement ${k + 1}">${k + 1}</button>`).join('')}<button class="dot${cur === N ? ' cur' : ''}" type="button" data-go="${N}" title="Summary">Σ</button></div>`;
+        if (cur === N) { app.innerHTML = `<div class="module">${dots}${summary()}</div>`; return; }
+
+        const s = STATEMENTS[cur], r = R[cur];
+        let ans = '';
+        if (r.shown) {
+            const L = calc(s.left, s.vals), Rv = calc(s.right, s.vals), eq = equal(L, Rv);
+            const cls = r.choice === null ? '' : (r.choice === s.answer ? '✓ The class said ' + (r.choice ? 'TRUE' : 'FALSE') + ': correct!' : '✗ The class said ' + (r.choice ? 'TRUE' : 'FALSE') + '.');
+            const vals = s.vals ? `<div class="with">Check with ${Object.keys(s.vals).map(v => `<span class="var">${v}</span> = ${s.vals[v]}`).join(', ')}:</div>` : '<div class="with">Decimal check:</div>';
+            ans = `<div class="answer show ${s.answer ? 'T' : 'F'}${anim.ans ? ' anim' : ''}">
+                <div class="verdict">${s.answer ? '✓ TRUE' : '✗ FALSE'}</div>
+                ${cls ? `<div class="classres">${cls}</div>` : ''}
+                ${vals}
+                <div class="numcheck">
+                    <div class="side"><div class="ex">${typesetCalc(s.left, s.vals)}</div><div class="dec">= ${dec(L)}</div></div>
+                    <div class="rel ${eq ? 'eq' : 'ne'}">${eq ? '=' : '≠'}</div>
+                    <div class="side"><div class="ex">${typesetCalc(s.right, s.vals)}</div><div class="dec">= ${dec(Rv)}</div></div>
+                </div>
+                <div class="why">${esc(s.why)}</div>
+            </div>`;
+        }
+        app.innerHTML = `<div class="module">${dots}
+            <div class="qno">Statement ${cur + 1} of ${N}</div>
+            <div class="statement${anim.stmt ? ' anim' : ''}" id="stmt">${typeset(s.show)}</div>
+            <div class="ask">${r.shown ? '' : 'Vote first: is this statement true or false?'}</div>
+            <div class="votes">
+                ${['t', 'f'].map(k => `<div class="vote ${k}${r.choice === (k === 't') ? ' chosen' : ''}" data-pick="${k}" role="button" tabindex="0">
+                    <span class="lbl">${k === 't' ? 'TRUE' : 'FALSE'}</span>
+                    <span class="tally">hands <button type="button" data-tally="${k}" data-d="-1" aria-label="minus">−</button><b>${r[k]}</b><button type="button" data-tally="${k}" data-d="1" aria-label="plus">+</button></span>
+                </div>`).join('')}
+            </div>
+            <div class="hint-line">Click TRUE or FALSE for the class answer. The hand counts are optional.</div>
+            ${ans}
+            <div class="controls-row">
+                <button class="action-btn ghost" type="button" data-nav="-1" ${cur === 0 ? 'disabled' : ''}>◀ Back</button>
+                <button class="action-btn alt" type="button" id="revealBtn" ${r.shown ? 'disabled' : ''}>Reveal answer</button>
+                <button class="action-btn" type="button" data-nav="1">${cur === N - 1 ? 'Summary ▶' : 'Next ▶'}</button>
+            </div>
+        </div>
+        <div class="kbd">Keys: <kbd>T</kbd>/<kbd>F</kbd> class answer · <kbd>R</kbd> reveal · <kbd>←</kbd><kbd>→</kbd> move · <kbd>Z</kbd> full screen</div>`;
+    }
+
+    function summary() {
+        const voted = R.filter((r, k) => r.shown && r.choice !== null);
+        const right = voted.filter(r => r.choice === STATEMENTS[R.indexOf(r)].answer).length;
+        return `<div class="summary">
+            <h2 style="margin-top:0;color:var(--primary);text-align:center">Summary</h2>
+            <div class="score">${voted.length ? `Class score: ${right} / ${voted.length}` : 'No class answers recorded'}</div>
+            <table><tr><th>#</th><th>Statement</th><th>Answer</th><th>Class</th><th>Hands T / F</th></tr>
+            ${STATEMENTS.map((s, k) => { const r = R[k]; return `<tr><td>${k + 1}</td><td class="m">${typeset(s.show)}</td>
+                <td>${r.shown ? (s.answer ? '✓ True' : '✗ False') : '<i>not revealed</i>'}</td>
+                <td>${r.choice === null ? '—' : (r.choice ? 'True' : 'False') + (r.shown ? (r.choice === s.answer ? ' ✓' : ' ✗') : '')}</td>
+                <td>${r.t || r.f ? r.t + ' / ' + r.f : '—'}</td></tr>`; }).join('')}
+            </table>
+            <div class="controls-row">
+                <button class="action-btn ghost" type="button" data-go="0">↺ Back to statement 1</button>
+                <button class="action-btn alt" type="button" id="resetBtn">Clear all answers</button>
+            </div>
+        </div>`;
+    }
+
+    function pick(v) { if (cur < N && !R[cur].shown) { R[cur].choice = R[cur].choice === v ? null : v; render(); } }
+    function reveal() { if (cur < N && !R[cur].shown) { R[cur].shown = true; anim.ans = true; render(); } }
+    function go(k) { const n = Math.max(0, Math.min(N, k)); if (n !== cur) anim.stmt = true; cur = n; render(); }
+
+    document.getElementById('app').addEventListener('click', e => {
+        const t = e.target;
+        const tally = t.closest('[data-tally]');
+        if (tally) { const r = R[cur], k = tally.dataset.tally; r[k] = Math.max(0, r[k] + +tally.dataset.d); render(); return; }
+        const pk = t.closest('[data-pick]'); if (pk) { pick(pk.dataset.pick === 't'); return; }
+        const gt = t.closest('[data-go]'); if (gt) { go(+gt.dataset.go); return; }
+        const nv = t.closest('[data-nav]'); if (nv) { go(cur + +nv.dataset.nav); return; }
+        if (t.closest('#revealBtn')) { reveal(); return; }
+        if (t.closest('#resetBtn')) { R = STATEMENTS.map(() => ({ choice: null, t: 0, f: 0, shown: false })); go(0); }
+    });
+
+    /* ---------- projector size, full screen, keyboard ------------------------- */
+    const projBtn = document.getElementById('projBtn');
+    function setProj(on) { document.body.classList.toggle('proj', on); projBtn.classList.toggle('on', on); }
+    projBtn.onclick = () => setProj(!document.body.classList.contains('proj'));
+    if (window.innerWidth >= 1280 && window.innerHeight >= 700) setProj(true);
+    function fullScreen() {
+        const d = document;
+        if (d.fullscreenElement) { d.exitFullscreen(); return; }
+        if (d.fullscreenEnabled && d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => window.open(location.href, '_blank'));
+        else window.open(location.href, '_blank');   // inside the kit frame: open on its own
+    }
+    document.getElementById('fsBtn').onclick = fullScreen;
+    document.addEventListener('keydown', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = e.key.toLowerCase();
+        if (k === 't') pick(true);
+        else if (k === 'f') pick(false);
+        else if (k === 'r') reveal();
+        else if (k === 'arrowright') go(cur + 1);
+        else if (k === 'arrowleft') go(cur - 1);
+        else if (k === 'z') fullScreen();
+    });
+    render();
+    </script>
+</body>
+</html>

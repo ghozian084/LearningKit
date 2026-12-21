@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Media 3 - Shade the Venn</title>
+    <style>
+        :root { --primary: #1a365d; --secondary: #2b6cb0; --accent: #ebf8ff; --success: #38a169; --danger: #e53e3e; --warn: #dd6b20; --bg-color: #f7fafc; --border-color: #e2e8f0; }
+        * { box-sizing: border-box; }
+        body.proj { font-size: 1.25rem; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-color); color: #2d3748; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: var(--primary); color: white; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 1.4em; }
+        .hdr-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .badge { background: var(--secondary); padding: 5px 10px; border-radius: 5px; font-size: 0.85em; }
+        .hdr-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 5px; padding: 6px 10px; font-size: 0.85em; cursor: pointer; font-family: inherit; }
+        .hdr-btn:hover, .hdr-btn.on { background: rgba(255,255,255,0.28); }
+        .tabs { display: flex; background: #2d3748; padding: 0 16px; overflow-x: auto; }
+        .tab-btn { background: none; border: none; color: #a0aec0; padding: 14px; font-size: 1.02em; cursor: pointer; font-weight: bold; border-bottom: 4px solid transparent; white-space: nowrap; font-family: inherit; }
+        .tab-btn:hover { color: white; }
+        .tab-btn.active { color: white; border-bottom-color: #63b3ed; }
+        .main-content { flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .wrap { width: 100%; max-width: 1150px; }
+        .module { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 18px 22px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        @keyframes pop { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+        .lv { font-size: 0.8em; padding: 3px 10px; border-radius: 12px; color: #fff; font-weight: bold; }
+        .lv.core { background: var(--success); } .lv.ext { background: #3182ce; }
+        .score { font-weight: bold; color: var(--primary); }
+        .dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 6px 0 12px; }
+        .dot { min-width: 2em; height: 2em; border-radius: 1em; border: 2px solid #cbd5e0; background: #fff; font-weight: bold; color: #4a5568; cursor: pointer; font-family: inherit; font-size: 0.85em; padding: 0 6px; }
+        .dot.cur { border-color: var(--secondary); color: var(--secondary); box-shadow: 0 0 0 3px var(--accent); }
+        .dot.first { background: var(--success); border-color: var(--success); color: #fff; }
+        .dot.later { background: #ecc94b; border-color: #ecc94b; color: #744210; }
+        .dot.shown { background: #a0aec0; border-color: #a0aec0; color: #fff; }
+
+        .layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr); gap: 22px; align-items: start; }
+        .ask { font-size: 1.05em; color: #4a5568; }
+        .expr { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; font-size: 3em; color: var(--primary); font-weight: bold; margin: 2px 0 10px; letter-spacing: 1px; }
+        .board { background: #edf2f7; border-radius: 10px; padding: 10px; }
+        .board svg { width: 100%; height: auto; display: block; touch-action: manipulation; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+        .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.9em; color: #4a5568; margin-top: 8px; }
+        .sw { display: inline-block; width: 1em; height: 1em; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid #718096; }
+        .controls-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+        button.action-btn { background: var(--secondary); color: white; border: none; padding: 11px 18px; border-radius: 6px; font-size: 1.02em; font-weight: bold; cursor: pointer; font-family: inherit; }
+        button.action-btn:hover { background: var(--primary); }
+        button.action-btn.go { background: var(--success); }
+        button.action-btn.alt { background: var(--warn); }
+        button.action-btn.ghost { background: #718096; }
+        button.action-btn:disabled { background: #a0aec0; cursor: not-allowed; }
+        .fb { margin-top: 12px; font-weight: bold; min-height: 1.4em; font-size: 1.08em; }
+        .fb.ok { color: #276749; } .fb.bad { color: #c53030; } .fb.info { color: var(--primary); }
+        .fb.pop { animation: pop 0.3s; }
+        .tip { margin-top: 8px; background: #fffaf0; border-left: 4px solid var(--warn); padding: 7px 10px; border-radius: 4px; color: #7b341e; }
+        .notation { margin-top: 14px; font-size: 0.92em; color: #4a5568; border-top: 1px dashed #cbd5e0; padding-top: 10px; }
+        .notation b { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; color: var(--primary); font-size: 1.1em; }
+        .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; font-size: 0.85em; color: #718096; }
+        .linkbtn { background: none; border: none; color: #c53030; text-decoration: underline; cursor: pointer; font-family: inherit; font-size: 1em; padding: 0; }
+        kbd { background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 3px; padding: 0 5px; font-family: inherit; }
+        @media (max-width: 760px) {
+            header { padding: 10px 14px; } header h1 { font-size: 1.15em; }
+            .main-content { padding: 10px 6px; }
+            .module { padding: 12px 10px; }
+            .layout { grid-template-columns: 1fr; gap: 6px; }
+            .expr { font-size: 2.3em; margin-bottom: 4px; }
+            .keys { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⭕ Interactive Media 3: Shade the Venn</h1>
+        <div class="hdr-tools">
+            <span class="badge">Meeting 5 · Sets</span>
+            <button class="hdr-btn" id="projBtn" type="button" title="Bigger text for the projector">🔍 Projector size</button>
+            <button class="hdr-btn" id="fsBtn" type="button" title="Full screen">⛶ Full screen</button>
+        </div>
+    </header>
+    <div class="tabs" id="tabs"></div>
+    <div class="main-content"><div class="wrap" id="app"></div></div>
+
+    <script>
+    /* =====================================================================
+       EDIT HERE: the expressions, in order. Write them with ∪ ∩ ′ and
+       brackets, using the sets A, B (and C for 3 sets). U means the
+       universal set, ∅ the empty set. You may also type ' for ′.
+       The correct regions are worked out from the expression itself:
+       there is no answer key to type. Put brackets around every mix of
+       ∪ and ∩, e.g. (A∪B)∩C, never A∪B∩C.
+       ===================================================================== */
+    const LEVELS = [
+        {
+            key: 'core', tab: '🟢 Core · 2 sets', sets: ['A', 'B'],
+            expressions: ['A∪B', 'A∩B', 'A′', 'B′', '(A∪B)′', 'A∩B′', 'A′∩B', '(A∩B)′', 'A′∩B′', 'A∪B′']
+        },
+        {
+            key: 'ext', tab: '🔵 Extended · 3 sets', sets: ['A', 'B', 'C'],
+            expressions: ['A∩B∩C', 'A∩B∩C′', '(A∪B)∩C', 'A′∩B′∩C', 'A∪(B∩C)', '(A∪B∪C)′', 'A′∩(B∪C)', '(A∩B)∪C', 'A∩(B∪C)′', '(A∩B)∪(A∩C)']
+        }
+    ];
+    const SHOW_ANSWER_AFTER = 2;   // wrong checks before "Show answer" unlocks
+    const STORE_KEY = 'lk-g09-t09-venn-v1';
+    /* ===================================================================== */
+
+    /* ---------- expression → set of regions ------------------------------
+       A region is a number whose bits say which sets it is inside:
+       bit 0 = A, bit 1 = B, bit 2 = C. Region 0 is outside every set.   */
+    function parseSetExpr(src, sets) {
+        const s = String(src).replace(/\s+/g, '').replace(/['’`]/g, '′').replace(/∪/g, '|').replace(/∩/g, '&');
+        const toks = s.match(/[A-Z]|∅|[|&′()]/g) || [];
+        if (toks.join('') !== s) throw new Error('Unknown symbol in "' + src + '"');
+        let i = 0, mixed = false;
+        const all = (1 << sets.length) - 1;
+        const regions = f => { const out = []; for (let r = 0; r <= all; r++) if (f(r)) out.push(r); return out; };
+        function chain() {
+            let f = postfix(), op = null;
+            while (toks[i] === '|' || toks[i] === '&') {
+                const o = toks[i++]; if (op && op !== o) mixed = true; op = o;
+                const a = f, b = postfix();
+                f = o === '|' ? (r => a(r) || b(r)) : (r => a(r) && b(r));
+            }
+            return f;
+        }
+        function postfix() { let f = atom(); while (toks[i] === '′') { i++; const a = f; f = r => !a(r); } return f; }
+        function atom() {
+            const t = toks[i++];
+            if (t === '(') { const f = chain(); if (toks[i++] !== ')') throw new Error('Missing ) in "' + src + '"'); return f; }
+            if (t === 'U') return () => true;
+            if (t === '∅') return () => false;
+            const k = sets.indexOf(t);
+            if (k < 0) throw new Error('Set ' + t + ' is not in this diagram ("' + src + '")');
+            return r => !!(r & (1 << k));
+        }
+        const f = chain();
+        if (i < toks.length) throw new Error('Unexpected "' + toks[i] + '" in "' + src + '"');
+        if (mixed) console.warn('"' + src + '" mixes ∪ and ∩ without brackets: it is read from left to right.');
+        return regions(f);
+    }
+    const key = arr => arr.slice().sort((a, b) => a - b).join(',');
+
+    /* ---------- diagrams ---------------------------------------------------- */
+    const GEO = {
+        2: { w: 420, h: 270, r: 92, c: [[160, 140], [260, 140]], lab: [[82, 52], [338, 52]] },
+        3: { w: 420, h: 350, r: 92, c: [[165, 132], [255, 132], [210, 210]], lab: [[78, 48], [342, 48], [210, 332]] }
+    };
+    function regionAt(n, x, y) {
+        const g = GEO[n]; let r = 0;
+        g.c.forEach((c, k) => { if ((x - c[0]) ** 2 + (y - c[1]) ** 2 <= g.r * g.r) r |= 1 << k; });
+        return r;
+    }
+    // every region is drawn as the universal rectangle, clipped to the sets it is in
+    // and masked by the sets it is outside
+    function regionShape(n, r, attrs) {
+        let inner = `<rect x="0" y="0" width="${GEO[n].w}" height="${GEO[n].h}" mask="url(#m${n}-${r})" ${attrs}/>`;
+        for (let k = 0; k < n; k++) if (r & (1 << k)) inner = `<g clip-path="url(#c${n}-${k})">${inner}</g>`;
+        return inner;
+    }
+    function defs(n) {
+        const g = GEO[n]; let d = '';
+        g.c.forEach((c, k) => d += `<clipPath id="c${n}-${k}"><circle cx="${c[0]}" cy="${c[1]}" r="${g.r}"/></clipPath>`);
+        for (let r = 0; r < (1 << n); r++) {
+            d += `<mask id="m${n}-${r}" maskUnits="userSpaceOnUse" x="0" y="0" width="${g.w}" height="${g.h}"><rect x="6" y="6" width="${g.w - 12}" height="${g.h - 12}" fill="#fff"/>`;
+            g.c.forEach((c, k) => { if (!(r & (1 << k))) d += `<circle cx="${c[0]}" cy="${c[1]}" r="${g.r}" fill="#000"/>`; });
+            d += '</mask>';
+        }
+        d += `<pattern id="hatchMiss" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#feebc8"/><line x1="0" y1="0" x2="0" y2="10" stroke="#dd6b20" stroke-width="5"/></pattern>`;
+        d += `<pattern id="hatchBad" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="10" height="10" fill="#fed7d7"/><line x1="0" y1="0" x2="0" y2="10" stroke="#e53e3e" stroke-width="5"/></pattern>`;
+        return `<defs>${d}</defs>`;
+    }
+    function drawVenn(level, st) {
+        const n = level.sets.length, g = GEO[n];
+        let body = `<rect x="6" y="6" width="${g.w - 12}" height="${g.h - 12}" fill="#fff"/>`;
+        for (let r = 0; r < (1 << n); r++) {
+            const on = st.shaded.includes(r);
+            let fill = on ? '#63b3ed' : 'none';
+            if (st.marks) { if (st.marks.miss.includes(r)) fill = 'url(#hatchMiss)'; else if (st.marks.bad.includes(r)) fill = 'url(#hatchBad)'; else if (on) fill = '#68d391'; }
+            if (fill !== 'none') body += regionShape(n, r, `fill="${fill}"`);
+        }
+        if (st.hover !== null && st.hover !== undefined) body += regionShape(n, st.hover, 'fill="#2b6cb0" fill-opacity="0.14"');
+        g.c.forEach(c => body += `<circle cx="${c[0]}" cy="${c[1]}" r="${g.r}" fill="none" stroke="#1a365d" stroke-width="3"/>`);
+        body += `<rect x="6" y="6" width="${g.w - 12}" height="${g.h - 12}" fill="none" stroke="#1a365d" stroke-width="3" rx="4"/>`;
+        body += `<text x="${g.w - 22}" y="32" font-size="24" font-style="italic" font-weight="bold" fill="#1a365d" text-anchor="end" font-family="Cambria, 'Times New Roman', serif">U</text>`;
+        level.sets.forEach((s, k) => body += `<text x="${g.lab[k][0]}" y="${g.lab[k][1]}" font-size="28" font-weight="bold" fill="#1a365d" text-anchor="middle" font-family="Cambria, 'Times New Roman', serif">${s}</text>`);
+        return `<svg id="venn" viewBox="0 0 ${g.w} ${g.h}" role="img" aria-label="Venn diagram, click a region to shade it">${defs(n)}${body}</svg>`;
+    }
+
+    /* ---------- self-check -------------------------------------------------- */
+    LEVELS.forEach(L => L.expressions.forEach(e => {
+        try { const r = parseSetExpr(e, L.sets); if (!r.length) console.error('"' + e + '" shades nothing.'); }
+        catch (err) { console.error(err.message); }
+    }));
+    // geometry: every region must exist (a point that lands in it)
+    [2, 3].forEach(n => { const seen = new Set(); for (let x = 0; x < GEO[n].w; x += 3) for (let y = 0; y < GEO[n].h; y += 3) seen.add(regionAt(n, x, y)); if (seen.size !== (1 << n)) console.error('Diagram with ' + n + ' sets is missing a region.'); });
+
+    /* ---------- saved progress (this browser only) -------------------------- */
+    function loadStore() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (_) { return {}; } }
+    let store = loadStore();       // { core: { cur, res: { expr: 'first'|'later'|'shown' } }, ext: … }
+    function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {} }
+    LEVELS.forEach(L => { store[L.key] = store[L.key] || { cur: 0, res: {} }; if (store[L.key].cur >= L.expressions.length) store[L.key].cur = 0; });
+
+    /* ---------- feedback ------------------------------------------------------ */
+    function variants(expr) {
+        // common slips, each with the hint shown when the shading matches it
+        return [
+            [expr.replace(/∪|∩/g, m => (m === '∪' ? '∩' : '∪')), '∩ means in BOTH sets; ∪ means in EITHER set (or both).'],
+            [expr.replace(/['′]/g, ''), '′ means NOT in the set: shade everything outside it, inside U.'],
+            ['(' + expr + ')′', 'You shaded the opposite. Swap: shaded ↔ not shaded.']
+        ];
+    }
+    function hintFor(level, expr, shaded) {
+        for (const [v, h] of variants(expr)) {
+            if (v === expr) continue;
+            try { if (key(parseSetExpr(v, level.sets)) === key(shaded)) return h; } catch (_) {}
+        }
+        if (/′/.test(expr) && shaded.includes(0) === false && parseSetExpr(expr, level.sets).includes(0)) return 'Remember the region outside all the circles: it is inside U too.';
+        return '';
+    }
+
+    /* ---------- page ------------------------------------------------------------ */
+    let lv = 0;
+    const live = LEVELS.map(() => ({ shaded: [], marks: null, wrong: 0, hover: null, fb: '', fbCls: '', tip: '', done: false }));
+
+    document.getElementById('tabs').innerHTML = LEVELS.map((L, k) => `<button class="tab-btn${k ? '' : ' active'}" type="button" data-lv="${k}">${L.tab}</button>`).join('');
+
+    function scoreText(L) {
+        const res = store[L.key].res, vals = L.expressions.map(e => res[e]);
+        const first = vals.filter(v => v === 'first').length, done = vals.filter(Boolean).length;
+        return `Score: ${first} first try · ${done} / ${L.expressions.length} done`;
+    }
+
+    function render(popFb) {
+        const L = LEVELS[lv], S = store[L.key], st = live[lv], expr = L.expressions[S.cur];
+        const dots = L.expressions.map((e, k) => `<button class="dot${k === S.cur ? ' cur' : ''}${S.res[e] ? ' ' + S.res[e] : ''}" type="button" data-go="${k}" title="${e}">${k + 1}</button>`).join('');
+        const canShow = st.wrong >= SHOW_ANSWER_AFTER && !st.done;
+        document.getElementById('app').innerHTML = `<div class="module">
+            <div class="topbar"><span class="lv ${L.key}">${L.key === 'core' ? '🟢 Core' : '🔵 Extended'} · ${L.sets.length} sets</span><span class="score">${scoreText(L)}</span></div>
+            <div class="dots">${dots}</div>
+            <div class="layout">
+                <div class="board">${drawVenn(L, st)}</div>
+                <div>
+                    <div class="ask">Shade the region:</div>
+                    <div class="expr">${expr}</div>
+                    <div class="ask">Tap a region to shade it; tap again to clear it.</div>
+                    <div class="controls-row">
+                        ${st.done ? `<button class="action-btn go" type="button" id="nextBtn">${S.cur === L.expressions.length - 1 ? 'Back to 1 ↺' : 'Next ▶'}</button>`
+                                  : `<button class="action-btn" type="button" id="checkBtn">Check</button>`}
+                        <button class="action-btn ghost" type="button" id="clearBtn" ${st.done ? 'disabled' : ''}>Clear</button>
+                        ${canShow ? '<button class="action-btn alt" type="button" id="showBtn">Show answer</button>' : ''}
+                    </div>
+                    <div class="fb ${st.fbCls}${popFb ? ' pop' : ''}">${st.fb}</div>
+                    ${st.tip ? `<div class="tip">💡 ${st.tip}</div>` : ''}
+                    ${st.marks ? `<div class="legend"><span><i class="sw" style="background:#68d391"></i>correct</span><span><i class="sw" style="background:#feebc8;border-color:#dd6b20"></i>missed</span><span><i class="sw" style="background:#fed7d7;border-color:#e53e3e"></i>should not be shaded</span></div>` : ''}
+                    <div class="notation"><b>∪</b> union: in either · <b>∩</b> intersection: in both · <b>′</b> complement: not in · <b>U</b> universal set</div>
+                </div>
+            </div>
+            <div class="footer-row"><span class="keys">Keys: <kbd>Enter</kbd> check / next · <kbd>C</kbd> clear · <kbd>←</kbd><kbd>→</kbd> move · <kbd>Z</kbd> full screen</span>
+                <span>Progress is saved on this device only. <button class="linkbtn" type="button" id="resetBtn">Reset ${L.key === 'core' ? 'Core' : 'Extended'} score</button></span></div>
+        </div>`;
+        bindSvg();
+        // the board element survives redraws of the SVG, so it reliably sees the pointer leave
+        document.querySelector('.board').addEventListener('pointerleave', () => { if (live[lv].hover !== null) { live[lv].hover = null; redrawSvg(); } });
+    }
+
+    function bindSvg() {
+        const svg = document.getElementById('venn'), L = LEVELS[lv], n = L.sets.length;
+        const at = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); const g = GEO[n]; if (q.x < 6 || q.y < 6 || q.x > g.w - 6 || q.y > g.h - 6) return null; return regionAt(n, q.x, q.y); };
+        svg.addEventListener('click', e => { const r = at(e); if (r !== null) toggle(r); });
+        svg.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = at(e); if (r !== live[lv].hover) { live[lv].hover = r; redrawSvg(); } });
+    }
+    function redrawSvg() { const b = document.querySelector('.board'); if (b) { b.innerHTML = drawVenn(LEVELS[lv], live[lv]); bindSvg(); } }
+
+    function toggle(r) {
+        const st = live[lv]; if (st.done) return;
+        st.shaded = st.shaded.includes(r) ? st.shaded.filter(x => x !== r) : st.shaded.concat(r);
+        if (st.marks) { st.marks = null; st.fb = ''; st.tip = ''; render(); } else redrawSvg();
+    }
+
+    function check() {
+        const L = LEVELS[lv], S = store[L.key], st = live[lv], expr = L.expressions[S.cur];
+        if (st.done) { next(); return; }
+        if (!st.shaded.length) { st.fb = 'Shade at least one region first.'; st.fbCls = 'info'; render(true); return; }
+        const want = parseSetExpr(expr, L.sets);
+        const miss = want.filter(r => !st.shaded.includes(r)), bad = st.shaded.filter(r => !want.includes(r));
+        if (!miss.length && !bad.length) {
+            st.marks = { miss: [], bad: [] }; st.done = true; st.tip = '';
+            const prev = S.res[expr];   // keep an earlier result; seeing the answer first never counts as 'first try'
+            if (!prev || prev === 'shown') S.res[expr] = (st.wrong || prev === 'shown') ? 'later' : 'first';
+            st.fb = st.wrong ? '✓ Correct now.' : '✓ Correct, first try!'; st.fbCls = 'ok';
+        } else {
+            st.wrong++; st.marks = { miss, bad };
+            const parts = [];
+            if (miss.length) parts.push(`${miss.length} region${miss.length > 1 ? 's' : ''} missing (orange)`);
+            if (bad.length) parts.push(`${bad.length} region${bad.length > 1 ? 's' : ''} that should not be shaded (red)`);
+            st.fb = '✗ Not yet: ' + parts.join(' and ') + '.'; st.fbCls = 'bad';
+            st.tip = hintFor(L, expr, st.shaded);
+        }
+        save(); render(true);
+    }
+
+    function showAnswer() {
+        const L = LEVELS[lv], S = store[L.key], st = live[lv], expr = L.expressions[S.cur];
+        st.shaded = parseSetExpr(expr, L.sets); st.marks = { miss: [], bad: [] }; st.done = true; st.tip = '';
+        if (!S.res[expr]) S.res[expr] = 'shown';
+        st.fb = 'This is the answer. Study it, then try the next one.'; st.fbCls = 'info';
+        save(); render(true);
+    }
+
+    function goTo(k) {
+        const L = LEVELS[lv], S = store[L.key];
+        S.cur = (k + L.expressions.length) % L.expressions.length;
+        live[lv] = { shaded: [], marks: null, wrong: 0, hover: null, fb: '', fbCls: '', tip: '', done: false };
+        save(); render();
+    }
+    function next() { goTo(store[LEVELS[lv].key].cur + 1); }
+    function clearShade() { const st = live[lv]; if (st.done) return; st.shaded = []; st.marks = null; st.fb = ''; st.tip = ''; render(); }
+
+    document.getElementById('app').addEventListener('click', e => {
+        const t = e.target;
+        if (t.closest('#checkBtn')) check();
+        else if (t.closest('#nextBtn')) next();
+        else if (t.closest('#clearBtn')) clearShade();
+        else if (t.closest('#showBtn')) showAnswer();
+        else if (t.closest('[data-go]')) goTo(+t.closest('[data-go]').dataset.go);
+        else if (t.closest('#resetBtn')) {
+            const L = LEVELS[lv];
+            if (confirm('Reset the ' + (L.key === 'core' ? 'Core' : 'Extended') + ' score on this device?')) { store[L.key] = { cur: 0, res: {} }; goTo(0); }
+        }
+    });
+    document.getElementById('tabs').addEventListener('click', e => {
+        const b = e.target.closest('.tab-btn'); if (!b) return;
+        lv = +b.dataset.lv;
+        document.querySelectorAll('.tab-btn').forEach((x, k) => x.classList.toggle('active', k === lv));
+        render();
+    });
+
+    /* ---------- projector size, full screen, keyboard ------------------------- */
+    const projBtn = document.getElementById('projBtn');
+    function setProj(on) { document.body.classList.toggle('proj', on); projBtn.classList.toggle('on', on); }
+    projBtn.onclick = () => setProj(!document.body.classList.contains('proj'));
+    if (window.innerWidth >= 1280 && window.innerHeight >= 700) setProj(true);
+    function fullScreen() {
+        const d = document;
+        if (d.fullscreenElement) { d.exitFullscreen(); return; }
+        if (d.fullscreenEnabled && d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => window.open(location.href, '_blank'));
+        else window.open(location.href, '_blank');   // inside the kit frame: open on its own
+    }
+    document.getElementById('fsBtn').onclick = fullScreen;
+    document.addEventListener('keydown', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'BUTTON' && e.key === 'Enter') return;
+        const k = e.key.toLowerCase();
+        if (k === 'enter') { e.preventDefault(); check(); }
+        else if (k === 'c') clearShade();
+        else if (k === 'arrowright') next();
+        else if (k === 'arrowleft') goTo(store[LEVELS[lv].key].cur - 1);
+        else if (k === 'z') fullScreen();
+    });
+    render();
+    </script>
+</body>
+</html>

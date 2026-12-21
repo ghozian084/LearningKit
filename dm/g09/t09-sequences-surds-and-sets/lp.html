@@ -3,183 +3,806 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chapter 9 Guide - Sequences, Surds and Sets</title>
+    <title>Lesson Plan - Sequences, Surds and Sets - SMP Semesta</title>
+    <!-- MathJax Configuration fixed to accept both \( \) and $ $ -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)'], ['$', '$']],
+                displayMath: [['\\[', '\\]']]
+            }
+        };
+    </script>
     <style>
-        :root { --primary: #1a365d; --secondary: #2b6cb0; --accent: #ebf8ff; --success: #38a169; --danger: #e53e3e; --warn: #dd6b20; --bg-color: #f7fafc; --border-color: #e2e8f0; --core: #38a169; --ext: #3182ce; }
-        * { box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-color); color: #2d3748; margin: 0; }
-        header { background: var(--primary); color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        header h1 { margin: 0; font-size: 1.45em; }
-        .badge { background: var(--secondary); padding: 5px 10px; border-radius: 5px; font-size: 0.9em; }
-        main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 40px; }
-        .module { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 20px 24px; margin-bottom: 22px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        .module h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px; font-size: 1.25em; }
-        .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-        .tool { border-radius: 8px; padding: 12px 14px; background: var(--accent); border-left: 5px solid var(--secondary); }
-        .tool b { color: var(--primary); display: block; margin-bottom: 3px; }
-        .tool span { font-size: 0.93em; color: #4a5568; }
-        .legend { margin-top: 12px; font-size: 0.93em; color: #4a5568; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
-        .card { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; overflow: hidden; }
-        .card-head { background: var(--primary); color: #fff; padding: 12px 16px; display: flex; gap: 12px; align-items: center; }
-        .card-head .no { background: #fff; color: var(--primary); font-weight: bold; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
-        .card-head h3 { margin: 0; font-size: 1.08em; line-height: 1.25; }
-        .card-head small { display: block; opacity: 0.8; font-weight: normal; font-size: 0.85em; margin-top: 2px; }
-        .card-body { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-        .row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: start; font-size: 0.97em; }
-        .row .k { font-weight: bold; color: var(--primary); font-size: 0.9em; padding-top: 2px; }
-        .lane { display: block; margin: 2px 0; }
-        .tbc { color: #a0aec0; font-style: italic; }
-        a.kit-link { color: var(--secondary); font-weight: bold; text-decoration: none; border-bottom: 2px solid var(--accent); }
-        a.kit-link:hover { border-bottom-color: var(--secondary); }
-        .fmt { display: inline-block; align-self: flex-start; background: #faf5ff; color: #553c9a; border: 1px solid #d6bcfa; border-radius: 12px; padding: 2px 10px; font-size: 0.85em; font-weight: bold; }
-        .task { background: #fffaf0; border-left: 4px solid var(--warn); padding: 7px 10px; border-radius: 4px; font-size: 0.93em; color: #7b341e; }
-        .card-foot { margin-top: auto; padding-top: 4px; }
-        .qed-btn { display: block; width: 100%; text-align: center; background: var(--secondary); color: #fff; border: none; padding: 11px 16px; border-radius: 6px; font-size: 1em; font-weight: bold; text-decoration: none; }
-        .qed-btn:hover { background: var(--primary); }
-        .qed-btn.off { background: #cbd5e0; color: #4a5568; cursor: not-allowed; }
-        .qed-btn.none { background: transparent; color: #a0aec0; border: 2px dashed #cbd5e0; cursor: default; }
-        .card.test .card-head { background: #742a2a; }
-        footer { text-align: center; color: #718096; font-size: 0.85em; padding: 10px 0 0; }
-        @media (max-width: 700px) {
-            header { padding: 12px 16px; } header h1 { font-size: 1.15em; }
-            main { padding: 16px 12px 30px; }
-            .tools { grid-template-columns: 1fr; }
-            .grid { grid-template-columns: 1fr; }
+        :root {
+            --primary: #1a365d;
+            --secondary: #2b6cb0;
+            --accent-bg: #ebf8ff;
+            --mindful: #2980b9;
+            --meaningful: #27ae60;
+            --joyful: #d35400;
+            --rme: #8e44ad;
+            --char: #c0392b;
         }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            padding-bottom: 50px;
+            background-color: #fff;
+        }
+        mjx-container { font-size: 1.15em !important; }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed; top: 20px; right: 20px; background-color: var(--secondary);
+            color: #fff; border: none; padding: 10px 20px; font-weight: bold;
+            border-radius: 5px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 1000;
+        }
+        .print-btn:hover { background-color: var(--primary); }
+
+        /* Print Styles */
+        @page { size: A4; margin: 12mm; margin-bottom: 20mm; }
+        @media print {
+            body { padding: 0; font-size: 9.5pt; }
+            .print-btn { display: none !important; }
+            .page-break { page-break-before: always; }
+            h1, h2, h3 { page-break-after: avoid; margin-top: 15px; margin-bottom: 5px;}
+            .header, .info-grid { page-break-inside: avoid; }
+            #print-footer { display: block !important; position: fixed; bottom: 0; left: 0; width: 100%; text-align: center; font-size: 9pt; font-style: italic; color: #555; }
+        }
+        #print-footer { display: none; text-align: center; margin-top: 40px; border-top: 1px solid #ccc; padding-top: 10px; font-style: italic; color: #555; }
+
+        /* Header Elements */
+        .header { display: flex; align-items: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 15px; }
+        .header img { width: 90px; margin-right: 20px; }
+        .header-text h1 { margin: 0; font-size: 1.5em; color: var(--primary); }
+        .header-text p { margin: 2px 0; font-size: 0.95em; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f8f9fa; padding: 12px; border: 1px solid #dee2e6; margin-bottom: 15px; }
+        .info-grid p { margin: 3px 0; }
+        
+        h2 { color: var(--primary); border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 20px; font-size: 1.3em;}
+        h3 { color: var(--secondary); margin-top: 20px; margin-bottom: 10px; font-size: 1.2em;}
+        
+        .char-dev, .rme, .joyful, .mindful, .meaningful { font-weight: bold; }
+        .char-dev { color: var(--char); } .rme { color: var(--rme); } .joyful { color: var(--joyful); } .mindful { color: var(--mindful); } .meaningful { color: var(--meaningful); }
+
+        /* 5E Phase Detailed Table Design */
+        .phase-container {
+            border: 1px solid var(--secondary);
+            margin-bottom: 15px;
+            page-break-inside: avoid;
+            display: flex;
+            flex-direction: column;
+        }
+        .phase-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 6px 12px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1em;
+        }
+        .phase-header span:first-child { font-size: 1.1em; letter-spacing: 0.5px; }
+        .phase-body { display: flex; width: 100%; }
+        .phase-left {
+            width: 22%;
+            background-color: var(--accent-bg);
+            padding: 12px;
+            font-style: italic;
+            color: var(--primary);
+            font-weight: bold;
+            border-right: 1px solid #cbd5e0;
+            font-size: 0.9em;
+        }
+        .phase-right {
+            width: 78%;
+            padding: 12px;
+            background-color: white;
+            font-size: 0.95em;
+        }
+        .phase-right h4 { margin: 0 0 5px 0; color: var(--primary); font-size: 1em; }
+        .phase-right ul { margin: 0 0 10px 0; padding-left: 20px; }
+        .phase-right li { margin-bottom: 4px; }
+        .scaffold-text {
+            color: var(--secondary);
+            font-weight: bold;
+            margin-top: 8px;
+            display: block;
+            font-size: 0.9em;
+            background-color: #f0f4f8;
+            padding: 5px 8px;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .worksheet-box { border: 1px dashed #7f8c8d; padding: 15px; margin-bottom: 15px; background-color: #fbfcfa; page-break-inside: avoid;}
+        .signatures { display: flex; justify-content: space-between; margin-top: 50px; page-break-inside: avoid; }
+        .signature-block { width: 45%; text-align: left; }
+        .signature-title { margin-bottom: 60px; line-height: 1.2; }
+        .signature-name { font-weight: bold; text-decoration: underline; margin-bottom: 2px; }
+        /* Chapter 9 additions: path tags, placeholders, mark scheme */
+        .core-tag { color: #27ae60; font-weight: bold; } .ext-tag { color: #2b6cb0; font-weight: bold; }
+        .cfg-tbc { color: #a0aec0; font-style: italic; }
+        .ms-table { width: 100%; border-collapse: collapse; font-size: 0.9em; margin-bottom: 15px; }
+        .ms-table th, .ms-table td { border: 1px solid #cbd5e0; padding: 5px 8px; text-align: left; vertical-align: top; }
+        .ms-table th { background-color: var(--accent-bg); color: var(--primary); }
+        .ms-table tr { page-break-inside: avoid; }
+        .ms-table .ms-part td { background-color: #f0f4f8; font-weight: bold; color: var(--primary); }
+        .venn-blank { margin: 6px 0; }
+        .ms-wrap { overflow-x: auto; }
     </style>
 </head>
 <body>
-    <header>
-        <h1>🧭 Chapter 9 Guide: Sequences, Surds and Sets</h1>
-        <span class="badge">Grade 9 · 6 meetings</span>
-    </header>
 
-    <main>
-        <div class="module">
-            <h2>How this chapter works</h2>
-            <div class="tools" id="tools"></div>
-            <p class="legend">Every meeting: <b>Start</b> (opening activity) → <b>Practise</b> (book exercises, 🟢 Core first, then 🔵 Extended) → <b>Check</b> (QED pack).</p>
+    <button class="print-btn" onclick="window.print()">🖨️ Print Lesson Plan</button>
+
+    <div class="header">
+        <!-- Logo: replace the src with the address Mr Ghozi provides -->
+        <img src="https://semesta.sch.id/wp-content/uploads/2025/09/cropped-Logo-Semesta-2017-200x200-1-1-300x300.png" alt="SMP Semesta Logo">
+        <div class="header-text">
+            <h1>Lesson Plan: Sequences, Surds and Sets</h1>
+            <p><strong>School:</strong> SMP Semesta 2026/2025 | <strong>Grade:</strong> 9</p>
+            <p><strong>Time Allocation:</strong> 6 Meetings (2 x 40 minutes = 80 mins per meeting)</p>
         </div>
-        <div class="grid" id="meetings"></div>
-        <footer id="book-ref"></footer>
-    </main>
+    </div>
+
+    <div class="info-grid">
+        <div>
+            <p><strong>📌 Topic:</strong> 9. Sequences, surds and sets</p>
+            <p><strong>Reference:</strong> Cambridge IGCSE® Mathematics Core & Extended, 3rd ed. (Morrison & Hamshaw); Syllabus 0607</p>
+            <p><strong>Method:</strong> 5E (Engage, Explore, Explain, Elaborate, Evaluate)</p>
+        </div>
+        <div>
+            <p><strong>Approach:</strong> Deep Learning & <span class="rme">Culturally STEM</span></p>
+            <p><strong>Character Focus:</strong> <span class="char-dev">Critical Thinking, Creativity, Self-Regulated</span></p>
+            <p><strong>Differentiation:</strong> <span class="core-tag">🟢 Core path</span> / <span class="ext-tag">🔵 Extended path</span>; Extension, Scaffolding, EAL, SEN</p>
+        </div>
+    </div>
+
+    <h2>🎯 Objectives</h2>
+    <ul style="font-size: 0.95em;">
+        <li><strong>C2.7, E2.7:</strong> Continue a given number sequence; recognise patterns in sequences, including the term-to-term rule; find the \(n\)th term of linear, simple quadratic and simple cubic sequences. <span class="ext-tag">🔵 Extended:</span> \(n\)th term of quadratic, cubic and exponential sequences and simple combinations of these, using the notation \(T_n\) and the method of differences.</li>
+        <li><strong>C1.1, E1.1:</strong> Identify and use natural numbers, integers, prime, square, cube and triangle numbers, reciprocals, and rational and irrational numbers.</li>
+        <li><strong>E1.17 <span class="ext-tag">🔵 Extended only</span>:</strong> Simplify expressions involving surds (e.g. \( \sqrt{200} - \sqrt{32} = 6\sqrt{2} \)) and rationalise the denominator (e.g. \( \frac{6}{\sqrt{3}} \), \( \frac{4}{3-\sqrt{5}} \)).</li>
+        <li><strong>C1.2, E1.2:</strong> Understand and use set language, notation and Venn diagrams: \(n(A)\), \(A'\), \(\mathscr{U}\), \(A \cup B\), \(A \cap B\), \( \{x \mid a \le x \le b\} \); Venn diagrams with at most two sets. <span class="ext-tag">🔵 Extended:</span> \( \in \), \( \notin \), \( \varnothing \), \( \subseteq \), \( \not\subseteq \) and Venn diagrams with three sets.</li>
+    </ul>
+    <p style="font-size: 0.9em;"><strong>Lesson pattern (every meeting):</strong> E1 + E2 opening activity (15 min) → E3 key points and worked examples from the textbook (10 min) → E4 textbook exercises, 🟢 Core first, then 🔵 Extended, in that meeting's practice format (40 min) → E5 QED pack: practice check + exit ticket (15 min). Exercise numbers and QED links are kept in one place (<code>LP_CONFIG</code> at the bottom of this file) and appear automatically below.</p>
+
+    <!-- ==========================================
+         MEETING 1
+    =========================================== -->
+    <h2>📅 Meeting 1: Sequences and the nth Term (Subtopic 9.1)</h2>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E1 & E2 | ENGAGE & EXPLORE | Pattern 100 (Kit)</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Whole Class Activity<br>(Teacher-led, projector)</div>
+            <div class="phase-right">
+                <h4>Teacher Hook (3 min):</h4>
+                <ul>
+                    <li><span class="rme">Culturally STEM:</span> Show the three circular terraces of Borobudur: 32, 24 and 16 stupas. Ask: "What is the rule? If there were a fourth terrace, how many stupas would it have?" (8)</li>
+                </ul>
+                <h4>Pattern 100 — Kit Interactive Media 1 (12 min):</h4>
+                <ul>
+                    <li>Pattern A (matchstick squares, 🟢): reveal Patterns 1–4 one at a time; students count, then predict Pattern 100 on mini whiteboards before the reveal (301).</li>
+                    <li>Students propose a rule for Pattern \(n\); the kit checks it against \(n = 1\) to 5 and 100. Discuss the common guess \(4 \times 100 = 400\) (shared sticks).</li>
+                    <li>Pattern B (square tiles, 🔵): quick preview only. "The differences 4, 6, 8, … are not constant. What kind of rule is this?" (left open for Meeting 2).</li>
+                    <li><span class="joyful">Joyful Learning:</span> The closest class prediction wins the "Pattern Prophet" title for the day.</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: SEN students count with real matchsticks or toothpicks at their desks; EAL glossary card: term = suku, sequence = barisan, difference = selisih.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E3 EXPLAIN | Key Points from the Textbook</span>
+            <span>[10 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Direct Instruction<br>(Teacher-led)</div>
+            <div class="phase-right">
+                <h4>Textbook Key Points and Worked Examples, 9.1 (10 min):</h4>
+                <ul>
+                    <li>Vocabulary: term, term-to-term rule, position-to-term rule (\(n\)th term).</li>
+                    <li>Worked example: \(5, 8, 11, 14, \dots\) → common difference 3 → \(3n\); compare \(3n\) with the sequence (+2) → \(n\)th term \(= 3n + 2\).</li>
+                    <li>"Is 100 a term of \(4n - 3\)?" Solve \(4n - 3 = 100\) → \(n = 25.75\), not a whole number, so no.</li>
+                    <li>Special sequences: square \(n^2\), cube \(n^3\), triangle \( \frac{n(n+1)}{2} \).</li>
+                    <li><span class="mindful">Mindful Check:</span> "Why is the difference the number in front of \(n\), and not the number added at the end?"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E4 ELABORATE | Textbook Practice — Mini Whiteboards</span>
+            <span>[40 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Independent Practice<br>(Student-paced, mini whiteboards)</div>
+            <div class="phase-right">
+                <h4>Whiteboard Rounds (10 min):</h4>
+                <ul>
+                    <li>Teacher calls 6 quick items (next two terms, term-to-term rule, \(n\)th term). All students show answers at the same time; the teacher scans and re-teaches on the spot.</li>
+                </ul>
+                <h4>Textbook Exercises (30 min):</h4>
+                <ul>
+                    <li><span class="core-tag">🟢 Core:</span> <span data-cfg="ex.1.core"></span></li>
+                    <li><span class="ext-tag">🔵 Extended</span> (after Core): <span data-cfg="ex.1.ext"></span></li>
+                    <li><span class="char-dev">Self-Regulated:</span> Students mark each answer with the answer key at the back of the book before moving on, and circle questions to ask about.</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: SEN students use a "difference ladder" frame (term row / difference row / rule). Extension: find the \(n\)th term of the tile pattern from Pattern B (\(n^2 + n\)).</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E5 EVALUATE | QED Pack Q1</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual Task<br>(Teacher-monitored)</div>
+            <div class="phase-right">
+                <h4>Practice Check + Exit Ticket (15 min):</h4>
+                <ul>
+                    <li>Students complete QED Pack Q1 on their devices: <span data-cfg="qed.1"></span></li>
+                    <li>Teacher reviews the class results and notes students for a re-teach at the start of Meeting 2.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==========================================
+         MEETING 2
+    =========================================== -->
+    <h2>📅 Meeting 2: Harder Sequences and Types of Number (Subtopics 9.1 & 9.2)</h2>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E1 & E2 | ENGAGE & EXPLORE | Guess the Rule (Board)</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Whole Class Game<br>(Teacher-led, board)</div>
+            <div class="phase-right">
+                <h4>Four Mystery Sequences (12 min):</h4>
+                <ul>
+                    <li>The teacher writes one term at a time on the board; students may guess the rule after each new term.</li>
+                    <li>Linear: \(7, 11, 15, 19, \dots\) (\(4n + 3\)) · Quadratic: \(2, 6, 12, 20, \dots\) (\(n^2 + n\)) · Cubic: \(2, 9, 28, 65, \dots\) (\(n^3 + 1\)) · Exponential: \(3, 6, 12, 24, \dots\) (\(3 \times 2^{n-1}\)).</li>
+                    <li><span class="rme">Culturally STEM:</span> Kawung batik motifs: one motif splits into 2, then 4, then 8 repeats as the cloth widens. Which sequence does this match?</li>
+                    <li><span class="joyful">Joyful Learning:</span> A point for the first correct rule, a bonus point for the fewest terms needed.</li>
+                </ul>
+                <h4>Difference Table (3 min):</h4>
+                <ul>
+                    <li>Students build first, second and third differences for the four sequences and notice which row becomes constant.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E3 EXPLAIN | Key Points from the Textbook</span>
+            <span>[10 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Direct Instruction<br>(Teacher-led)</div>
+            <div class="phase-right">
+                <h4>Textbook Key Points, 9.1 and 9.2 (10 min):</h4>
+                <ul>
+                    <li><span class="core-tag">🟢 Core:</span> simple quadratic and cubic \(n\)th terms by comparing with \(n^2\) and \(n^3\) (e.g. \(n^2 + 3\), \(n^3 - 1\)).</li>
+                    <li><span class="ext-tag">🔵 Extended:</span> method of differences: constant second difference → \(an^2 + \dots\) with \(a = \frac{\text{second difference}}{2}\); constant third difference → cubic; constant ratio → exponential \(T_n = a \times r^{n-1}\); simple combinations such as \(n^2 + 2^n\).</li>
+                    <li>Types of number (9.2): natural, integer, prime, square, cube, triangle, reciprocal, rational \( \left(\frac{a}{b}\right) \) and irrational (e.g. \( \sqrt{2}, \pi \)).</li>
+                    <li><span class="mindful">Mindful Check:</span> "Is 1 a square number? A cube number? A triangle number? A prime?"</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: Bilingual word wall for EAL students: rational = rasional, irrational = irasional, reciprocal = kebalikan.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E4 ELABORATE | Textbook Practice — Paired Relay</span>
+            <span>[40 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Pair Work<br>(Student-led relay)</div>
+            <div class="phase-right">
+                <h4>Paired Relay (40 min):</h4>
+                <ul>
+                    <li>Partners share one exercise book page: Student A does question 1 while B checks it, then they swap roles for question 2, and so on. Nobody moves on until the partner agrees.</li>
+                    <li><span class="core-tag">🟢 Core:</span> <span data-cfg="ex.2.core"></span></li>
+                    <li><span class="ext-tag">🔵 Extended</span> (after Core): <span data-cfg="ex.2.ext"></span></li>
+                    <li><span class="char-dev">Critical Thinking:</span> The checking partner must say why an answer is right, not only that it is right.</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: Pair SEN students with a patient partner and provide a number-type reference card (first 10 squares, cubes and triangle numbers). Extension: find the \(n\)th term of \(3, 6, 11, 20, 37, \dots\) (\(n + 2^n\)).</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E5 EVALUATE | QED Pack Q2</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual Task<br>(Teacher-monitored)</div>
+            <div class="phase-right">
+                <h4>Practice Check + Exit Ticket (15 min):</h4>
+                <ul>
+                    <li>Students complete QED Pack Q2: <span data-cfg="qed.2"></span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==========================================
+         MEETING 3
+    =========================================== -->
+    <h2>📅 Meeting 3: Surds (Subtopic 9.3)</h2>
+    <p style="font-size: 0.9em;"><em>Surds are Extended only (E1.17). The <span class="core-tag">🟢 Core</span> path in this meeting covers rational vs irrational numbers, estimating \( \sqrt{n} \) between two integers and a sequences review.</em></p>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E1 & E2 | ENGAGE & EXPLORE | True or False: Surds (Kit)</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Whole Class Vote<br>(Teacher-led, projector)</div>
+            <div class="phase-right">
+                <h4>Teacher Hook (3 min):</h4>
+                <ul>
+                    <li><span class="rme">Culturally STEM:</span> A square batik cloth is 1 m by 1 m. How long is the diagonal cut? (\( \sqrt{2} \) m ≈ 1.414 m.) "Can we ever write this length exactly as a decimal?"</li>
+                </ul>
+                <h4>True or False — Kit Interactive Media 2 (12 min):</h4>
+                <ul>
+                    <li>For each statement (e.g. \( \sqrt{8} = 2\sqrt{2} \), \( \sqrt{2} + \sqrt{3} = \sqrt{5} \), \( \sqrt{a+b} = \sqrt{a} + \sqrt{b} \)) the class votes first, then the kit reveals the answer with a decimal check.</li>
+                    <li><span class="meaningful">Meaningful:</span> Ask "Which statement surprised you most? Why did it look true?"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E3 EXPLAIN | Key Points from the Textbook</span>
+            <span>[10 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Direct Instruction<br>(Teacher-led, split board)</div>
+            <div class="phase-right">
+                <h4>Split Board (10 min):</h4>
+                <ul>
+                    <li><span class="core-tag">🟢 Core side:</span> rational vs irrational; \( \sqrt{n} \) is irrational unless \(n\) is a square number; estimate \( \sqrt{50} \): \(7^2 = 49\) \(< 50 <\) \(64 = 8^2\), so \(7 < \sqrt{50} < 8\).</li>
+                    <li><span class="ext-tag">🔵 Extended side:</span> \( \sqrt{ab} = \sqrt{a}\sqrt{b} \); simplify \( \sqrt{200} - \sqrt{32} \) \(= 10\sqrt{2} - 4\sqrt{2} \) \(= 6\sqrt{2} \); expand brackets; rationalise \( \frac{6}{\sqrt{3}} = 2\sqrt{3} \) and \( \frac{4}{3 - \sqrt{5}} = 3 + \sqrt{5} \).</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: Show a "square numbers strip" (1, 4, 9, …, 144) on the board for the whole lesson.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E4 ELABORATE | Spot the Mistake + Exam-style Questions</span>
+            <span>[40 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual / Pair<br>(Student-paced)</div>
+            <div class="phase-right">
+                <h4>Spot the Mistake (10 min):</h4>
+                <ul>
+                    <li>Three worked "solutions" on the board, each with one error, e.g. \( \sqrt{12} = 4\sqrt{3} \); \( 2\sqrt{3} \times 4\sqrt{3} = 8\sqrt{3} \); \( \sqrt{60} \) lies between 6 and 7. Pairs find and correct each mistake.</li>
+                </ul>
+                <h4>Textbook and Exam-style Questions (30 min):</h4>
+                <ul>
+                    <li><span class="core-tag">🟢 Core:</span> <span data-cfg="ex.3.core"></span></li>
+                    <li><span class="ext-tag">🔵 Extended:</span> <span data-cfg="ex.3.ext"></span></li>
+                    <li>Finish with two Paper 2 (non-calculator) style questions in the exercise book, marks shown.</li>
+                    <li><span class="char-dev">Self-Regulated:</span> Students tick ✓ / ? next to each question to show confidence.</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: Core students write each estimate with both squares shown (\(a^2 < n < b^2\)). Extension: rationalise \( \frac{1}{\sqrt{5} + \sqrt{3}} \).</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E5 EVALUATE | QED Pack Q3 + Task 1 Set</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual Task<br>(Teacher-monitored)</div>
+            <div class="phase-right">
+                <h4>Practice Check + Exit Ticket (12 min):</h4>
+                <ul>
+                    <li>Students complete QED Pack Q3: <span data-cfg="qed.3"></span></li>
+                </ul>
+                <h4>Task 1 (3 min):</h4>
+                <ul>
+                    <li>Set <strong>Task 1</strong> (due Meeting 4), written in the exercise book: 🟢 <span data-cfg="task1.core"></span> · 🔵 <span data-cfg="task1.ext"></span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==========================================
+         MEETING 4
+    =========================================== -->
+    <h2>📅 Meeting 4: Sets and Venn Diagrams (Subtopic 9.4)</h2>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E1 & E2 | ENGAGE & EXPLORE | Club Survey (Board)</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Whole Class Survey<br>(Teacher-led, board)</div>
+            <div class="phase-right">
+                <h4>Extracurricular Survey (10 min):</h4>
+                <ul>
+                    <li><span class="rme">Culturally STEM:</span> "Who joins Pencak Silat (S)? Who joins Angklung (A)?" Students stand for S, then for A; the teacher counts numbers only (no names).</li>
+                    <li>Draw two overlapping circles inside a rectangle on the board. Ask: "Where do students who join both go? And students who join neither?"</li>
+                </ul>
+                <h4>Read the Diagram (5 min):</h4>
+                <ul>
+                    <li>Students answer on mini whiteboards: How many join S? Exactly one club? Neither?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E3 EXPLAIN | Key Points from the Textbook</span>
+            <span>[10 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Direct Instruction<br>(Teacher-led)</div>
+            <div class="phase-right">
+                <h4>Textbook Key Points, 9.4 (10 min):</h4>
+                <ul>
+                    <li><span class="core-tag">🟢 Core:</span> \( \mathscr{U} \), \(n(A)\), \(A'\), \(A \cup B\), \(A \cap B\); listing elements; \( \{x \mid 2 \le x \le 9\} \); shading regions in a two-set Venn diagram.</li>
+                    <li><span class="ext-tag">🔵 Extended:</span> \( \in \), \( \notin \), \( \varnothing \), \( \subseteq \), \( \not\subseteq \); three-set Venn diagrams; \( \{(x, y) \mid y = mx + c\} \).</li>
+                    <li><span class="mindful">Mindful Check:</span> "Is \(A'\) the same as 'not in \(A \cap B\)'? Shade both and compare."</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: Notation card for EAL/SEN: ∪ = "or" (gabungan), ∩ = "and" (irisan), ′ = "not" (komplemen).</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E4 ELABORATE | Textbook Practice — Mini Whiteboards</span>
+            <span>[40 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Independent Practice<br>(Student-paced, mini whiteboards)</div>
+            <div class="phase-right">
+                <h4>Shading Rounds (10 min):</h4>
+                <ul>
+                    <li>Teacher calls out \(A \cap B'\), \((A \cup B)'\), \(A' \cap B\); students draw and shade on whiteboards and hold them up together.</li>
+                </ul>
+                <h4>Textbook Exercises (30 min):</h4>
+                <ul>
+                    <li><span class="core-tag">🟢 Core:</span> <span data-cfg="ex.4.core"></span></li>
+                    <li><span class="ext-tag">🔵 Extended</span> (after Core): <span data-cfg="ex.4.ext"></span></li>
+                    <li>Collect <strong>Task 1</strong> at the start of this block.</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: SEN students use a pre-drawn two-set Venn template with region labels. Extension: a three-set word problem with one unknown region.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E5 EVALUATE | QED Pack Q4</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual Task<br>(Teacher-monitored)</div>
+            <div class="phase-right">
+                <h4>Practice Check + Exit Ticket (15 min):</h4>
+                <ul>
+                    <li>Students complete QED Pack Q4: <span data-cfg="qed.4"></span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==========================================
+         MEETING 5
+    =========================================== -->
+    <h2>📅 Meeting 5: Venn Diagram Problems and Chapter Review (Subtopic 9.4 + Review)</h2>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E1 & E2 | ENGAGE & EXPLORE | Shade the Venn (Kit)</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Whole Class / Devices<br>(Teacher-led)</div>
+            <div class="phase-right">
+                <h4>Shade the Venn — Kit Interactive Media 3 (15 min):</h4>
+                <ul>
+                    <li>Projector round: volunteers shade 🟢 Core expressions (\(A \cup B\), \(A'\), \((A \cup B)'\), \(A \cap B'\)); the class predicts before each check.</li>
+                    <li>Students then continue on their own devices: 🟢 Core tab first, 🔵 Extended tab (three sets, e.g. \((A \cup B) \cap C\)) next.</li>
+                    <li><span class="joyful">Joyful Learning:</span> "First-try streak": who can get five correct in a row?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E3 EXPLAIN | Problem-solving Strategy</span>
+            <span>[10 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Direct Instruction<br>(Teacher-led)</div>
+            <div class="phase-right">
+                <h4>Worked Example from the Textbook (10 min):</h4>
+                <ul>
+                    <li>Strategy for word problems: fill the centre first, then the overlaps, then the "only" regions, then the outside; use \(x\) for an unknown region and form an equation from the total.</li>
+                    <li><span class="ext-tag">🔵 Extended:</span> the same strategy for three sets, starting from \(A \cap B \cap C\).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E4 ELABORATE | Textbook Practice — Paired Relay</span>
+            <span>[40 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Pair Work<br>(Student-led relay)</div>
+            <div class="phase-right">
+                <h4>Paired Relay (30 min):</h4>
+                <ul>
+                    <li><span class="core-tag">🟢 Core:</span> <span data-cfg="ex.5.core"></span></li>
+                    <li><span class="ext-tag">🔵 Extended</span> (after Core): <span data-cfg="ex.5.ext"></span></li>
+                </ul>
+                <h4>Chapter Review (10 min):</h4>
+                <ul>
+                    <li>Mixed questions from all of Chapter 9 (sequences, types of number, surds, sets). Students choose 🟢 or 🔵 questions and self-mark.</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: SEN students solve Venn word problems with counters on a laminated Venn mat. Extension: write their own three-set problem with exactly one solution and swap with a partner.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E5 EVALUATE | QED Pack Q5 (Review) + Task 2 + Mindful Check</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual Task<br>(Teacher-monitored)</div>
+            <div class="phase-right">
+                <h4>Review Check (10 min):</h4>
+                <ul>
+                    <li>Students complete QED Pack Q5 (chapter review): <span data-cfg="qed.5"></span></li>
+                </ul>
+                <h4>Task 2 and Reflection (5 min):</h4>
+                <ul>
+                    <li>Set <strong>Task 2</strong> (due before the Chapter-end Test), written in the exercise book: 🟢 <span data-cfg="task2.core"></span> · 🔵 <span data-cfg="task2.ext"></span></li>
+                    <li><span class="mindful">Mindful Check:</span> Students rate their interest in Chapter 9 on a 1–5 scale (fist to five) and write one topic they want to revise before the test.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==========================================
+         MEETING 6
+    =========================================== -->
+    <h2>📅 Meeting 6: Chapter-end Test</h2>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E5 EVALUATE | Chapter 9 Evaluation & Closure</span>
+            <span>[80 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Summative Test<br>(Teacher-monitored)</div>
+            <div class="phase-right">
+                <h4>Preparation (5 min):</h4>
+                <ul>
+                    <li>Collect <strong>Task 2</strong>. Remove visual aids; no calculators (Paper 2 style).</li>
+                </ul>
+                <h4>Chapter 9 Test (60 min):</h4>
+                <ul>
+                    <li>Distribute the Chapter 9 Evaluation (below). All students answer Part A (Core). All students attempt Part B (Extended).</li>
+                </ul>
+                <h4>Closure (15 min):</h4>
+                <ul>
+                    <li>Students list the two questions they found hardest and why. Collect papers.</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: SEN students receive extra time and a reader for question wording; EAL students may use the chapter glossary card.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==========================================
+         PRACTICE COMPILATION & EVALUATION
+    =========================================== -->
+    <h2>📝 Practice Compilation (Textbook, QED & Tasks)</h2>
+
+    <div class="worksheet-box">
+        <h3>Textbook Exercises per Meeting</h3>
+        <p>Meeting 1 (9.1): 🟢 Core: <span data-cfg="ex.1.core"></span> / 🔵 Extended: <span data-cfg="ex.1.ext"></span></p>
+        <p>Meeting 2 (9.1–9.2): 🟢 Core: <span data-cfg="ex.2.core"></span> / 🔵 Extended: <span data-cfg="ex.2.ext"></span></p>
+        <p>Meeting 3 (9.3): 🟢 Core: <span data-cfg="ex.3.core"></span> / 🔵 Extended: <span data-cfg="ex.3.ext"></span></p>
+        <p>Meeting 4 (9.4): 🟢 Core: <span data-cfg="ex.4.core"></span> / 🔵 Extended: <span data-cfg="ex.4.ext"></span></p>
+        <p>Meeting 5 (9.4 + review): 🟢 Core: <span data-cfg="ex.5.core"></span> / 🔵 Extended: <span data-cfg="ex.5.ext"></span></p>
+    </div>
+
+    <div class="worksheet-box">
+        <h3>QED Packs (Practice Check + Exit Ticket)</h3>
+        <p>Q1 Sequences: <span data-cfg="qed.1"></span></p>
+        <p>Q2 Harder sequences & types of number: <span data-cfg="qed.2"></span></p>
+        <p>Q3 Surds (🟢 rational/irrational & estimating roots): <span data-cfg="qed.3"></span></p>
+        <p>Q4 Sets & Venn diagrams: <span data-cfg="qed.4"></span></p>
+        <p>Q5 Chapter 9 review: <span data-cfg="qed.5"></span></p>
+    </div>
+
+    <div class="worksheet-box">
+        <h3>Task 1 (Set in Meeting 3, collected in Meeting 4)</h3>
+        <p>Textbook questions, written in the exercise book: 🟢 Core: <span data-cfg="task1.core"></span> / 🔵 Extended: <span data-cfg="task1.ext"></span></p>
+    </div>
+
+    <div class="worksheet-box">
+        <h3>Task 2 (Set in Meeting 5, collected before the Chapter-end Test)</h3>
+        <p>End-of-chapter questions, written in the exercise book: 🟢 Core: <span data-cfg="task2.core"></span> / 🔵 Extended: <span data-cfg="task2.ext"></span></p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>💯 Chapter 9 Evaluation (Used in Meeting 6)</h2>
+    <p><em>Instructions: Answer all questions. You must not use a calculator. Show all working steps clearly. Part A is compulsory for all students; all students should attempt Part B. Total: 30 Marks.</em></p>
+
+    <div class="worksheet-box">
+        <h3>Part A: Core (18 Marks)</h3>
+        <p>1. Here are the first four terms of a sequence: \( 5, \; 9, \; 13, \; 17, \dots \)<br>
+        a) Write down the next two terms. (1 mark)<br>
+        b) Find an expression for the \(n\)th term of the sequence. (2 marks)<br>
+        c) Show that 150 is not a term of this sequence. (2 marks)</p>
+        <p>2. The \(n\)th term of a sequence is \( n^2 + 3 \).<br>
+        a) Write down the first three terms of the sequence. (2 marks)<br>
+        b) Find the 10th term. (1 mark)</p>
+        <p>3. Find an expression for the \(n\)th term of the sequence \( 2, \; 5, \; 10, \; 17, \; 26, \dots \) (2 marks)</p>
+        <p>4. Here is a list of numbers: \( \quad 1 \quad 6 \quad 9 \quad 15 \quad 27 \quad \sqrt{7} \quad 0.4 \quad 31 \)<br>
+        From the list, write down<br>
+        a) a prime number, (1 mark) &nbsp; b) a square number, (1 mark) &nbsp; c) a cube number, (1 mark) &nbsp; d) an irrational number. (1 mark)</p>
+        <p>5. \( \mathscr{U} = \{1, 2, 3, \dots, 12\} \), \( A = \{\text{even numbers}\} \), \( B = \{\text{multiples of } 3\} \).<br>
+        a) Complete the Venn diagram. (2 marks)<br>
+        <svg class="venn-blank" viewBox="0 0 300 160" width="260" height="139" role="img" aria-label="Empty Venn diagram with sets A and B">
+            <rect x="2" y="2" width="296" height="156" fill="none" stroke="#333" stroke-width="2"/>
+            <text x="282" y="22" font-size="16" font-style="italic" text-anchor="end">𝒰</text>
+            <circle cx="115" cy="85" r="55" fill="none" stroke="#333" stroke-width="2"/>
+            <circle cx="185" cy="85" r="55" fill="none" stroke="#333" stroke-width="2"/>
+            <text x="62" y="30" font-size="16" font-weight="bold">A</text>
+            <text x="232" y="30" font-size="16" font-weight="bold">B</text>
+        </svg><br>
+        b) Find \( n(A \cup B) \). (1 mark)<br>
+        c) List the elements of \( A' \cap B \). (1 mark)</p>
+    </div>
+
+    <div class="worksheet-box">
+        <h3>Part B: Extended (12 Marks)</h3>
+        <p>6. Find an expression for the \(n\)th term of the sequence \( 2, \; 9, \; 28, \; 65, \; 126, \dots \) (2 marks)</p>
+        <p>7. Find an expression for the \(n\)th term, \(T_n\), of the sequence \( 6, \; 12, \; 24, \; 48, \dots \) (2 marks)</p>
+        <p>8. Simplify \( \sqrt{75} - \sqrt{12} \). Give your answer in the form \( k\sqrt{3} \). (2 marks)</p>
+        <p>9. Rationalise the denominator and simplify.<br>
+        a) \( \dfrac{6}{\sqrt{3}} \) (1 mark) &nbsp;&nbsp;&nbsp; b) \( \dfrac{4}{3 - \sqrt{5}} \) (2 marks)</p>
+        <p>10. \( \mathscr{U} = \{x \mid x \text{ is an integer}, \; 1 \le x \le 20\} \)<br>
+        \( P = \{\text{factors of } 12\} \), \( Q = \{\text{factors of } 18\} \), \( R = \{\text{prime numbers less than } 10\} \).<br>
+        a) List the elements of \( P \cap Q \cap R \). (1 mark)<br>
+        b) Is the statement \( 5 \in P \cap R \) true or false? Give a reason. (1 mark)<br>
+        c) List the elements of \( (P \cap Q)' \cap R \). (1 mark)</p>
+    </div>
+
+    <div class="signatures">
+        <div class="signature-block">
+            <div class="signature-title">Acknowledged by,<br><strong>Principal</strong></div>
+            <div class="signature-name">Imas Walijah, S.Pd., M.Ed</div>
+        </div>
+        <div class="signature-block">
+            <div class="signature-title"><br><strong>Subject Teacher</strong></div>
+            <div class="signature-name">Muhammad Ghozian Kafi Ahsan, S.Pd., M.Pd., Gr.</div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TEACHER ONLY: ANSWER KEY & MARK SCHEME
+    =========================================== -->
+    <div class="page-break"></div>
+    <h2>🔑 Teacher Only — Answer Key & Mark Scheme (Chapter 9 Evaluation)</h2>
+    <p style="font-size: 0.9em;"><em>M = method mark, A = accuracy mark (depends on the preceding M), B = independent mark. oe = or equivalent; ft = follow through. All answers were re-checked numerically.</em></p>
+
+    <div class="ms-wrap"><table class="ms-table">
+        <thead><tr><th style="width: 8%;">Q</th><th style="width: 30%;">Answer</th><th style="width: 10%;">Marks</th><th>Guidance</th></tr></thead>
+        <tbody>
+            <tr class="ms-part"><td colspan="4">Part A: Core (18 marks)</td></tr>
+            <tr><td>1a</td><td>21, 25</td><td>B1</td><td>Both terms needed.</td></tr>
+            <tr><td>1b</td><td>\( 4n + 1 \)</td><td>B2</td><td>B1 for \(4n + k\), \(k \ne 1\), or for \(4n\) seen.</td></tr>
+            <tr><td>1c</td><td>\( 4n + 1 = 150 \Rightarrow n = 37.25 \), not a whole number</td><td>M1 A1</td><td>M1 for forming the equation or for the terms 149 and 153 (\(n = 37, 38\)) seen. A1 for a correct conclusion with reason. Alternative: all terms are odd, 150 is even (M1 A1).</td></tr>
+            <tr><td>2a</td><td>4, 7, 12</td><td>B2</td><td>B1 for two correct terms.</td></tr>
+            <tr><td>2b</td><td>103</td><td>B1</td><td></td></tr>
+            <tr><td>3</td><td>\( n^2 + 1 \)</td><td>B2</td><td>B1 for \(n^2 + k\), \(k \ne 1\), or for second difference 2 identified.</td></tr>
+            <tr><td>4a</td><td>31</td><td>B1</td><td></td></tr>
+            <tr><td>4b</td><td>9 (or 1)</td><td>B1</td><td>Accept either; do not accept \( \sqrt{7} \).</td></tr>
+            <tr><td>4c</td><td>27 (or 1)</td><td>B1</td><td>Accept either.</td></tr>
+            <tr><td>4d</td><td>\( \sqrt{7} \)</td><td>B1</td><td>0.4 is rational (\( \frac{2}{5} \)): no mark.</td></tr>
+            <tr><td>5a</td><td>\(A\) only: 2, 4, 8, 10; \(A \cap B\): 6, 12; \(B\) only: 3, 9; outside: 1, 5, 7, 11</td><td>B2</td><td>B1 for at least three regions correct, or for \(A\) and \(B\) correct with the outside region missing.</td></tr>
+            <tr><td>5b</td><td>8</td><td>B1</td><td>ft from their diagram.</td></tr>
+            <tr><td>5c</td><td>3, 9</td><td>B1</td><td>ft from their diagram.</td></tr>
+            <tr class="ms-part"><td colspan="4">Part B: Extended (12 marks)</td></tr>
+            <tr><td>6</td><td>\( n^3 + 1 \)</td><td>B2</td><td>B1 for \(n^3 + k\), or for a constant third difference of 6 shown (differences 7, 19, 37, 61; 12, 18, 24; 6).</td></tr>
+            <tr><td>7</td><td>\( T_n = 3 \times 2^n \) oe (e.g. \( 6 \times 2^{n-1} \))</td><td>B2</td><td>B1 for \( k \times 2^n \) or for common ratio 2 identified.</td></tr>
+            <tr><td>8</td><td>\( 3\sqrt{3} \)</td><td>M1 A1</td><td>M1 for \( 5\sqrt{3} \) or \( 2\sqrt{3} \) seen.</td></tr>
+            <tr><td>9a</td><td>\( 2\sqrt{3} \)</td><td>B1</td><td>Accept \( \frac{6\sqrt{3}}{3} \) simplified to \( 2\sqrt{3} \) only.</td></tr>
+            <tr><td>9b</td><td>\( 3 + \sqrt{5} \)</td><td>M1 A1</td><td>M1 for multiplying by \( \frac{3 + \sqrt{5}}{3 + \sqrt{5}} \) with denominator \( 9 - 5 = 4 \) seen.</td></tr>
+            <tr><td>10a</td><td>2, 3</td><td>B1</td><td>\(P = \{1, 2, 3, 4, 6, 12\}\), \(Q = \{1, 2, 3, 6, 9, 18\}\), \(R = \{2, 3, 5, 7\}\).</td></tr>
+            <tr><td>10b</td><td>False: \( 5 \notin P \) (5 is not a factor of 12)</td><td>B1</td><td>Reason required.</td></tr>
+            <tr><td>10c</td><td>5, 7</td><td>B1</td><td>\(P \cap Q = \{1, 2, 3, 6\}\).</td></tr>
+        </tbody>
+    </table></div>
+
+    <div id="print-footer">Made with ❤️ by Mr Ghozi</div>
+    <script>document.getElementById('print-footer').style.display = 'block';</script>
 
     <script>
     /* =====================================================================
-       EDIT HERE: everything on this page comes from GUIDE.
-       - core / ext : book exercise numbers, e.g. 'Exercise 9.1 Q1–8'.
-                      Leave '' to show "to be filled".
-       - qed.url    : link to the QED pack. Leave '' to show "Coming soon".
-                      Use qed: null for a meeting with no pack.
-       - opener.kit : number of the Interactive Media file in this topic
-                      (1 = im-01.html). Use null when there is no kit page.
-       - format     : how the book practice runs this meeting (small label
-                      on the card), e.g. 'Mini whiteboards'. '' hides it.
-       - task       : short note for a written task, or ''.
+       EDIT HERE: textbook exercise numbers, QED links and tasks.
+       Each value appears automatically everywhere it is used above.
+       Leave '' to show "[to be filled]".
        ===================================================================== */
-    const GUIDE = {
-        topicId: 9,           // must match the topic id in data.js
-        book: 'Cambridge IGCSE Mathematics Core and Extended, 3rd edition (Morrison & Hamshaw)',
-        qedHome: 'https://qed.alhazed.my.id',
-        meetings: [
-            {
-                title: 'Sequences', sections: '9.1',
-                opener: { text: 'Pattern 100', kit: 1 },
-                core: '', ext: '',
-                qed: { label: 'QED Pack Q1', url: '' },
-                format: 'Mini whiteboards',
-                task: ''
-            },
-            {
-                title: 'Sequences (continued) and types of number', sections: '9.1 – 9.2',
-                opener: { text: 'Board work (no kit page)', kit: null },
-                core: '', ext: '',
-                qed: { label: 'QED Pack Q2', url: '' },
-                format: 'Paired relay',
-                task: ''
-            },
-            {
-                title: 'Surds', sections: '9.3',
-                opener: { text: 'True or false: surds', kit: 2 },
-                core: '', ext: '',
-                qed: { label: 'QED Pack Q3', url: '' },
-                format: 'Spot the mistake + exam questions',
-                task: 'Task 1'
-            },
-            {
-                title: 'Sets', sections: '9.4',
-                opener: { text: 'Board work (no kit page)', kit: null },
-                core: '', ext: '',
-                qed: { label: 'QED Pack Q4', url: '' },
-                format: 'Mini whiteboards',
-                task: ''
-            },
-            {
-                title: 'Sets (continued) and chapter review', sections: '9.4 + review',
-                opener: { text: 'Shade the Venn', kit: 3 },
-                core: '', ext: '',
-                qed: { label: 'QED Pack Q5', url: '' },
-                format: 'Paired relay',
-                task: 'Task 2'
-            },
-            {
-                title: 'Chapter-end Test', sections: 'Chapter 9', test: true,
-                opener: null,
-                core: null, ext: null,
-                qed: null,
-                format: 'Chapter-end Test',
-                task: ''
-            }
-        ]
+    const LP_CONFIG = {
+        exercises: {
+            1: { core: '', ext: '' },   // Meeting 1, 9.1, e.g. 'Exercise 9.1 Q1–8'
+            2: { core: '', ext: '' },   // Meeting 2, 9.1–9.2
+            3: { core: '', ext: '' },   // Meeting 3, 9.3
+            4: { core: '', ext: '' },   // Meeting 4, 9.4
+            5: { core: '', ext: '' }    // Meeting 5, 9.4 + review
+        },
+        qed: { 1: '', 2: '', 3: '', 4: '', 5: '' },   // full links, e.g. 'https://qed.alhazed.my.id/…'
+        task1: { core: '', ext: '' },   // Meeting 3 → 4
+        task2: { core: '', ext: '' }    // Meeting 5 → Chapter-end Test
     };
     /* ===================================================================== */
-
-    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-    function orTbc(s) { return s ? esc(s) : '<span class="tbc">to be filled</span>'; }
-    function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
-
-    // Inside the kit (iframe) a link goes to the kit's hash route so the menu follows;
-    // opened on its own (new tab / file://) it goes straight to the file next to this one.
-    let inKit = false;
-    try { inKit = window.top !== window.self; } catch (_) { inKit = true; }
-    function kitHref(index) {
-        const file = 'im-' + String(index).padStart(2, '0') + '.html';
-        return inKit ? '../../../index.html#/dm/9/' + GUIDE.topicId + '?type=im&index=' + index : file;
-    }
-
-    document.getElementById('tools').innerHTML = [
-        ['📘 Textbook', 'Main practice, written in your exercise book.'],
-        ['📱 QED', 'Digital practice, exit ticket and review (' + GUIDE.qedHome.replace(/^https?:\/\//, '') + ').'],
-        ['🖥️ This kit', 'Opening activities for the whole class.']
-    ].map(t => `<div class="tool"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
-
-    document.getElementById('meetings').innerHTML = GUIDE.meetings.map((m, i) => {
-        let opener = '—';
-        if (m.opener) {
-            opener = m.opener.kit
-                ? `<a class="kit-link" href="${kitHref(m.opener.kit)}" target="${inKit ? '_top' : '_self'}">▶ ${esc(m.opener.text)}</a>`
-                : esc(m.opener.text);
-        }
-        const book = (m.core === null && m.ext === null) ? '—'
-            : `<span class="lane">🟢 Core: ${orTbc(m.core)}</span><span class="lane">🔵 Extended: ${orTbc(m.ext)}</span>`;
-        let qed;
-        if (!m.qed) qed = `<span class="qed-btn none">No QED pack</span>`;
-        else if (safeUrl(m.qed.url)) qed = `<a class="qed-btn" href="${esc(safeUrl(m.qed.url))}" target="_blank" rel="noopener noreferrer">📱 ${esc(m.qed.label)}</a>`;
-        else qed = `<span class="qed-btn off" title="Link not added yet">📱 ${esc(m.qed.label)} · coming soon</span>`;
-        return `<div class="card${m.test ? ' test' : ''}">
-            <div class="card-head"><span class="no">${i + 1}</span><h3>${esc(m.title)}<small>Meeting ${i + 1} · ${esc(m.sections)}</small></h3></div>
-            <div class="card-body">
-                ${m.format ? `<span class="fmt">✏️ ${esc(m.format)}</span>` : ''}
-                <div class="row"><span class="k">Start</span><span>${opener}</span></div>
-                <div class="row"><span class="k">Book</span><span>${book}</span></div>
-                ${m.task ? `<div class="task">📝 ${esc(m.task)}</div>` : ''}
-                <div class="card-foot">${qed}</div>
-            </div>
-        </div>`;
-    }).join('');
-
-    document.getElementById('book-ref').textContent = 'Book: ' + GUIDE.book;
+    (function () {
+        const get = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), {
+            ex: LP_CONFIG.exercises, qed: LP_CONFIG.qed, task1: LP_CONFIG.task1, task2: LP_CONFIG.task2 });
+        document.querySelectorAll('[data-cfg]').forEach(el => {
+            const path = el.dataset.cfg, v = get(path);
+            el.textContent = '';
+            if (!v) { el.className = 'cfg-tbc'; el.textContent = path.startsWith('qed') ? '[link to be added]' : '[to be filled]'; return; }
+            if (path.startsWith('qed') && /^https?:\/\//i.test(v)) {
+                const a = document.createElement('a'); a.href = v; a.textContent = v; a.target = '_blank'; a.rel = 'noopener noreferrer'; el.appendChild(a);
+            } else el.textContent = v;
+        });
+    })();
     </script>
 </body>
 </html>

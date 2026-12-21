@@ -253,7 +253,13 @@ const LEARNING_KIT_DATA = {
           slug: "t09-sequences-surds-and-sets",
           title: "Sequences, Surds and Sets",
           sections: {
-            lp: { label: "Lesson Plan", files: [{ file: "lp.html", title: "Chapter 9 Guide" }] },
+            lp: {
+              label: "Lesson Plan",
+              files: [
+                { index: 1, file: "lp.html", title: "Lesson Plan" },
+                { index: 2, file: "guide.html", title: "Chapter 9 Guide (students)" },
+              ],
+            },
             im: {
               label: "Interactive Media",
               files: [

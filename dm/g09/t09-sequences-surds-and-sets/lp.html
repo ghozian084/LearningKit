@@ -134,6 +134,7 @@
         .ms-table .ms-part td { background-color: #f0f4f8; font-weight: bold; color: var(--primary); }
         .venn-blank { margin: 6px 0; }
         .ms-wrap { overflow-x: auto; }
+        [data-cfg] a { overflow-wrap: anywhere; word-break: break-all; }
     </style>
 </head>
 <body>
@@ -650,11 +651,13 @@
 
     <div class="worksheet-box">
         <h3>Textbook Exercises per Meeting</h3>
+        <p style="font-size: 0.9em;"><em>Textbook: Morrison &amp; Hamshaw, 3rd ed.</em></p>
         <p>Meeting 1 (9.1): 🟢 Core: <span data-cfg="ex.1.core"></span> / 🔵 Extended: <span data-cfg="ex.1.ext"></span></p>
         <p>Meeting 2 (9.1–9.2): 🟢 Core: <span data-cfg="ex.2.core"></span> / 🔵 Extended: <span data-cfg="ex.2.ext"></span></p>
         <p>Meeting 3 (9.3): 🟢 Core: <span data-cfg="ex.3.core"></span> / 🔵 Extended: <span data-cfg="ex.3.ext"></span></p>
         <p>Meeting 4 (9.4): 🟢 Core: <span data-cfg="ex.4.core"></span> / 🔵 Extended: <span data-cfg="ex.4.ext"></span></p>
         <p>Meeting 5 (9.4 + review): 🟢 Core: <span data-cfg="ex.5.core"></span> / 🔵 Extended: <span data-cfg="ex.5.ext"></span></p>
+        <p style="font-size: 0.9em;"><strong>📌 Teacher note:</strong> Exercise 9.6 and Practice questions 11–13 (recurring decimals) are outside the 0607 syllabus and are not set.</p>
     </div>
 
     <div class="worksheet-box">
@@ -780,11 +783,11 @@
        ===================================================================== */
     const LP_CONFIG = {
         exercises: {
-            1: { core: '', ext: '' },   // Meeting 1, 9.1, e.g. 'Exercise 9.1 Q1–8'
-            2: { core: '', ext: '' },   // Meeting 2, 9.1–9.2
-            3: { core: '', ext: '' },   // Meeting 3, 9.3
-            4: { core: '', ext: '' },   // Meeting 4, 9.4
-            5: { core: '', ext: '' }    // Meeting 5, 9.4 + review
+            1: { core: 'Ex 9.1 Q1–2; Ex 9.2 Q1, Q3, Q4', ext: 'Ex 9.2 Q5, Q6, Q10' },   // Meeting 1, 9.1, e.g. 'Exercise 9.1 Q1–8'
+            2: { core: 'Ex 9.3 (a–d); Ex 9.4 Q1a–f, Q2; Ex 9.5 Q1–3', ext: 'Ex 9.2 Q11, Q12, Q13; Ex 9.4 Q1g–h, Q3–5' },   // Meeting 2, 9.1–9.2
+            3: { core: 'finish Ex 9.5; Practice questions Q2 (sequence review)', ext: 'Ex 9.7 Q1, Q6, Q7; Ex 9.8 Q1, Q3, Q5 (extension: Ex 9.9)' },   // Meeting 3, 9.3
+            4: { core: 'Ex 9.10 Q1, Q3, Q4; Ex 9.11 Q1, Q2, Q5; Ex 9.12 Q1, Q2', ext: 'Ex 9.11 Q3, Q4; Ex 9.13 Q1–3' },   // Meeting 4, 9.4
+            5: { core: 'Ex 9.12 Q3, Q4, Q5, Q7', ext: 'Ex 9.12 Q6, Q8; Ex 9.13 Q5' }    // Meeting 5, 9.4 + review
         },
         qed: {
             1: 'https://qed.alhazed.my.id/latihan/FTPzhPPldSuUKPDbXLI4',
@@ -793,8 +796,8 @@
             4: 'https://qed.alhazed.my.id/latihan/1fdcIxbFgXaGuyR5qYAc',
             5: 'https://qed.alhazed.my.id/latihan/PnjlBwCSqzhJPOyeCECA'
         },   // full links, e.g. 'https://qed.alhazed.my.id/…'
-        task1: { core: '', ext: '' },   // Meeting 3 → 4
-        task2: { core: '', ext: '' }    // Meeting 5 → Chapter-end Test
+        task1: { core: 'Practice questions Q1, Q2', ext: 'Practice questions Q1, Q3, Q5, Q7' },   // Meeting 3 → 4
+        task2: { core: 'Practice questions Q9, Q10, Q14, Q18', ext: 'Practice questions Q6, Q8, Q15, Q16' }    // Meeting 5 → Chapter-end Test
     };
     /* ===================================================================== */
     (function () {

@@ -268,6 +268,12 @@ const LEARNING_KIT_DATA = {
                 { index: 3, file: "im-03.html", title: "Interactive Media 3 Shade the Venn (Meeting 5)" },
               ],
             },
+            ws: {
+              label: "Worksheet",
+              files: [
+                { index: 1, file: "ws-01.html", title: "Chapter 9 Tasks (Task 1 Meeting 3, Task 2 Meeting 5)" },
+              ],
+            },
           },
         },
       ],

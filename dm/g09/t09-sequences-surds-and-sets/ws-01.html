@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 9 Tasks</title>
+    <style>
+        :root { --primary: #1a365d; --secondary: #2b6cb0; --accent: #ebf8ff; --success: #38a169; --danger: #e53e3e; --warn: #dd6b20; --bg-color: #f7fafc; --border-color: #e2e8f0;
+                --u: #2b6cb0; --f: #6b46c1; --c: #2f855a; --i: #c05621; --ext: #3182ce; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-color); color: #2d3748; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        body.proj { font-size: 1.3rem; }
+        header { background: var(--primary); color: white; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 1.4em; }
+        .hdr-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .badge { background: var(--secondary); padding: 5px 10px; border-radius: 5px; font-size: 0.85em; }
+        .hdr-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 5px; padding: 6px 10px; font-size: 0.85em; cursor: pointer; font-family: inherit; }
+        .hdr-btn:hover, .hdr-btn.on { background: rgba(255,255,255,0.28); }
+        .tabs { display: flex; background: #2d3748; padding: 0 16px; overflow-x: auto; }
+        .tab-btn { background: none; border: none; color: #a0aec0; padding: 14px; font-size: 1.02em; cursor: pointer; font-weight: bold; border-bottom: 4px solid transparent; white-space: nowrap; font-family: inherit; }
+        .tab-btn:hover { color: white; }
+        .tab-btn.active { color: white; border-bottom-color: #63b3ed; }
+        .main-content { flex: 1; padding: 18px 22px 24px; display: flex; flex-direction: column; align-items: center; }
+        .wrap { width: 100%; max-width: 1150px; }
+        .wrap.wide { max-width: 1760px; }
+        .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .seg { display: inline-flex; border: 2px solid var(--secondary); border-radius: 8px; overflow: hidden; }
+        .seg button { background: #fff; color: var(--secondary); border: none; padding: 8px 16px; font-weight: bold; font-size: 1em; cursor: pointer; font-family: inherit; }
+        .seg button + button { border-left: 2px solid var(--secondary); }
+        .seg button.on { background: var(--secondary); color: #fff; }
+        .note { color: #4a5568; font-size: 0.92em; }
+
+        .sheets { display: grid; grid-template-columns: 1fr; gap: 18px; }
+        .sheets.both { grid-template-columns: 1fr 1fr; font-size: 0.9em; }
+        .sheet { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 18px 24px 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .sh-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 3px solid var(--primary); padding-bottom: 8px; margin-bottom: 10px; }
+        .sh-title { font-size: 1.35em; font-weight: bold; color: var(--primary); line-height: 1.2; }
+        .sh-title small { display: block; font-size: 0.62em; color: #718096; font-weight: normal; margin-top: 3px; }
+        .ver { flex: 0 0 auto; font-weight: 800; font-size: 1.25em; color: #fff; background: var(--primary); border-radius: 8px; padding: 4px 14px; letter-spacing: 0.5px; }
+        .ver.b { background: #744210; }
+        .rules { font-size: 0.9em; color: #4a5568; margin: 0 0 10px; }
+        .ctx { font-size: 1.08em; line-height: 1.5; margin: 6px 0 10px; }
+        .parts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+        .part { display: grid; grid-template-columns: 2.2em 7.2em 1fr auto; gap: 8px; align-items: baseline; font-size: 1.05em; line-height: 1.45; }
+        .part .pl { font-weight: bold; color: var(--primary); }
+        .part .mk { font-weight: bold; color: #4a5568; white-space: nowrap; }
+        .step { display: inline-block; justify-self: start; font-size: 0.72em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.4px; padding: 2px 7px; border-radius: 4px; color: #fff; }
+        .step.u { background: var(--u); } .step.f { background: var(--f); } .step.c { background: var(--c); } .step.i { background: var(--i); }
+        .step.x { background: transparent; color: var(--ext); border: 1.5px solid var(--ext); }
+        .ext-head { margin: 14px 0 6px; padding: 6px 10px; border-left: 5px solid var(--ext); background: #ebf8ff; color: var(--primary); font-weight: bold; border-radius: 3px; }
+        .ext-head span { font-weight: normal; color: #4a5568; }
+        .total { text-align: right; font-weight: bold; color: var(--primary); margin-top: 10px; font-size: 0.95em; }
+        .legend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.85em; color: #4a5568; }
+        .kbd { font-size: 0.8em; color: #718096; text-align: center; margin-top: 14px; }
+        kbd { background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 3px; padding: 0 5px; font-family: inherit; }
+
+        /* maths without an external library */
+        .m { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; white-space: nowrap; }
+        .v { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; }
+        .rad { white-space: nowrap; font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; }
+        .rad .ri { border-top: 0.07em solid currentColor; padding: 0 0.08em; margin-left: -0.05em; }
+
+        #print { display: none; }
+
+        @media (max-width: 760px) {
+            header { padding: 10px 14px; } header h1 { font-size: 1.15em; }
+            .main-content { padding: 12px 10px 20px; }
+            .sheets.both { grid-template-columns: 1fr; font-size: 1em; }
+            .sheet { padding: 14px 14px 16px; }
+            .part { grid-template-columns: 2em 1fr auto; }
+            .part .step { grid-column: 2; grid-row: 1; }
+            .part .tx { grid-column: 2 / 4; grid-row: 2; }
+            .part .mk { grid-column: 3; grid-row: 1; }
+            .kbd { display: none; }
+        }
+
+        /* ---------- print: Version A and Version B, one full A4 sheet each ---------- */
+        @page { size: A4; margin: 0; }
+        @media print {
+            body { background: none; display: block; font-size: 12.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            header, .tabs, .main-content { display: none !important; }
+            #print { display: block; }
+            .page { width: 210mm; height: 296mm; padding: 14mm 16mm 12mm; display: flex; flex-direction: column; overflow: hidden; position: relative; break-after: page; page-break-after: always; }
+            .page:last-child { break-after: auto; page-break-after: auto; }
+            .page .sheet { border: none; box-shadow: none; padding: 0; flex: 1; display: flex; flex-direction: column; font-size: 13.5pt; }
+            .page .sh-title { font-size: 17pt; }
+            .page .parts { flex: 1; justify-content: space-evenly; gap: 0; }
+            .page .ext-wrap { display: flex; flex-direction: column; }
+            .page .ext-wrap .parts { gap: 4mm; margin-bottom: 2mm; }
+            .page .footer { position: absolute; bottom: 5mm; left: 0; right: 0; text-align: center; font-size: 8pt; font-style: italic; color: #666; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📝 Chapter 9 Tasks</h1>
+        <div class="hdr-tools">
+            <span class="badge">Graded · in class · 25 min · 10 marks</span>
+            <button class="hdr-btn" id="projBtn" type="button" title="Bigger text for the projector">🔍 Projector size</button>
+            <button class="hdr-btn" id="fsBtn" type="button" title="Full screen">⛶ Full screen</button>
+            <button class="hdr-btn" id="printBtn" type="button" title="Print Version A and Version B of this task, one A4 page each">🖨️ Print A + B</button>
+        </div>
+    </header>
+    <div class="tabs" id="tabs"></div>
+    <div class="main-content"><div class="wrap" id="wrap">
+        <div class="bar">
+            <div class="seg" id="verSeg">
+                <button type="button" data-v="A">Version A</button>
+                <button type="button" data-v="B">Version B</button>
+                <button type="button" data-v="AB" title="Both versions side by side, for one projector">A + B</button>
+            </div>
+            <div class="legend">Steps: <span class="step u">Understand</span> → <span class="step f">Formulate</span> → <span class="step c">Calculate</span> → <span class="step i">Interpret</span></div>
+        </div>
+        <div class="sheets" id="sheets"></div>
+        <p class="kbd"><kbd>1</kbd> <kbd>2</kbd> task · <kbd>A</kbd> <kbd>B</kbd> version · <kbd>S</kbd> A + B side by side · <kbd>F</kbd> full screen · <kbd>P</kbd> print</p>
+    </div></div>
+    <div id="print"></div>
+
+    <script>
+    /* =====================================================================
+       Chapter 9 Tasks: questions only. The mark schemes and score records
+       are in the lesson plan (Teacher Only section), never on this page.
+       Each part: [label, step, text, marks]. step: u, f, c, i or x (Extended).
+       Text is fixed HTML written here (no user input).
+       ===================================================================== */
+    const v = s => `<span class="v">${s}</span>`;
+    const rt = s => `<span class="rad">√<span class="ri">${s}</span></span>`;
+    const m = s => `<span class="m">${s}</span>`;
+
+    function task1(V) {
+        const d = V === 'A' ? [5, 9, 13] : [7, 12, 17];
+        const g = V === 'A' ? '3, 8, 15, 24, …' : '4, 10, 18, 28, …';
+        const h = V === 'A' ? [18, 3] : [50, 5];
+        return {
+            ctx: `A batik artist decorates a border with dots. Pattern 1 has ${d[0]} dots, Pattern 2 has ${d[1]} dots, Pattern 3 has ${d[2]} dots, and the pattern continues in the same way.`,
+            core: [
+                ['(a)', 'u', 'Write down the term-to-term rule.', 1],
+                ['(b)', 'u', 'Write down the number of dots in Pattern 4 and Pattern 5.', 1],
+                ['(c)', 'f', `Find an expression for the number of dots in Pattern ${v('n')}.`, 2],
+                ['(d)', 'c', 'Find the number of dots in Pattern 50.', 1],
+                ['(e)', 'i', 'The artist has enough wax for 150 dots. Can a pattern use exactly 150 dots? Explain your answer.', 2],
+                ['(f)', 'i', 'What is the largest pattern number the artist can make with 150 dots?', 1]
+            ],
+            extIntro: '',
+            ext: [
+                ['(g)', 'x', `A second border uses ${g} tiles. Find the ${v('n')}th term.`, 1],
+                ['(h)', 'x', `A square tile has area ${h[0]} cm². Show that its side length is ${h[1]}${rt(2)} cm.`, 1]
+            ]
+        };
+    }
+    function task2(V) {
+        const n = V === 'A' ? [32, 18, 14, 5] : [30, 16, 15, 4];
+        const P = V === 'A' ? 'even numbers' : 'odd numbers';
+        const R = V === 'A' ? 'factors of 12' : 'factors of 18';
+        const g = V === 'A' ? `${v('P')} ∩ ${v('Q')} ∩ ${v('R')}′` : `${v('P')} ∩ ${v('Q')}′ ∩ ${v('R')}`;
+        return {
+            ctx: `In a class of ${n[0]} students, ${n[1]} join Pencak Silat (${v('S')}), ${n[2]} join Angklung (${v('A')}) and ${n[3]} join neither club. Let ${v('x')} be the number of students who join both clubs.`,
+            core: [
+                ['(a)', 'u', `Explain in words what ${m(v('n') + '(' + v('S') + ' ∩ ' + v('A') + ')')} means here.`, 1],
+                ['(b)', 'f', `Write an equation in ${v('x')}.`, 2],
+                ['(c)', 'c', `Solve your equation to find ${v('x')}.`, 1],
+                ['(d)', 'c', 'Draw a Venn diagram showing the number of students in each region.', 2],
+                ['(e)', 'i', `Find ${m(v('n') + '(' + v('S') + ' ∪ ' + v('A') + ')')}.`, 1],
+                ['(f)', 'i', `Find ${m(v('n') + '(' + v('S') + '′ ∩ ' + v('A') + ')')} and describe this group of students in words.`, 1]
+            ],
+            extIntro: `${m('𝒰 = {1, 2, …, 12}')}, ${m(v('P') + ' = {' + P + '}')}, ${m(v('Q') + ' = {multiples of 3}')}, ${m(v('R') + ' = {' + R + '}')}.`,
+            ext: [
+                ['(g)', 'x', `List the elements of ${m(g)}.`, 1],
+                ['(h)', 'x', `Find ${m(v('n') + '(' + v('P') + ' ∪ ' + v('Q') + ' ∪ ' + v('R') + ')')}.`, 1]
+            ]
+        };
+    }
+    const TASKS = [
+        { tab: 'Task 1 · Sequences and surds (Meeting 3)', title: 'Task 1: Sequences and Surds', meeting: 'Meeting 3', build: task1 },
+        { tab: 'Task 2 · Sets (Meeting 5)', title: 'Task 2: Sets', meeting: 'Meeting 5', build: task2 }
+    ];
+    const STEP = { u: 'Understand', f: 'Formulate', c: 'Calculate', i: 'Interpret', x: 'Extended' };
+
+    // Self-check: 8 Core marks + 2 Extended marks in every task and version.
+    TASKS.forEach((T, k) => ['A', 'B'].forEach(V => {
+        const q = T.build(V), s = a => a.reduce((t, p) => t + p[3], 0);
+        if (s(q.core) !== 8 || s(q.ext) !== 2) console.error('Marks do not add up: Task ' + (k + 1) + ' Version ' + V);
+    }));
+
+    /* ---------- rendering ---------- */
+    let cur = 0, ver = 'A';
+    function partHtml(p) {
+        return `<li class="part"><span class="pl">${p[0]}</span><span class="step ${p[1]}">${STEP[p[1]]}</span><span class="tx">${p[2]}</span><span class="mk">[${p[3]}]</span></li>`;
+    }
+    function sheetHtml(k, V) {
+        const T = TASKS[k], q = T.build(V);
+        return `<div class="sheet">
+            <div class="sh-head">
+                <div class="sh-title">${T.title}<small>Grade 9 · Chapter 9 · ${T.meeting} · 25 minutes · 10 marks (🟢 Core 8 + 🔵 Extended 2)</small></div>
+                <div class="ver${V === 'B' ? ' b' : ''}">Version ${V}</div>
+            </div>
+            <p class="rules">Work on your own. Write <b>“Task ${k + 1}, Version ${V}”</b> at the top of a new page in your exercise book. Copy each part with its step label and show all your working.</p>
+            <div class="ctx">${q.ctx}</div>
+            <ol class="parts">${q.core.map(partHtml).join('')}</ol>
+            <div class="ext-wrap">
+                <div class="ext-head">🔵 Extended <span>(2 marks)</span>${q.extIntro ? `<div class="ctx" style="margin: 4px 0 0; font-weight: normal; color: #2d3748;">${q.extIntro}</div>` : ''}</div>
+                <ol class="parts">${q.ext.map(partHtml).join('')}</ol>
+            </div>
+            <div class="total">Total: 10 marks</div>
+        </div>`;
+    }
+    function render() {
+        document.querySelectorAll('.tab-btn').forEach((b, k) => b.classList.toggle('active', k === cur));
+        document.querySelectorAll('#verSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === ver));
+        const box = document.getElementById('sheets');
+        box.classList.toggle('both', ver === 'AB');
+        document.getElementById('wrap').classList.toggle('wide', ver === 'AB');
+        box.innerHTML = ver === 'AB' ? sheetHtml(cur, 'A') + sheetHtml(cur, 'B') : sheetHtml(cur, ver);
+        document.getElementById('print').innerHTML = ['A', 'B'].map(V =>
+            `<div class="page">${sheetHtml(cur, V)}<div class="footer">Made with ❤️ by Mr Ghozi</div></div>`).join('');
+    }
+    document.getElementById('tabs').innerHTML = TASKS.map((T, k) => `<button class="tab-btn" type="button" data-k="${k}">${T.tab}</button>`).join('');
+    document.getElementById('tabs').addEventListener('click', e => {
+        const b = e.target.closest('.tab-btn'); if (!b) return;
+        cur = +b.dataset.k; render();
+    });
+    document.getElementById('verSeg').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        ver = b.dataset.v; render();
+    });
+
+    /* ---------- projector size, full screen, print, keyboard ---------- */
+    const projBtn = document.getElementById('projBtn');
+    function setProj(on) { document.body.classList.toggle('proj', on); projBtn.classList.toggle('on', on); }
+    projBtn.onclick = () => setProj(!document.body.classList.contains('proj'));
+    if (window.innerWidth >= 1280 && window.innerHeight >= 700) setProj(true);
+    function fullScreen() {
+        const d = document;
+        if (d.fullscreenElement) { d.exitFullscreen(); return; }
+        if (d.fullscreenEnabled && d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => window.open(location.href, '_blank'));
+        else window.open(location.href, '_blank');   // inside the kit frame: open on its own
+    }
+    document.getElementById('fsBtn').onclick = fullScreen;
+    document.getElementById('printBtn').onclick = () => window.print();
+    document.addEventListener('keydown', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = e.key.toLowerCase();
+        if (k === '1' || k === '2') { cur = +k - 1; render(); }
+        else if (k === 'a' || k === 'b') { ver = k.toUpperCase(); render(); }
+        else if (k === 's') { ver = 'AB'; render(); }
+        else if (k === 'f') fullScreen();
+        else if (k === 'p') window.print();
+    });
+    render();
+    </script>
+</body>
+</html>

@@ -41,7 +41,6 @@
         .qed-btn:hover { background: var(--primary); }
         .qed-btn.off { background: #cbd5e0; color: #4a5568; cursor: not-allowed; }
         .qed-btn.none { background: transparent; color: #a0aec0; border: 2px dashed #cbd5e0; cursor: default; }
-        .card.test .card-head { background: #742a2a; }
         footer { text-align: center; color: #718096; font-size: 0.85em; padding: 10px 0 0; }
         @media (max-width: 700px) {
             header { padding: 12px 16px; } header h1 { font-size: 1.15em; }
@@ -54,14 +53,14 @@
 <body>
     <header>
         <h1>🧭 Chapter 9 Guide: Sequences, Surds and Sets</h1>
-        <span class="badge">Grade 9 · 6 meetings</span>
+        <span class="badge">Grade 9 · 5 meetings</span>
     </header>
 
     <main>
         <div class="module">
             <h2>How this chapter works</h2>
             <div class="tools" id="tools"></div>
-            <p class="legend">Every meeting: <b>Start</b> (opening activity) → <b>Practise</b> (book exercises, 🟢 Core first, then 🔵 Extended) → <b>Check</b> (QED pack). Book exercises are practice: you check them yourself and they are not graded.<br>Meetings 3 and 5 also have a graded <b>Task</b> (25 min), done in class on your own and marked by the teacher.</p>
+            <p class="legend">Meetings: <b>Start</b> (opening activity) → <b>Practise</b> (book exercises, 🟢 Core first, then 🔵 Extended; in Meeting 3, Extended students start with surds) → <b>Check</b> (QED pack). Book exercises are practice: you check them yourself and they are not graded.<br>Meetings 3 and 5 also have a graded <b>Task</b> (25 min), done in class on your own and marked by the teacher. The second half of Meeting 5 is a review and is not graded.<br>There is no chapter test. Chapters 9 and 10 are assessed in the <b>EASE Common Assessment</b>, 25–29 January 2027.</p>
         </div>
         <div class="grid" id="meetings"></div>
         <footer id="book-ref"></footer>
@@ -91,7 +90,7 @@
             {
                 title: 'Sequences', sections: '9.1',
                 opener: { text: 'Pattern 100', kit: 1 },
-                core: 'Ex 9.1 Q1–2; Ex 9.2 Q1, Q3, Q4', ext: 'Ex 9.2 Q5, Q6, Q10',
+                core: 'Ex 9.1 Q1–2; Ex 9.2 Q1, Q3 (except c, h), Q4', ext: 'Ex 9.2 Q5, Q6, Q10',
                 qed: { label: 'QED Pack Q1', url: 'https://qed.alhazed.my.id/latihan/FTPzhPPldSuUKPDbXLI4' },
                 format: 'Mini whiteboards',
                 task: ''
@@ -99,7 +98,7 @@
             {
                 title: 'Sequences (continued) and types of number', sections: '9.1 – 9.2',
                 opener: { text: 'Board work (no kit page)', kit: null },
-                core: 'Ex 9.3 (a–d); Ex 9.4 Q1a–f, Q2; Ex 9.5 Q1–3', ext: 'Ex 9.2 Q11, Q12, Q13; Ex 9.4 Q1g–h, Q3–5',
+                core: 'Ex 9.3 (a–d); Ex 9.2 Q3h; Ex 9.5 Q1–3', ext: 'Ex 9.2 Q3c, Q11, Q12, Q13; Ex 9.4 Q1–5',
                 qed: { label: 'QED Pack Q2', url: 'https://qed.alhazed.my.id/latihan/qt4Qwg7pMY71I6dISHLy' },
                 format: 'Paired relay',
                 task: ''
@@ -107,18 +106,17 @@
             {
                 title: 'Surds', sections: '9.3',
                 opener: { text: 'True or false: surds', kit: 2 },
-                core: 'finish Ex 9.5; Practice questions Q2 (sequence review)', ext: 'Ex 9.7 Q1, Q6, Q7; Ex 9.8 Q1, Q3, Q5 (extension: Ex 9.9)',
+                core: 'finish Ex 9.5; Practice questions Q2', ext: 'Ex 9.7 Q1, Q6, Q7; Ex 9.8 Q1, Q3, Q5',
                 qed: { label: 'QED Pack Q3', url: 'https://qed.alhazed.my.id/latihan/3oABH0w8I1PaSnlQo5YI' },
                 format: 'Spot the mistake + textbook practice',
                 timing: 'Start 10′ · Learn 10′ · Practise 25′ · Task 25′ · Check 10′',
-                extHome: true,
                 task: 'Task 1: Sequences and surds (graded). In class, 25 minutes, on your own, in your exercise book. 10 marks (Core 8 + Extended 2). Exercise books are collected at the end of the lesson.',
                 home: 'Core: Practice questions Q1, Q2. Extended: Practice questions Q1, Q3, Q5, Q7.'
             },
             {
                 title: 'Sets', sections: '9.4',
                 opener: { text: 'Board work (no kit page)', kit: null },
-                core: 'Ex 9.10 Q1, Q3, Q4; Ex 9.11 Q1, Q2, Q5; Ex 9.12 Q1, Q2', ext: 'Ex 9.11 Q3, Q4; Ex 9.13 Q1–3',
+                core: 'Ex 9.10 Q1; Ex 9.11 Q1, Q5; Ex 9.12 Q1, Q4, Q7', ext: 'Ex 9.10 Q4; Ex 9.11 Q3; Ex 9.12 Q6; Ex 9.13 Q1, Q3',
                 qed: { label: 'QED Pack Q4', url: 'https://qed.alhazed.my.id/latihan/1fdcIxbFgXaGuyR5qYAc' },
                 format: 'Mini whiteboards',
                 task: ''
@@ -126,21 +124,12 @@
             {
                 title: 'Sets (continued) and chapter review', sections: '9.4 + review',
                 opener: { text: 'Shade the Venn', kit: 3 },
-                core: 'Ex 9.12 Q3, Q4, Q5, Q7', ext: 'Ex 9.12 Q6, Q8; Ex 9.13 Q5',
+                core: 'Ex 9.12 Q3, Q5', ext: 'Ex 9.12 Q8',
                 qed: { label: 'QED Pack Q5', url: 'https://qed.alhazed.my.id/latihan/PnjlBwCSqzhJPOyeCECA' },
-                format: 'Paired relay',
-                timing: 'Start 10′ · Learn 10′ · Practise 25′ · Task 25′ · Check 10′',
-                extHome: true,
-                task: 'Task 2: Sets (graded). In class, 25 minutes, on your own, in your exercise book. 10 marks (Core 8 + Extended 2). Exercise books are collected at the end of the lesson.',
-                home: 'Core: Practice questions Q9, Q10, Q14, Q18. Extended: Practice questions Q6, Q8, Q15, Q16.'
-            },
-            {
-                title: 'Chapter-end Test', sections: 'Chapter 9', test: true,
-                opener: null,
-                core: null, ext: null,
-                qed: null,
-                format: 'Chapter-end Test',
-                task: ''
+                format: 'Mixed practice',
+                timing: 'Period 1: Start 8′ · Recap 7′ · Task 25′. Period 2 (review, not graded): Check 15′ · Reteach 10′ · Mixed practice 10′ · Reflect 5′',
+                task: 'Task 2: Sets (graded). In class, 25 minutes, on your own, in your exercise book. 10 marks (Core 8 + Extended 2). Exercise books are collected at the end of Period 1.',
+                home: 'Core: Practice questions Q9, Q10, Q14, Q16. Extended: Practice questions Q6, Q8, Q15, Q18. The EASE Practice Paper at the end of the lesson plan is also optional.'
             }
         ]
     };
@@ -179,7 +168,7 @@
         if (!m.qed) qed = `<span class="qed-btn none">No QED pack</span>`;
         else if (safeUrl(m.qed.url)) qed = `<a class="qed-btn" href="${esc(safeUrl(m.qed.url))}" target="_blank" rel="noopener noreferrer">📱 ${esc(m.qed.label)}</a>`;
         else qed = `<span class="qed-btn off" title="Link not added yet">📱 ${esc(m.qed.label)} · coming soon</span>`;
-        return `<div class="card${m.test ? ' test' : ''}">
+        return `<div class="card">
             <div class="card-head"><span class="no">${i + 1}</span><h3>${esc(m.title)}<small>Meeting ${i + 1} · ${esc(m.sections)}</small></h3></div>
             <div class="card-body">
                 ${m.format ? `<span class="fmt">✏️ ${esc(m.format)}</span>` : ''}

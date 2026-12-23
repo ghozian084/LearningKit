@@ -1,2 +1,5 @@
 *.pyc
 __pycache__/
+
+# Teacher-only keys and score records: this repository is public, never commit them
+teacher/

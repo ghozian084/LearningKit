@@ -260,6 +260,7 @@ const LEARNING_KIT_DATA = {
                 { index: 2, file: "guide.html", title: "Chapter 9 Guide (students)" },
               ],
             },
+            bd: { label: "Board", files: [{ index: 1, file: "bd-01.html", title: "Board 1 (Direct Teaching)" }] },
             im: {
               label: "Interactive Media",
               files: [

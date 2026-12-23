@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Media 1 - Fare Finder</title>
+    <style>
+        :root { --primary: #1a365d; --secondary: #2b6cb0; --accent: #ebf8ff; --success: #38a169; --danger: #e53e3e; --warn: #dd6b20; --bg-color: #f7fafc; --border-color: #e2e8f0; }
+        * { box-sizing: border-box; }
+        body.proj { font-size: 1.3rem; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-color); color: #2d3748; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: var(--primary); color: white; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 10; }
+        header h1 { margin: 0; font-size: 1.4em; }
+        .hdr-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .badge { background: var(--secondary); padding: 5px 10px; border-radius: 5px; font-size: 0.85em; }
+        .hdr-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 5px; padding: 6px 10px; font-size: 0.85em; cursor: pointer; font-family: inherit; }
+        .hdr-btn:hover, .hdr-btn.on { background: rgba(255,255,255,0.28); }
+        .tabs { display: flex; background: #2d3748; padding: 0 16px; overflow-x: auto; }
+        .tab-btn { background: none; border: none; color: #a0aec0; padding: 14px; font-size: 1.02em; cursor: pointer; font-weight: bold; border-bottom: 4px solid transparent; white-space: nowrap; font-family: inherit; }
+        .tab-btn:hover { color: white; }
+        .tab-btn.active { color: white; border-bottom-color: #63b3ed; }
+        .main-content { flex: 1; padding: 22px; display: flex; flex-direction: column; align-items: center; }
+        .section-container { display: none; width: 100%; max-width: 1200px; animation: fadeIn 0.4s ease-in-out; }
+        .section-container.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .module { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .module h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 1.35em; }
+        .lv { font-size: 0.62em; padding: 3px 9px; border-radius: 12px; color: #fff; font-weight: bold; }
+        .lv.core { background: var(--success); } .lv.ext { background: #3182ce; } .lv.chal { background: #805ad5; }
+        .prompt { font-size: 1.15em; margin: 4px 0 12px; }
+        .tab-btn:disabled { color: #8896aa; cursor: not-allowed; }
+        .controls-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+        button.action-btn { background: var(--secondary); color: white; border: none; padding: 12px 18px; border-radius: 6px; font-size: 1.02em; font-weight: bold; cursor: pointer; font-family: inherit; }
+        button.action-btn:hover { background: var(--primary); }
+        button.action-btn.ghost { background: #718096; }
+        button.action-btn:disabled { background: #a0aec0; cursor: not-allowed; }
+        button:focus-visible, input:focus-visible { outline: 3px solid #f6ad55; outline-offset: 2px; }
+
+        .teacher-bar { display: none; background: #fffaf0; border-bottom: 2px solid var(--warn); padding: 8px 16px; gap: 8px; flex-wrap: wrap; align-items: center; color: #7b341e; font-weight: bold; }
+        body.proj .teacher-bar { display: flex; }
+        body.proj .tabs { display: none; }   /* the jump buttons replace the step tabs */
+        body.proj .section-container { max-width: 1760px; }
+        @media (min-width: 1600px) { body.proj { font-size: 1.6rem; } body.proj header { font-size: 0.75em; } body.proj .teacher-bar { font-size: 0.8em; } body.proj .module { padding: 16px 28px; } body.proj .prompt { margin: 0 0 6px; } }
+        .jump { background: #fff; border: 2px solid var(--warn); color: #7b341e; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 1em; cursor: pointer; font-family: inherit; }
+        .jump.on { background: var(--warn); color: #fff; }
+
+        .receipts { display: flex; gap: 14px; flex-wrap: wrap; margin: 6px 0 16px; }
+        .receipt { background: #fff; border: 2px dashed #a0aec0; border-radius: 8px; padding: 10px 20px; text-align: center; min-width: 7.5em; }
+        .receipt b { display: block; font-size: 1.35em; color: var(--primary); }
+        .q { margin: 0 0 16px; font-size: 1.08em; }
+        .q label, .q .lab { font-weight: bold; display: block; margin-bottom: 6px; }
+        input.txt { padding: 10px; font-size: 1.05em; border: 2px solid #cbd5e0; border-radius: 6px; font-family: inherit; width: 9em; max-width: 60vw; }
+        .choice { background: #fff; border: 3px solid #cbd5e0; border-radius: 8px; padding: 10px 26px; font-size: 1.05em; font-weight: bold; cursor: pointer; font-family: inherit; color: var(--primary); margin-right: 8px; }
+        .choice.on { border-color: var(--secondary); background: var(--accent); }
+
+        .layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr); gap: 22px; align-items: start; }
+        .graph svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 250px); min-height: 300px; }
+        .ctrl { background: #f7fafc; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
+        .ctrl .top { display: flex; justify-content: space-between; gap: 8px; font-weight: bold; }
+        .ctrl .top span:last-child { color: var(--secondary); white-space: nowrap; }
+        .ctrl .slide { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+        .ctrl input[type=range] { flex: 1; min-width: 0; height: 40px; accent-color: var(--secondary); cursor: pointer; }
+        .pm { width: 46px; height: 46px; flex: 0 0 auto; border-radius: 8px; border: 2px solid var(--secondary); background: #fff; color: var(--secondary); font-size: 1.5rem; line-height: 1; font-weight: bold; cursor: pointer; font-family: inherit; }
+        .pm:disabled { border-color: #cbd5e0; color: #cbd5e0; cursor: not-allowed; }
+        table.fit { border-collapse: collapse; width: 100%; }
+        table.fit th, table.fit td { border: 1px solid #cbd5e0; padding: 7px 8px; text-align: center; }
+        table.fit th { background: var(--accent); color: var(--primary); }
+        table.fit td.m { background: #f0fff4; color: #276749; font-weight: bold; }
+        table.fit td.x { background: #fff5f5; color: #c53030; font-weight: bold; }
+        .fb { margin-top: 10px; font-weight: bold; min-height: 1.4em; color: var(--primary); }
+        .fb.ok { color: #276749; }
+        .think { color: #4a5568; margin: 0 0 12px; padding-left: 1.2em; }
+        .step-box { background: #f7fafc; border-left: 5px solid var(--secondary); padding: 12px 16px; border-radius: 5px; margin-bottom: 14px; }
+        .step-box p { margin: 4px 0; }
+        .eqn { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; font-size: 1.7em; color: var(--primary); font-weight: bold; white-space: nowrap; }
+        .eqn.sm { font-size: 1.15em; }
+        i.v { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; }
+        .g-col { color: #c05621; font-weight: bold; } .i-col { color: #6b46c1; font-weight: bold; }
+        .seg { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .seg button { background: #fff; color: var(--secondary); border: 2px solid var(--secondary); border-radius: 8px; padding: 10px 16px; font-weight: bold; font-size: 1em; cursor: pointer; font-family: inherit; }
+        .seg button.on { background: var(--secondary); color: #fff; }
+        .seg button:disabled { border-color: #cbd5e0; color: #718096; cursor: not-allowed; }
+        .ask { background: #fffaf0; border-left: 5px solid var(--warn); padding: 12px 16px; border-radius: 5px; margin-bottom: 12px; font-size: 1.12em; font-weight: bold; color: #7b341e; }
+        .key { list-style: none; padding: 0; margin: 0 0 14px; }
+        .key li { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+        @media (max-width: 760px) {
+            header { padding: 10px 14px; } header h1 { font-size: 1.15em; }
+            .tabs { padding: 0 4px; } .tab-btn { padding: 12px 9px; font-size: 0.95em; }
+            .main-content { padding: 12px 8px; }
+            .module { padding: 14px 12px; }
+            .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            .graph svg { max-height: none; }
+            .receipts { gap: 8px; } .receipt { flex: 1; min-width: 0; padding: 8px 4px; } .receipt b { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🛵 Interactive Media 1: Fare Finder</h1>
+        <div class="hdr-tools">
+            <span class="badge">Meeting 1 · Straight lines</span>
+            <button class="hdr-btn" id="resetBtn" type="button">↺ Start again</button>
+            <button class="hdr-btn" id="projBtn" type="button" aria-pressed="false" title="Large text, and buttons to jump to any step">🧑‍🏫 Teacher view</button>
+            <button class="hdr-btn" id="fsBtn" type="button" title="Full screen">⛶ Full screen</button>
+        </div>
+    </header>
+    <div class="teacher-bar" id="jumps"></div>
+    <nav class="tabs" id="tabs" aria-label="Steps"></nav>
+    <main class="main-content"><div class="section-container active" id="app"></div></main>
+
+    <script>
+    /* =====================================================================
+       EDIT HERE: the receipts, as [distance in km, fare in thousand rupiah].
+       The page never stores the base fare or the price per km. A line fits
+       when it passes through every receipt.
+       ===================================================================== */
+    const APPS = {
+        A: { colour: '#2b6cb0', dash: '',     receipts: [[2, 13], [4, 18], [6, 23]] },
+        B: { colour: '#c05621', dash: '12 6', under: true, receipts: [[2, 10], [4, 15], [6, 20]] },
+        C: { colour: '#6b46c1', dash: '3 6',  receipts: [[2, 10], [4, 18], [6, 26]] }
+    };
+    const GRID = { x: 10, y: 45 };                                  // km, thousand rupiah
+    const PER_KM = { min: 0, max: 6, step: 0.5 }, AT_ZERO = { min: 0, max: 12, step: 1 };   // thousand rupiah
+    const FAR = 10;                                                 // the distance students predict
+    /* ===================================================================== */
+
+    const STEPS = ['Predict', 'Fit', 'Name it', 'Compare'];
+    const $ = id => document.getElementById(id);
+    const num = v => String(+v.toFixed(2)).replace('-', '−');
+    const rp = k => 'Rp' + Math.round(k * 1000).toLocaleString('en-US');
+    const passes = (l, p) => Math.abs(l.m * p[0] + l.c - p[1]) < 1e-9;
+    const V = s => `<i class="v">${s}</i>`;
+    const eqn = l => `${V('y')} = ${l.m === 0 ? '' : (l.m === 1 ? '' : num(l.m)) + V('x')}${l.m === 0 ? num(l.c) : l.c ? ' + ' + num(l.c) : ''}`;
+
+    let S;
+    function fresh() {
+        S = { step: 0, predText: '', doubles: null, cmp: 'B', lines: {} };
+        Object.keys(APPS).forEach(k => S.lines[k] = { m: 1, c: 0, fit: null });   // fit = the line this student found
+    }
+    fresh();
+
+    // "33000", "Rp33,000", "33.000" and "33" all mean 33 thousand rupiah
+    function readFare(t) {
+        let s = String(t).toLowerCase().replace(/rp\.?|\s/g, '').replace(/[.,](?=\d{3}(?!\d))/g, '').replace(',', '.');
+        if (!/^\d+(\.\d+)?$/.test(s)) return null;
+        const v = parseFloat(s);
+        return v <= 0 ? null : v >= 1000 ? v / 1000 : v;
+    }
+    const predicted = () => readFare(S.predText) !== null && S.doubles !== null;
+    const isOpen = k => k === 0 || (k === 1 ? predicted() : predicted() && !!S.lines.A.fit);
+    const teacher = () => document.body.classList.contains('proj');
+
+    /* ---------- graph ------------------------------------------------------ */
+    function graph(ids, opt) {
+        opt = opt || {};
+        const small = window.innerWidth <= 760;
+        const W = small ? 380 : 680, H = small ? 400 : 500, L = small ? 40 : 56, Rt = small ? 20 : 26, T = 14, B = small ? 44 : 52, fs = small ? 12 : 15;
+        const X = x => L + x / GRID.x * (W - L - Rt), Y = y => T + (1 - y / GRID.y) * (H - T - B);
+        const f = v => v.toFixed(1);
+        let g = `<defs><clipPath id="clip"><rect x="${L}" y="${T}" width="${W - L - Rt}" height="${H - T - B}"/></clipPath></defs><rect x="${L}" y="${T}" width="${W - L - Rt}" height="${H - T - B}" fill="#fff"/>`;
+        for (let x = 0; x <= GRID.x; x++) g += `<line x1="${f(X(x))}" y1="${T}" x2="${f(X(x))}" y2="${H - B}" stroke="#e2e8f0"/><text x="${f(X(x))}" y="${H - B + fs + 4}" text-anchor="middle" font-size="${fs}" fill="#4a5568">${x}</text>`;
+        for (let y = 0; y <= GRID.y; y++) {
+            if (y % 5 === 0) g += `<line x1="${L}" y1="${f(Y(y))}" x2="${W - Rt}" y2="${f(Y(y))}" stroke="#cbd5e0"/><text x="${L - 7}" y="${f(Y(y) + fs / 3)}" text-anchor="end" font-size="${fs}" fill="#4a5568">${y}</text>`;
+            else if (!small) g += `<line x1="${L}" y1="${f(Y(y))}" x2="${W - Rt}" y2="${f(Y(y))}" stroke="#f1f5f9"/>`;
+        }
+        g += `<path d="M${L} ${T}V${H - B}H${W - Rt}" fill="none" stroke="#2d3748" stroke-width="2"/>`;
+        g += `<text x="${(L + W - Rt) / 2}" y="${H - 6}" text-anchor="middle" font-size="${fs}" font-weight="bold" fill="#1a365d">Distance x (km)</text>`;
+        g += `<text transform="translate(${small ? 11 : 15} ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="${fs}" font-weight="bold" fill="#1a365d">Fare y (thousand rupiah)</text>`;
+        const halo = 'paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" font-weight="bold"';
+        ids.forEach(k => {
+            const A = APPS[k], l = opt.saved ? S.lines[k].fit : S.lines[k];
+            g += `<g clip-path="url(#clip)"><line x1="${f(X(0))}" y1="${f(Y(l.c))}" x2="${f(X(GRID.x))}" y2="${f(Y(l.m * GRID.x + l.c))}" stroke="${A.colour}" stroke-width="4" ${opt.many && A.dash ? `stroke-dasharray="${A.dash}"` : ''}/></g>`;
+            if (opt.triangle) {
+                const [p, q] = A.receipts;
+                g += `<path d="M${f(X(p[0]))} ${f(Y(p[1]))}H${f(X(q[0]))}V${f(Y(q[1]))}" fill="none" stroke="#c05621" stroke-width="3.5"/>`;
+                g += `<text x="${f(X((p[0] + q[0]) / 2))}" y="${f(Y(p[1]) + fs + 6)}" text-anchor="middle" font-size="${fs + 1}" fill="#c05621" ${halo}>run = ${num(q[0] - p[0])}</text>`;
+                g += `<text x="${f(X(q[0]) + 8)}" y="${f(Y((p[1] + q[1]) / 2) + 8)}" font-size="${fs + 1}" fill="#c05621" ${halo}>rise = ${num(q[1] - p[1])}</text>`;
+                g += `<circle cx="${f(X(0))}" cy="${f(Y(l.c))}" r="7" fill="#6b46c1"/><text x="${f(X(0) + 12)}" y="${f(Y(l.c) + fs + 12)}" font-size="${fs + 1}" fill="#6b46c1" ${halo}>y-intercept = ${num(l.c)}</text>`;
+            }
+            if (!opt.many) A.receipts.forEach(p => {
+                const on = passes(l, p);
+                g += `<circle cx="${f(X(p[0]))}" cy="${f(Y(p[1]))}" r="7" fill="${on ? '#38a169' : '#fff'}" stroke="${on ? '#22543d' : '#c53030'}" stroke-width="3"/>`;
+            });
+            else g += `<text x="${f(X(GRID.x) - 6)}" y="${f(Y(l.m * GRID.x + l.c) + (A.under ? fs + 26 : -9))}" text-anchor="end" font-size="${fs + 1}" fill="${A.colour}" ${halo}>${small ? k : 'App ' + k}</text>`;
+        });
+        const label = opt.many ? 'Graph with the three lines you found for App A, App B and App C' : `Graph with App ${ids[0]}'s three receipts and your line`;
+        return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${g}</svg>`;
+    }
+
+    /* ---------- fitting a line (steps 2 and 4) ------------------------------- */
+    const CONTROLS = [['m', 'Rp per km', PER_KM], ['c', 'Fare at 0 km', AT_ZERO]];
+    function fitPanel(k) {
+        return `<div class="layout"><div class="graph" id="graph"></div><div>
+            ${CONTROLS.map(([key, name, r]) => `<div class="ctrl"><div class="top"><span id="lab-${key}">${name}</span><span id="val-${key}"></span></div>
+                <div class="slide"><button class="pm" type="button" data-pm="${key}" data-d="-1" aria-label="${name}: less">−</button>
+                <input type="range" id="in-${key}" min="${r.min}" max="${r.max}" step="${r.step}" value="${S.lines[k][key]}" aria-labelledby="lab-${key}">
+                <button class="pm" type="button" data-pm="${key}" data-d="1" aria-label="${name}: more">+</button></div></div>`).join('')}
+            <table class="fit"><thead><tr><th>Receipt</th><th>Your line gives</th><th>On the line?</th></tr></thead><tbody id="fitrows"></tbody></table>
+            <div class="fb" id="fitfb" role="status"></div>
+            <div class="controls-row" id="fitnext"></div></div></div>`;
+    }
+    const fitApp = () => S.step === 1 ? 'A' : S.cmp;
+    function updateFit() {
+        const k = fitApp(), l = S.lines[k], rs = APPS[k].receipts, n = rs.filter(p => passes(l, p)).length;
+        if (n === rs.length) l.fit = { m: l.m, c: l.c };
+        $('graph').innerHTML = graph([k]);
+        CONTROLS.forEach(([key, name, r]) => {
+            const text = rp(l[key]) + (key === 'm' ? ' per km' : '');
+            $('val-' + key).textContent = text; $('in-' + key).value = l[key]; $('in-' + key).setAttribute('aria-valuetext', text);
+            document.querySelectorAll(`[data-pm="${key}"]`).forEach(b => b.disabled = +b.dataset.d < 0 ? l[key] <= r.min : l[key] >= r.max);
+        });
+        $('fitrows').innerHTML = rs.map(p => { const on = passes(l, p); return `<tr><td>${p[0]} km: ${rp(p[1])}</td><td>${rp(l.m * p[0] + l.c)}</td><td class="${on ? 'm' : 'x'}">${on ? '✓ Yes' : '✗ No'}</td></tr>`; }).join('');
+        const fb = $('fitfb'), msg = n === rs.length ? `✓ Your line passes through all ${n} receipts.` : `Your line passes through ${n} of ${rs.length} receipts.`;
+        fb.className = 'fb' + (n === rs.length ? ' ok' : ''); if (fb.textContent !== msg) fb.textContent = msg;
+        const next = S.step === 1 ? [['name', 'Next: Name it ▶', !!l.fit]]
+            : [[k === 'B' ? 'C' : 'B', `App ${k === 'B' ? 'C' : 'B'} ▶`, !!l.fit && !S.lines[k === 'B' ? 'C' : 'B'].fit], ['all', 'See all three lines ▶', allFit()]];
+        const h = next.filter(x => x[2] || S.step === 1).map(x => `<button class="action-btn" type="button" data-go="${x[0]}" ${x[2] ? '' : 'disabled'}>${x[1]}</button>`).join('');
+        if ($('fitnext').innerHTML !== h) $('fitnext').innerHTML = h;
+        renderNav();
+    }
+    const allFit = () => Object.keys(APPS).every(k => S.lines[k].fit);
+    function setLine(key, v) {
+        const r = key === 'm' ? PER_KM : AT_ZERO;
+        S.lines[fitApp()][key] = Math.min(r.max, Math.max(r.min, Math.round(v / r.step) * r.step));
+        updateFit();
+    }
+
+    /* ---------- the four steps ------------------------------------------------- */
+    function stepPredict() {
+        return `<h2>1 · Predict</h2>
+            <p class="prompt">These are three old receipts from <b>App A</b>.</p>
+            <div class="receipts">${APPS.A.receipts.map(p => `<div class="receipt">${p[0]} km<b>${rp(p[1])}</b></div>`).join('')}</div>
+            <div class="q"><label for="pred">How much does App A charge for ${FAR} km?</label>Rp <input class="txt" id="pred" inputmode="decimal" autocomplete="off" maxlength="12"> <span id="predecho" role="status"></span></div>
+            <div class="q"><span class="lab" id="dq">Does the fare double when the distance doubles?</span><span role="group" aria-labelledby="dq">
+                ${['Yes', 'No'].map(a => `<button class="choice" type="button" data-dbl="${a}">${a}</button>`).join('')}</span></div>
+            <div class="controls-row"><button class="action-btn" type="button" data-go="fit" id="toFit">Next: Fit ▶</button><span class="note" id="prednote"></span></div>`;
+    }
+    function updatePredict() {
+        const v = readFare(S.predText);
+        $('predecho').textContent = S.predText.trim() ? (v === null ? 'Type a number, please.' : '= ' + rp(v)) : '';
+        document.querySelectorAll('[data-dbl]').forEach(b => { const on = b.dataset.dbl === S.doubles; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+        $('toFit').disabled = !predicted();
+        $('prednote').textContent = predicted() ? 'You will check your prediction later.' : 'Answer both questions to open the next step.';
+        renderNav();
+    }
+    function stepFit() {
+        return `<h2>2 · Fit: App A</h2><p class="prompt">Move the line until it passes through all three receipts.</p>
+            <ul class="think"><li>Which part of the fare stays the same on every trip? Which part changes?</li></ul>${fitPanel('A')}`;
+    }
+    function stepName() {
+        const l = S.lines.A.fit;
+        if (!l) return `<h2>3 · Name it</h2><p class="prompt">First find the line that passes through all three App A receipts.</p><button class="action-btn" type="button" data-go="fit">◀ Go to Fit</button>`;
+        const [p, q] = APPS.A.receipts, far = l.m * FAR + l.c, g = readFare(S.predText), d = g === null ? 0 : g - far;
+        const cmp = g === null ? '' : Math.abs(d) < 1e-9 ? `You predicted ${rp(g)}: the same as your line.` : `You predicted ${rp(g)}: ${rp(Math.abs(d))} ${d > 0 ? 'more' : 'less'} than your line.`;
+        return `<h2>3 · Name it</h2><div class="layout"><div class="graph">${graph(['A'], { triangle: true, saved: true })}</div><div>
+            <div class="step-box"><p>Your equation:</p><p class="eqn">${eqn(l)}</p></div>
+            <div class="step-box"><p><span class="g-col">Gradient</span> (gradien) = rise ÷ run = ${num(q[1] - p[1])} ÷ ${num(q[0] - p[0])} = <b>${num(l.m)}</b></p><p>This is the price per km: ${rp(l.m)}.</p></div>
+            <div class="step-box"><p><span class="i-col">${V('y')}-intercept</span> (titik potong sumbu y) = <b>${num(l.c)}</b></p><p>This is the fare at 0 km: ${rp(l.c)}.</p></div>
+            <div class="step-box"><p>For ${FAR} km, your line gives <b>${rp(far)}</b>.</p><p>${cmp}</p>
+            ${S.doubles ? `<p>From ${p[0]} km to ${q[0]} km the fare goes from ${rp(p[1])} to ${rp(q[1])}. You said “${S.doubles}” to “Does the fare double?” What do you think now?</p>` : ''}</div>
+            <div class="controls-row"><button class="action-btn" type="button" data-go="compare">Next: Compare ▶</button></div></div></div>`;
+    }
+    function stepCompare() {
+        const tabs = `<div class="seg">${['B', 'C'].map(k => `<button type="button" data-go="${k}" class="${S.cmp === k ? 'on' : ''}" aria-pressed="${S.cmp === k}">App ${k}${S.lines[k].fit ? ' ✓' : ''}</button>`).join('')}
+            <button type="button" data-go="all" id="allBtn" class="${S.cmp === 'all' ? 'on' : ''}" aria-pressed="${S.cmp === 'all'}" ${allFit() ? '' : 'disabled'}>${allFit() ? '' : '🔒 '}All three</button></div>`;
+        if (S.cmp !== 'all') return `<h2>4 · Compare: App ${S.cmp}</h2>${tabs}<p class="prompt">Move the line until it passes through all three App ${S.cmp} receipts.${S.lines.A.fit ? '' : ' (App A is not finished yet: see step 2.)'}</p>${fitPanel(S.cmp)}`;
+        return `<h2>4 · Compare: all three apps</h2>${tabs}<div class="layout"><div class="graph">${graph(['A', 'B', 'C'], { many: true, saved: true })}</div><div>
+            <ul class="key">${Object.keys(APPS).map(k => `<li><svg width="54" height="10" aria-hidden="true"><line x1="0" y1="5" x2="54" y2="5" stroke="${APPS[k].colour}" stroke-width="4" stroke-dasharray="${APPS[k].dash}"/></svg><b>App ${k}</b><span class="eqn sm">${eqn(S.lines[k].fit)}</span></li>`).join('')}</ul>
+            <div class="ask">Which two lines are parallel (sejajar)? Why?</div>
+            <div class="ask">When is App C the cheapest?</div>
+            <p class="note">Write your answers in your exercise book.</p></div></div>`;
+    }
+
+    /* ---------- navigation ----------------------------------------------------- */
+    function renderNav() {
+        const tabs = STEPS.map((s, k) => { const ok = isOpen(k) || k === S.step; return `<button class="tab-btn${k === S.step ? ' active' : ''}" type="button" data-step="${k}" ${ok ? '' : 'disabled'} ${k === S.step ? 'aria-current="step"' : ''}>${ok ? '' : '🔒 '}${k + 1}. ${s}</button>`; }).join('');
+        if ($('tabs').innerHTML !== tabs) $('tabs').innerHTML = tabs;
+        const jumps = 'Jump to: ' + STEPS.map((s, k) => `<button class="jump${k === S.step ? ' on' : ''}" type="button" data-step="${k}">${k + 1}. ${s}</button>`).join('');
+        if ($('jumps').innerHTML !== jumps) $('jumps').innerHTML = jumps;
+        const all = $('allBtn');
+        if (all) { all.disabled = !allFit(); all.textContent = (allFit() ? '' : '🔒 ') + 'All three'; }
+        document.querySelectorAll('.seg [data-go="B"], .seg [data-go="C"]').forEach(b => b.textContent = 'App ' + b.dataset.go + (S.lines[b.dataset.go].fit ? ' ✓' : ''));
+    }
+    function render() {
+        $('app').innerHTML = `<div class="module">${[stepPredict, stepFit, stepName, stepCompare][S.step]()}</div>`;
+        if (S.step === 0) { $('pred').value = S.predText; $('pred').addEventListener('input', e => { S.predText = e.target.value; updatePredict(); }); updatePredict(); }
+        else if ($('fitrows')) updateFit();
+        else renderNav();
+    }
+    function goStep(k, jump) { if (!jump && !isOpen(k)) return; S.step = k; render(); window.scrollTo(0, 0); }
+
+    $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) goStep(+b.dataset.step, false); });
+    $('jumps').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) goStep(+b.dataset.step, true); });
+    $('app').addEventListener('input', e => { if (e.target.type === 'range') setLine(e.target.id.slice(3), +e.target.value); });
+    $('app').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.pm) { const k = b.dataset.pm; setLine(k, S.lines[fitApp()][k] + b.dataset.d * (k === 'm' ? PER_KM : AT_ZERO).step); return; }
+        if (b.dataset.dbl) { S.doubles = b.dataset.dbl; updatePredict(); return; }
+        const go = b.dataset.go; if (!go) return;
+        if (go === 'fit') goStep(1, teacher()); else if (go === 'name') goStep(2, true); else if (go === 'compare') goStep(3, true);
+        else { S.cmp = go; render(); window.scrollTo(0, 0); }
+    });
+
+    /* ---------- start again, teacher view, full screen, keyboard ---------------- */
+    $('resetBtn').onclick = () => { if (confirm('Clear everything and start again?')) { fresh(); render(); } };
+    $('projBtn').onclick = () => { const on = document.body.classList.toggle('proj'); $('projBtn').classList.toggle('on', on); $('projBtn').setAttribute('aria-pressed', on); };
+    function fullScreen() {
+        const d = document;
+        if (d.fullscreenElement) { d.exitFullscreen(); return; }
+        if (d.fullscreenEnabled && d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => window.open(location.href, '_blank'));
+        else window.open(location.href, '_blank');   // inside the kit frame: open on its own
+    }
+    $('fsBtn').onclick = fullScreen;
+    document.addEventListener('keydown', e => {
+        if (e.target.id === 'pred') { if (e.key === 'Enter' && predicted()) goStep(1, false); return; }
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === 'f' || e.key === 'F') fullScreen();
+        else if (teacher() && /^[1-4]$/.test(e.key)) goStep(+e.key - 1, true);
+    });
+    let rz, lastW = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rz); rz = setTimeout(() => { if (S.step) render(); }, 150); });
+    render();
+    </script>
+</body>
+</html>

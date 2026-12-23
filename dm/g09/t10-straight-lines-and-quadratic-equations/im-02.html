@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Media 2 - Campus Map</title>
+    <style>
+        :root { --primary: #1a365d; --secondary: #2b6cb0; --accent: #ebf8ff; --success: #38a169; --danger: #e53e3e; --warn: #dd6b20; --bg-color: #f7fafc; --border-color: #e2e8f0; }
+        * { box-sizing: border-box; }
+        body.proj { font-size: 1.3rem; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-color); color: #2d3748; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: var(--primary); color: white; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 10; }
+        header h1 { margin: 0; font-size: 1.4em; }
+        .hdr-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .badge { background: var(--secondary); padding: 5px 10px; border-radius: 5px; font-size: 0.85em; }
+        .hdr-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 5px; padding: 6px 10px; font-size: 0.85em; cursor: pointer; font-family: inherit; }
+        .hdr-btn:hover, .hdr-btn.on { background: rgba(255,255,255,0.28); }
+        .tabs { display: flex; background: #2d3748; padding: 0 16px; overflow-x: auto; }
+        .tab-btn { background: none; border: none; color: #a0aec0; padding: 14px; font-size: 1.02em; cursor: pointer; font-weight: bold; border-bottom: 4px solid transparent; white-space: nowrap; font-family: inherit; }
+        .tab-btn:hover { color: white; }
+        .tab-btn.active { color: white; border-bottom-color: #63b3ed; }
+        .main-content { flex: 1; padding: 22px; display: flex; flex-direction: column; align-items: center; }
+        .section-container { display: none; width: 100%; max-width: 1200px; animation: fadeIn 0.4s ease-in-out; }
+        .section-container.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .module { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .module h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 1.35em; }
+        .lv { font-size: 0.62em; padding: 3px 9px; border-radius: 12px; color: #fff; font-weight: bold; }
+        .lv.core { background: var(--success); } .lv.ext { background: #3182ce; } .lv.chal { background: #805ad5; }
+        .prompt { font-size: 1.15em; margin: 4px 0 12px; }
+        .tab-btn:disabled { color: #8896aa; cursor: not-allowed; }
+        .controls-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+        button.action-btn { background: var(--secondary); color: white; border: none; padding: 12px 18px; border-radius: 6px; font-size: 1.02em; font-weight: bold; cursor: pointer; font-family: inherit; }
+        button.action-btn:hover { background: var(--primary); }
+        button.action-btn.ghost { background: #718096; }
+        button.action-btn:disabled { background: #a0aec0; cursor: not-allowed; }
+        button:focus-visible, input:focus-visible { outline: 3px solid #f6ad55; outline-offset: 2px; }
+
+        .teacher-bar { display: none; background: #fffaf0; border-bottom: 2px solid var(--warn); padding: 8px 16px; gap: 8px; flex-wrap: wrap; align-items: center; color: #7b341e; font-weight: bold; }
+        body.proj .teacher-bar { display: flex; }
+        body.proj .tabs { display: none; }   /* the jump buttons replace the step tabs */
+        body.proj .section-container { max-width: 1760px; }
+        @media (min-width: 1600px) { body.proj { font-size: 1.6rem; } body.proj header { font-size: 0.75em; } body.proj .teacher-bar { font-size: 0.8em; } body.proj .module { padding: 16px 28px; } body.proj .prompt { margin: 0 0 6px; } }
+        .jump { background: #fff; border: 2px solid var(--warn); color: #7b341e; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 1em; cursor: pointer; font-family: inherit; }
+        .jump.on { background: var(--warn); color: #fff; }
+
+        .layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr); gap: 22px; align-items: start; }
+        .graph svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 215px); min-height: 320px; }
+        .choice { background: #fff; border: 3px solid #cbd5e0; border-radius: 8px; padding: 10px 16px; font-size: 1em; font-weight: bold; cursor: pointer; font-family: inherit; color: var(--primary); }
+        .choice.on { border-color: var(--secondary); background: var(--accent); }
+        .choices { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+        input.txt { padding: 10px 8px; font-size: 1.05em; border: 2px solid #cbd5e0; border-radius: 6px; font-family: inherit; width: 4em; text-align: center; }
+        input.txt:disabled { background: #f0fff4; border-color: var(--success); color: #22543d; opacity: 1; font-weight: bold; }
+        .fb { font-weight: bold; margin-top: 8px; } .fb.ok { color: #276749; } .fb.bad { color: #c53030; } .fb:empty { display: none; }
+        .step-box { background: #f7fafc; border-left: 5px solid var(--secondary); padding: 12px 16px; border-radius: 5px; margin-bottom: 14px; }
+        .step-box p { margin: 4px 0; } .step-box h3 { margin: 0 0 8px; font-size: 1.08em; color: var(--primary); }
+        .line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .eqn { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; font-size: 1.35em; color: var(--primary); font-weight: bold; white-space: nowrap; }
+        i.v { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; }
+        .ask { background: #fffaf0; border-left: 5px solid var(--warn); padding: 14px 18px; border-radius: 5px; margin-bottom: 12px; font-size: 1.25em; font-weight: bold; color: #7b341e; }
+        .pm { width: 46px; height: 46px; flex: 0 0 auto; border-radius: 8px; border: 2px solid var(--secondary); background: #fff; color: var(--secondary); font-size: 1.5rem; line-height: 1; font-weight: bold; cursor: pointer; font-family: inherit; }
+        .pm:disabled { border-color: #cbd5e0; color: #cbd5e0; cursor: not-allowed; }
+        .graph svg.tap { cursor: crosshair; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
+        .pad { display: grid; grid-template-columns: repeat(3, 46px); gap: 6px; }
+        .frac { display: inline-flex; flex-direction: column; gap: 4px; align-items: center; }
+        .frac input.txt { padding: 6px; }
+        .frac .bar { width: 100%; height: 3px; background: var(--primary); }
+        .path { display: grid; grid-template-columns: 1fr auto auto; gap: 6px 12px; align-items: center; border-bottom: 1px solid #cbd5e0; padding: 9px 0; }
+        .path .fb { grid-column: 1 / -1; margin: 0; }
+        .path .nm { font-weight: bold; }
+        .tri { background: none; border: none; color: var(--secondary); text-decoration: underline; cursor: pointer; font-family: inherit; font-size: 0.9em; padding: 6px 0; display: block; }
+        @media (max-width: 760px) {
+            header { padding: 10px 14px; } header h1 { font-size: 1.15em; }
+            .tabs { padding: 0 4px; } .tab-btn { padding: 12px 9px; font-size: 0.95em; }
+            .main-content { padding: 12px 8px; }
+            .module { padding: 14px 12px; }
+            .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            .graph svg { max-height: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🗺️ Interactive Media 2: Campus Map</h1>
+        <div class="hdr-tools">
+            <span class="badge">Meeting 2 · Midpoints and gradients</span>
+            <button class="hdr-btn" id="resetBtn" type="button">↺ Start again</button>
+            <button class="hdr-btn" id="projBtn" type="button" aria-pressed="false" title="Large text, and buttons to jump to any round">🧑‍🏫 Teacher view</button>
+            <button class="hdr-btn" id="fsBtn" type="button" title="Full screen">⛶ Full screen</button>
+        </div>
+    </header>
+    <div class="teacher-bar" id="jumps"></div>
+    <nav class="tabs" id="tabs" aria-label="Rounds"></nav>
+    <main class="main-content"><div class="section-container active" id="app"></div></main>
+
+    <script>
+    /* =====================================================================
+       EDIT HERE: the map. Gradients and midpoints are worked out from these
+       points; no answers are typed in.
+       label: where the name goes (dx, dy in grid squares, and text anchor).
+       ===================================================================== */
+    const PLACES = {
+        Dorm:    { at: [2, 3],  icon: '🛏️', label: [0, -0.75, 'middle'] },
+        Canteen: { at: [8, 7],  icon: '🍽️', label: [0, 0.5, 'middle'] },
+        Mosque:  { at: [1, 6],  icon: '🕌', label: [0, -0.75, 'middle'] },
+        Library: { at: [7, 10], icon: '📚', label: [0.3, -0.12, 'start'] },
+        Gate:    { at: [7, 2],  icon: '🚪', label: [0, -0.75, 'middle'] },
+        Field:   { at: [3, 8],  icon: '⚽', label: [0, 0.5, 'middle'] }
+    };
+    const PATHS = [
+        { ends: ['Dorm', 'Canteen'],   colour: '#2b6cb0', dash: '' },
+        { ends: ['Mosque', 'Library'], colour: '#c05621', dash: '12 6' },
+        { ends: ['Gate', 'Field'],     colour: '#6b46c1', dash: '3 6' }     // hidden in Round 1: it crosses at the midpoint
+    ];
+    const SIZE = 10, START = [9, 1];   // grid size; where the station appears when the arrow buttons are used first
+    /* ===================================================================== */
+    const $ = id => document.getElementById(id);
+    const V = s => `<i class="v">${s}</i>`;
+    const EXT = '<span class="lv ext">🔵 Extended</span>', CORE = '<span class="lv core">🟢 Core</span>';
+    const say = f => `<div class="fb ${f ? (f.ok ? 'ok' : 'bad') : ''}" role="status">${f ? f.msg : ''}</div>`;
+    const STEPS = ['Round 1', 'Round 2', 'Round 3 🔵'];
+    const A = k => PLACES[PATHS[k].ends[0]].at, B = k => PLACES[PATHS[k].ends[1]].at;
+    const name = k => PATHS[k].ends.join('–');
+    const mid = k => [(A(k)[0] + B(k)[0]) / 2, (A(k)[1] + B(k)[1]) / 2];
+    const grad = k => (B(k)[1] - A(k)[1]) / (B(k)[0] - A(k)[0]);
+    const same = (a, b) => Math.abs(a - b) < 1e-9;
+    const minus = v => String(v).replace('-', '−');
+    function num(t) { const s = String(t || '').trim().replace(/[−–]/g, '-').replace(',', '.'); return /^[+-]?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; }
+
+    let S;
+    function fresh() { S = { step: 0, text: {}, spot: null, locked: false, xy: null, g: [null, null, null], tri: null, par: [], parFb: null, prod: null, meet: null, meetFb: null }; }
+    fresh();
+    const allG = () => S.g.every(f => f && f.ok);
+    const isOpen = k => k === 0 || (k === 1 ? !!(S.xy && S.xy.ok) : !!(S.parFb && S.parFb.ok));
+
+    /* ---------- map ---------------------------------------------------------- */
+    const small = () => window.innerWidth <= 760;
+    const geo = () => small() ? { W: 372, L: 26, T: 22, P: 322, fs: 12 } : { W: 620, L: 34, T: 26, P: 550, fs: 15 };
+    function map(paths, opt) {
+        opt = opt || {};
+        const { W, L, T, P, fs } = geo(), u = P / SIZE, X = x => (L + x * u).toFixed(1), Y = y => (T + (SIZE - y) * u).toFixed(1);
+        let g = `<rect x="${L}" y="${T}" width="${P}" height="${P}" fill="#f0fff4"/>`;
+        for (let k = 0; k <= SIZE; k++) g += `<path d="M${X(k)} ${Y(0)}V${Y(SIZE)}M${X(0)} ${Y(k)}H${X(SIZE)}" stroke="#c6d9cc"/><text x="${X(k)}" y="${+Y(0) + fs + 5}" text-anchor="middle" font-size="${fs}" fill="#4a5568">${k}</text>` + (k ? `<text x="${L - 7}" y="${+Y(k) + fs / 3}" text-anchor="end" font-size="${fs}" fill="#4a5568">${k}</text>` : '');
+        g += `<path d="M${X(0)} ${Y(SIZE)}V${Y(0)}H${X(SIZE)}" fill="none" stroke="#2d3748" stroke-width="2"/><g font-size="${fs + 2}" font-style="italic" font-weight="bold" fill="#1a365d"><text x="${+X(SIZE) + 10}" y="${+Y(0) + 5}">x</text><text x="${X(0)}" y="${T - 8}" text-anchor="middle">y</text></g>`;
+        paths.forEach(k => { const p = PATHS[k], a = A(k), b = B(k); g += `<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${p.colour}" stroke-width="5" stroke-linecap="round" ${p.dash ? `stroke-dasharray="${p.dash}"` : ''}/>`; });
+        if (opt.tri !== null && opt.tri !== undefined) {
+            let a = A(opt.tri), b = B(opt.tri); if (a[0] > b[0]) [a, b] = [b, a];
+            g += `<path d="M${X(a[0])} ${Y(a[1])}H${X(b[0])}V${Y(b[1])}" fill="none" stroke="#1a202c" stroke-width="3" stroke-dasharray="6 4"/>`;
+        }
+        if (opt.square) {   // right-angle mark where the two paths cross
+            const c = mid(0), d = k => { const a = A(k), b = B(k), n = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / n * 0.5, (b[1] - a[1]) / n * 0.5]; }, p = d(0), q = d(2);
+            g += `<path d="M${X(c[0] + p[0])} ${Y(c[1] + p[1])}L${X(c[0] + p[0] + q[0])} ${Y(c[1] + p[1] + q[1])}L${X(c[0] + q[0])} ${Y(c[1] + q[1])}" fill="none" stroke="#c53030" stroke-width="3"/>`;
+        }
+        Object.keys(PLACES).forEach(n => {
+            const p = PLACES[n], [dx, dy, an] = p.label;
+            g += `<circle cx="${X(p.at[0])}" cy="${Y(p.at[1])}" r="${small() ? 5 : 7}" fill="#1a365d" stroke="#fff" stroke-width="2"/><text x="${X(p.at[0] + dx)}" y="${Y(p.at[1] + dy)}" text-anchor="${an}" font-size="${fs + 1}" font-weight="bold" fill="#1a202c" paint-order="stroke" stroke="#f0fff4" stroke-width="4">${p.icon} ${n}</text>`;
+        });
+        if (opt.spot && S.spot) g += `<g><circle cx="${X(S.spot[0])}" cy="${Y(S.spot[1])}" r="${small() ? 11 : 14}" fill="#e53e3e" fill-opacity="0.25" stroke="#c53030" stroke-width="3"/><circle cx="${X(S.spot[0])}" cy="${Y(S.spot[1])}" r="3" fill="#c53030"/></g>`;
+        if (opt.found) { const m = mid(0); g += `<circle cx="${X(m[0])}" cy="${Y(m[1])}" r="${small() ? 8 : 10}" fill="#38a169" stroke="#fff" stroke-width="3"/>`; }
+        g += `<text x="${L + P / 2}" y="${T + P + fs * 2 + 14}" text-anchor="middle" font-size="${fs}" font-style="italic" fill="#718096">Not a real map</text>`;
+        const tap = opt.spot && !S.locked;
+        return `<svg id="map" viewBox="0 0 ${W} ${T + P + fs * 2 + 22}" class="${tap ? 'tap' : ''}" role="img" aria-label="Campus map on a 10 by 10 grid with ${Object.keys(PLACES).join(', ')}. Paths shown: ${paths.map(name).join(', ')}.">${g}</svg>`;
+    }
+    $('app').addEventListener('click', e => {      // tap the map to place the station
+        const svg = e.target.closest('svg.tap'); if (!svg) return;
+        const { L, T, P } = geo(), p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+        const q = p.matrixTransform(svg.getScreenCTM().inverse()), r = v => Math.round(v * 10) / 10;
+        const x = r((q.x - L) / P * SIZE), y = r(SIZE - (q.y - T) / P * SIZE);
+        if (x < -0.3 || y < -0.3 || x > SIZE + 0.3 || y > SIZE + 0.3) return;
+        S.spot = [x, y].map(v => Math.min(SIZE, Math.max(0, v))); render();
+    });
+
+    /* ---------- rounds ----------------------------------------------------------- */
+    function round1() {
+        const done = S.xy && S.xy.ok, m = mid(0);
+        let right;
+        if (!S.locked) right = `<div class="step-box"><h3>1. Point to the place</h3><p>Tap the map, or use the arrows. Do it by eye: no calculating.</p>
+                <div class="line" style="margin-top:10px"><div class="pad" role="group" aria-label="Move the water station">
+                <span></span><button class="pm" id="up" type="button" data-act="mv:0,1" aria-label="Up">↑</button><span></span>
+                <button class="pm" id="lf" type="button" data-act="mv:-1,0" aria-label="Left">←</button><button class="pm" id="dn" type="button" data-act="mv:0,-1" aria-label="Down">↓</button><button class="pm" id="rt" type="button" data-act="mv:1,0" aria-label="Right">→</button></div></div>
+                <div class="controls-row"><button class="action-btn" type="button" data-act="lock" ${S.spot ? '' : 'disabled'}>This is my guess</button></div></div>`;
+        else right = `<div class="step-box"><h3>2. Find the coordinates</h3><p>What are the coordinates of the point exactly halfway?</p>
+                <div class="line" style="margin-top:8px"><span class="eqn">(</span><input class="txt" id="mx" data-t="mx" data-enter="xy" aria-label="x-coordinate" autocomplete="off" ${done ? 'disabled' : ''}><span class="eqn">,</span><input class="txt" id="my" data-t="my" data-enter="xy" aria-label="y-coordinate" autocomplete="off" ${done ? 'disabled' : ''}><span class="eqn">)</span>
+                ${done ? '' : '<button class="action-btn" type="button" data-act="xy">Check</button>'}</div>${say(S.xy)}</div>
+                ${done ? `<div class="step-box"><p>Your first guess: <b>(${S.spot[0]}, ${S.spot[1]})</b></p><p>Distance from the exact place: <b>${Math.hypot(S.spot[0] - m[0], S.spot[1] - m[1]).toFixed(1)}</b> squares.</p></div>
+                <div class="controls-row"><button class="action-btn" type="button" data-next="1">Next: Round 2 ▶</button></div>` : ''}`;
+        return `<h2>Round 1 · Water station ${CORE}</h2><p class="prompt">The school wants one water station exactly halfway between the <b>Dorm</b> and the <b>Canteen</b>. Where should it go?</p>
+            <div class="layout"><div class="graph">${map([0], { spot: true, found: done })}</div><div>${right}</div></div>`;
+    }
+    function round2() {
+        const ok = S.parFb && S.parFb.ok;
+        return `<h2>Round 2 · Parallel paths ${CORE}</h2><p class="prompt">Read the gradient of each path from the grid. Write it as a fraction: rise over run.</p>
+            <div class="layout"><div class="graph">${map([0, 1, 2], { tri: S.tri })}</div><div>
+            <div class="step-box">${PATHS.map((p, k) => { const f = S.g[k], d = f && f.ok ? 'disabled' : ''; return `<div class="path"><div><span class="nm" style="color:${p.colour}">${name(k)}</span><button class="tri" id="tri${k}" type="button" data-act="tri:${k}" aria-pressed="${S.tri === k}">${S.tri === k ? 'Hide' : 'Show'} rise and run lines</button></div>
+                <span class="frac"><input class="txt" id="n${k}" data-t="n${k}" data-enter="g:${k}" aria-label="${name(k)}: rise" autocomplete="off" ${d}><span class="bar"></span><input class="txt" id="d${k}" data-t="d${k}" data-enter="g:${k}" aria-label="${name(k)}: run" autocomplete="off" ${d}></span>
+                <button class="action-btn" type="button" id="gc${k}" data-act="g:${k}" ${d}>${d ? '✓' : 'Check'}</button>${say(f)}</div>`; }).join('')}</div>
+            ${allG() ? `<div class="step-box"><h3>Which two paths are parallel?</h3><div class="choices">${PATHS.map((p, k) => `<button class="choice${S.par.includes(k) ? ' on' : ''}" type="button" id="par${k}" data-act="par:${k}" aria-pressed="${S.par.includes(k)}" ${ok ? 'disabled' : ''}>${name(k)}</button>`).join('')}</div>
+                ${ok ? '' : `<button class="action-btn" type="button" id="parc" data-act="parc" ${S.par.length === 2 ? '' : 'disabled'}>Check</button>`}${say(S.parFb)}</div>` : '<p class="note">Find all three gradients to open the next question.</p>'}
+            ${ok ? '<div class="controls-row"><button class="action-btn" type="button" data-next="2">🔵 Extended: Round 3 ▶</button></div>' : ''}</div></div>`;
+    }
+    function round3() {
+        const show = k => S.g[k] && S.g[k].ok ? `<b>${minus(num(S.text['n' + k]))}/${minus(num(S.text['d' + k]))}</b>` : '<b>?</b> (find it in Round 2)';
+        const pk = S.prod && S.prod.ok, mk = S.meetFb && S.meetFb.ok, opts = ['They are parallel', 'They cross at a right angle', 'They cross, but not at a right angle'];
+        return `<h2>Round 3 · Crossing paths ${EXT}</h2><p class="prompt">Look at the paths <b>${name(0)}</b> and <b>${name(2)}</b>.</p>
+            <div class="layout"><div class="graph">${map([0, 2], { square: mk })}</div><div>
+            <div class="step-box"><p>Gradient of ${name(0)}: ${show(0)}</p><p>Gradient of ${name(2)}: ${show(2)}</p></div>
+            <div class="step-box"><h3>1. Multiply the two gradients</h3><div class="line"><input class="txt" id="prod" data-t="prod" data-enter="prod" aria-label="Product of the gradients" autocomplete="off" ${pk ? 'disabled' : ''}>${pk ? '' : '<button class="action-btn" type="button" data-act="prod">Check</button>'}</div>${say(S.prod)}</div>
+            ${pk ? `<div class="step-box"><h3>2. How do the two paths meet?</h3><div class="choices">${opts.map((o, k) => `<button class="choice${S.meet === k ? ' on' : ''}" type="button" id="meet${k}" data-act="meet:${k}" ${mk ? 'disabled' : ''}>${o}</button>`).join('')}</div>${say(S.meetFb)}</div>` : ''}
+            ${mk ? '<div class="ask">What do you notice about the gradients of two lines that cross at a right angle?</div>' : ''}</div></div>`;
+    }
+    const view = () => [round1, round2, round3][S.step]();
+
+    /* ---------- actions and feedback (hints, never the answer) ------------------------ */
+    function act(a) {
+        const [what, arg] = a.split(':'), no = msg => ({ ok: false, msg: '✗ ' + msg });
+        if (what === 'mv') { const [x, y] = arg.split(',').map(Number); S.spot = S.spot ? [S.spot[0] + x * 0.5, S.spot[1] + y * 0.5].map(v => Math.round(Math.min(SIZE, Math.max(0, v)) * 10) / 10) : START.slice(); }
+        else if (what === 'lock') { if (S.spot) S.locked = true; }
+        else if (what === 'xy') {
+            const x = num(S.text.mx), y = num(S.text.my), m = mid(0), a = A(0), b = B(0);
+            if (x === null || y === null) S.xy = no('Type a number in each box.');
+            else if (same(x, m[0]) && same(y, m[1])) S.xy = { ok: true, msg: '✓ Yes! It is the same number of squares from the Dorm and from the Canteen.' };
+            else if (same(x, (b[0] - a[0]) / 2) && same(y, (b[1] - a[1]) / 2)) S.xy = no('You found half of the distance across and up. Now count that from the Dorm.');
+            else if (same(x, m[1]) && same(y, m[0]) || same(x, a[0] + b[0]) || same(y, a[1] + b[1])) S.xy = no('Check: is this point on the path?');
+            else if (same(x, m[0])) S.xy = no('The x-coordinate is right. Look again at how far up it is.');
+            else if (same(y, m[1])) S.xy = no('The y-coordinate is right. Look again at how far across it is.');
+            else S.xy = no('Not halfway yet. Count the squares across and up to the Dorm, then to the Canteen.');
+        }
+        else if (what === 'tri') S.tri = S.tri === +arg ? null : +arg;
+        else if (what === 'g') {
+            const k = +arg, n = num(S.text['n' + k]), d = num(S.text['d' + k]), w = grad(k), r = d ? n / d : null;
+            if (n === null || d === null) S.g[k] = no('Type a number in each box.');
+            else if (d === 0) S.g[k] = no('The run cannot be 0.');
+            else if (same(r, w)) S.g[k] = { ok: true, msg: '✓ Correct.' };
+            else if (same(r, -w)) S.g[k] = no('Go from left to right. Does the path go up or down?');
+            else if (n && same(Math.abs(1 / r), Math.abs(w))) S.g[k] = no('Rise goes on top, run goes below.');
+            else S.g[k] = no('Count the squares again: up or down first, then across.');
+        }
+        else if (what === 'par') { const k = +arg; S.par = S.par.includes(k) ? S.par.filter(x => x !== k) : S.par.concat(k).slice(-2); S.parFb = null; }
+        else if (what === 'parc') { if (S.par.length === 2) S.parFb = same(grad(S.par[0]), grad(S.par[1])) ? { ok: true, msg: '✓ Yes. How can you be sure without measuring angles?' } : no('Compare the gradients of these two paths.'); }
+        else if (what === 'prod') {
+            const p = String(S.text.prod || '').split('/').map(num), v = p.length === 1 ? p[0] : p.length === 2 && p[0] !== null && p[1] ? p[0] / p[1] : null, w = grad(0) * grad(2);
+            S.prod = v === null ? no('Type a number or a fraction, like 3/4.') : same(v, w) ? { ok: true, msg: '✓ Correct.' } : same(v, -w) ? no('Check the sign.') : no('Multiply the tops, multiply the bottoms, then simplify.');
+        }
+        else if (what === 'meet') { S.meet = +arg; S.meetFb = S.meet === 1 ? { ok: true, msg: '✓ Yes. Lines that cross at a right angle are called perpendicular.' } : no('Look at the corner where the paths cross. Try the corner of a sheet of paper on the map.'); }
+        render();
+    }
+
+    /* ---------- navigation, start again, teacher view, full screen --------------- */
+    function render() {
+        const keep = document.activeElement && document.activeElement.id;
+        const item = (cls, k, ok) => `<button class="${cls}" type="button" data-step="${k}" ${ok ? '' : 'disabled'} ${k === S.step ? 'aria-current="step"' : ''}>${ok ? '' : '🔒 '}${STEPS[k]}</button>`;
+        $('tabs').innerHTML = STEPS.map((s, k) => item('tab-btn' + (k === S.step ? ' active' : ''), k, isOpen(k) || k === S.step)).join('');
+        $('jumps').innerHTML = 'Jump to: ' + STEPS.map((s, k) => item('jump' + (k === S.step ? ' on' : ''), k, true)).join('');
+        $('app').innerHTML = `<div class="module">${view()}</div>`;
+        document.querySelectorAll('[data-t]').forEach(i => i.value = S.text[i.dataset.t] || '');
+        if (keep && $(keep) && !$(keep).disabled) $(keep).focus({ preventScroll: true });
+    }
+    function goStep(k, jump) { if (!jump && !isOpen(k)) return; S.step = k; render(); window.scrollTo(0, 0); }
+    $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) goStep(+b.dataset.step, false); });
+    $('jumps').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) goStep(+b.dataset.step, true); });
+    $('app').addEventListener('input', e => { if (e.target.dataset.t) S.text[e.target.dataset.t] = e.target.value; });
+    $('app').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.enter) { e.preventDefault(); act(e.target.dataset.enter); } });
+    $('app').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.next) goStep(+b.dataset.next, true); else if (b.dataset.act) act(b.dataset.act);
+    });
+    $('resetBtn').onclick = () => { if (confirm('Clear everything and start again?')) { fresh(); render(); } };
+    $('projBtn').onclick = () => { const on = document.body.classList.toggle('proj'); $('projBtn').classList.toggle('on', on); $('projBtn').setAttribute('aria-pressed', on); };
+    function fullScreen() {
+        const d = document;
+        if (d.fullscreenElement) { d.exitFullscreen(); return; }
+        if (d.fullscreenEnabled && d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => window.open(location.href, '_blank'));
+        else window.open(location.href, '_blank');   // inside the kit frame: open on its own
+    }
+    $('fsBtn').onclick = fullScreen;
+    document.addEventListener('keydown', e => {
+        if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === 'f' || e.key === 'F') fullScreen();
+        else if (document.body.classList.contains('proj') && /^[1-9]$/.test(e.key) && +e.key <= STEPS.length) goStep(+e.key - 1, true);
+    });
+    let rz, lastW = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rz); rz = setTimeout(render, 150); });
+    render();
+    </script>
+</body>
+</html>

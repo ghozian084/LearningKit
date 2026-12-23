@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson Plan - Straight Lines and Quadratic Equations - SMP Semesta</title>
+    <!-- MathJax Configuration fixed to accept both \( \) and $ $ -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)'], ['$', '$']],
+                displayMath: [['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2b6cb0;
+            --accent-bg: #ebf8ff;
+            --mindful: #2980b9;
+            --meaningful: #27ae60;
+            --joyful: #d35400;
+            --rme: #8e44ad;
+            --char: #c0392b;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            padding-bottom: 50px;
+            background-color: #fff;
+        }
+        mjx-container { font-size: 1.15em !important; }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed; top: 20px; right: 20px; background-color: var(--secondary);
+            color: #fff; border: none; padding: 10px 20px; font-weight: bold;
+            border-radius: 5px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 1000;
+        }
+        .print-btn:hover { background-color: var(--primary); }
+
+        /* Print Styles */
+        @page { size: A4; margin: 12mm; margin-bottom: 20mm; }
+        @media print {
+            body { padding: 0; font-size: 9.5pt; }
+            .print-btn { display: none !important; }
+            .page-break { page-break-before: always; }
+            h1, h2, h3 { page-break-after: avoid; margin-top: 15px; margin-bottom: 5px;}
+            .header, .info-grid { page-break-inside: avoid; }
+            #print-footer { display: block !important; position: fixed; bottom: 0; left: 0; width: 100%; text-align: center; font-size: 9pt; font-style: italic; color: #555; }
+        }
+        #print-footer { display: none; text-align: center; margin-top: 40px; border-top: 1px solid #ccc; padding-top: 10px; font-style: italic; color: #555; }
+
+        /* Header Elements */
+        .header { display: flex; align-items: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 15px; }
+        .header img { width: 90px; margin-right: 20px; }
+        .header-text h1 { margin: 0; font-size: 1.5em; color: var(--primary); }
+        .header-text p { margin: 2px 0; font-size: 0.95em; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f8f9fa; padding: 12px; border: 1px solid #dee2e6; margin-bottom: 15px; }
+        .info-grid p { margin: 3px 0; }
+        
+        h2 { color: var(--primary); border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 20px; font-size: 1.3em;}
+        h3 { color: var(--secondary); margin-top: 20px; margin-bottom: 10px; font-size: 1.2em;}
+        
+        .char-dev, .rme, .joyful, .mindful, .meaningful { font-weight: bold; }
+        .char-dev { color: var(--char); } .rme { color: var(--rme); } .joyful { color: var(--joyful); } .mindful { color: var(--mindful); } .meaningful { color: var(--meaningful); }
+
+        /* 5E Phase Detailed Table Design */
+        .phase-container {
+            border: 1px solid var(--secondary);
+            margin-bottom: 15px;
+            page-break-inside: avoid;
+            display: flex;
+            flex-direction: column;
+        }
+        .phase-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 6px 12px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1em;
+        }
+        .phase-header span:first-child { font-size: 1.1em; letter-spacing: 0.5px; }
+        .phase-body { display: flex; width: 100%; }
+        .phase-left {
+            width: 22%;
+            background-color: var(--accent-bg);
+            padding: 12px;
+            font-style: italic;
+            color: var(--primary);
+            font-weight: bold;
+            border-right: 1px solid #cbd5e0;
+            font-size: 0.9em;
+        }
+        .phase-right {
+            width: 78%;
+            padding: 12px;
+            background-color: white;
+            font-size: 0.95em;
+        }
+        .phase-right h4 { margin: 0 0 5px 0; color: var(--primary); font-size: 1em; }
+        .phase-right ul { margin: 0 0 10px 0; padding-left: 20px; }
+        .phase-right li { margin-bottom: 4px; }
+        .scaffold-text {
+            color: var(--secondary);
+            font-weight: bold;
+            margin-top: 8px;
+            display: block;
+            font-size: 0.9em;
+            background-color: #f0f4f8;
+            padding: 5px 8px;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .worksheet-box { border: 1px dashed #7f8c8d; padding: 15px; margin-bottom: 15px; background-color: #fbfcfa; page-break-inside: avoid;}
+        .signatures { display: flex; justify-content: space-between; margin-top: 50px; page-break-inside: avoid; }
+        .signature-block { width: 45%; text-align: left; }
+        .signature-title { margin-bottom: 60px; line-height: 1.2; }
+        .signature-name { font-weight: bold; text-decoration: underline; margin-bottom: 2px; }
+        /* Path tags, placeholders, tasks (same as Chapter 9) */
+        .core-tag { color: #27ae60; font-weight: bold; } .ext-tag { color: #2b6cb0; font-weight: bold; }
+        .cfg-tbc { color: #a0aec0; font-style: italic; }
+        [data-cfg] a { overflow-wrap: anywhere; word-break: break-all; }
+        .task-tag { color: #c05621; font-weight: bold; }
+        .step { display: inline-block; font-size: 0.8em; font-weight: bold; padding: 0 6px; border-radius: 3px; color: #fff; }
+        .step.u { background: #2b6cb0; } .step.f { background: #6b46c1; } .step.c { background: #2f855a; } .step.i { background: #c05621; } .step.x { background: #4a5568; }
+        /* Chapter 10 additions: receipts table, line graph, phone width */
+        .receipts { border-collapse: collapse; margin: 4px 0 10px; font-size: 0.95em; }
+        .receipts th, .receipts td { border: 1px solid #cbd5e0; padding: 4px 12px; text-align: center; }
+        .receipts th { background: var(--accent-bg); color: var(--primary); }
+        .graph { display: block; margin: 8px 0; max-width: 100%; height: auto; }
+        @page { margin: 10mm 12mm 15mm; @bottom-center { content: "Made with ❤️ by Mr Ghozi"; font: italic 9pt 'Segoe UI', Tahoma, sans-serif; color: #555; } }
+        @media print {
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            #print-footer { display: none !important; }   /* the footer is printed in the page margin (below), so it never covers text */
+            .page-break + h2, .page-break + h3 { margin-top: 0; }
+        }
+        @media screen and (max-width: 700px) {
+            body { padding: 12px 10px 40px; }
+            .print-btn { position: static; display: block; margin: 0 0 12px auto; }
+            .header { align-items: flex-start; }
+            .header img { width: 60px; margin-right: 12px; }
+            .header-text h1 { font-size: 1.2em; }
+            .info-grid { grid-template-columns: 1fr; }
+            .phase-body { flex-direction: column; }
+            .phase-left, .phase-right { width: 100%; box-sizing: border-box; }
+            .phase-left { border-right: none; border-bottom: 1px solid #cbd5e0; padding: 8px 12px; }
+            .phase-header { gap: 10px; }
+            .phase-header span:last-child { white-space: nowrap; }
+            .receipts th, .receipts td { padding: 4px 6px; }
+            .signature-block { width: 48%; overflow-wrap: anywhere; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">🖨️ Print Lesson Plan</button>
+
+    <div class="header">
+        <!-- Logo: replace the src with the address Mr Ghozi provides -->
+        <img src="https://semesta.sch.id/wp-content/uploads/2025/09/cropped-Logo-Semesta-2017-200x200-1-1-300x300.png" alt="SMP Semesta Logo">
+        <div class="header-text">
+            <h1>Lesson Plan: Straight Lines and Quadratic Equations</h1>
+            <p><strong>School:</strong> SMP Semesta 2026/2027 | <strong>Grade:</strong> 9</p>
+            <p><strong>Time Allocation:</strong> 4 Meetings (2 x 40 minutes = 80 mins per meeting). Meeting 1: week of 11–15 January 2027; Meetings 2–4: week of 18–22 January 2027</p>
+        </div>
+    </div>
+
+    <div class="info-grid">
+        <div>
+            <p><strong>📌 Topic:</strong> 10. Straight lines and quadratic equations</p>
+            <p><strong>Reference:</strong> Cambridge IGCSE® Mathematics Core & Extended, 3rd ed. (Morrison & Hamshaw); Syllabus 0607</p>
+            <p><strong>Method:</strong> 5E (Engage, Explore, Explain, Elaborate, Evaluate)</p>
+        </div>
+        <div>
+            <p><strong>Approach:</strong> Deep Learning & <span class="rme">Culturally STEM</span></p>
+            <p><strong>Character Focus:</strong> <span class="char-dev">Critical Thinking, Creativity, Self-Regulated</span></p>
+            <p><strong>Differentiation:</strong> <span class="core-tag">🟢 Core path</span> / <span class="ext-tag">🔵 Extended path</span>; Extension, Scaffolding, EAL, SEN</p>
+        </div>
+    </div>
+
+    <h2>🎯 Objectives</h2>
+    <ul style="font-size: 0.95em;">
+        <li><strong>C4.2, E4.2:</strong> Find the gradient of a straight line from a grid. <span class="ext-tag">🔵 Extended:</span> from the coordinates of two points.</li>
+        <li><strong>C4.3, E4.3:</strong> Find the midpoint of a line segment. (The length of a line segment is taught in 11.1 with Pythagoras' theorem.)</li>
+        <li><strong>C4.4, E4.4:</strong> Interpret and find the equation of a line in the form \(y = mx + c\), and lines \(x = k\). <span class="ext-tag">🔵 Extended:</span> also \(ax + by = c\).</li>
+        <li><strong>C4.5, E4.5:</strong> Find the gradient and equation of a line parallel to a given line.</li>
+        <li><strong>E4.6 <span class="ext-tag">🔵 Extended only</span>:</strong> Find the gradient and equation of a line perpendicular to a given line, including a perpendicular bisector.</li>
+        <li><strong>C2.2, E2.2:</strong> Expand and simplify products of two brackets. <span class="ext-tag">🔵 Extended:</span> factorise quadratic expressions, including the difference of two squares.</li>
+        <li><strong>E2.5 <span class="ext-tag">🔵 Extended only</span>:</strong> Solve quadratic equations by factorisation.</li>
+    </ul>
+    <p style="font-size: 0.9em;"><strong>Lesson pattern:</strong> E1 + E2 opening activity → E3 key points → E4 textbook practice, 🟢 Core then 🔵 Extended → E5 QED pack. Meetings 1 and 3: 15 + 10 + 40 + 15 min. Meeting 2 (two topics): 10 + 10 + 25 + 10 + 15 + 10 min.</p>
+    <p style="font-size: 0.9em;"><strong>Meeting 4 (with the Task):</strong> lab 30 min, <span class="task-tag">TASK</span> 25 min, exam practice 15 min, QED and reflection 10 min. The Task is done individually in the exercise book and marked by the teacher. Textbook exercises are practice (self-checked, not graded). Exercise numbers and QED links are kept in one place (<code>LP_CONFIG</code> at the bottom of this file) and appear automatically below.</p>
+    <p style="font-size: 0.9em;"><strong>Assessment:</strong> there is no separate chapter test. The Task in Meeting 4 is the only graded work in this chapter. Chapters 9 and 10 are assessed in the EASE Common Assessment, 25–29 January 2027.</p>
+
+    <!-- ==========================================
+         MEETING 1
+    =========================================== -->
+    <h2>📅 Meeting 1: From Fares to y = mx + c (Subtopic 10.1)</h2>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E1 & E2 | ENGAGE & EXPLORE | Fare Finder (Kit)</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Alone → Pairs → Whole Class<br>(Chromebooks and IFP)</div>
+            <div class="phase-right">
+                <span class="scaffold-text">📌 Teacher note: Textbooks stay closed. The boat hire example on page 301 has the same structure as this activity.</span>
+                <h4>Teacher Hook (3 min, IFP):</h4>
+                <ul>
+                    <li><span class="rme">Culturally STEM:</span> "Three online ojek apps. You only have old receipts. Which app should you use to go 10 km?"</li>
+                </ul>
+                <table class="receipts">
+                    <tr><th>Distance</th><th>App A</th><th>App B</th><th>App C</th></tr>
+                    <tr><td>2 km</td><td>Rp13,000</td><td>Rp10,000</td><td>Rp10,000</td></tr>
+                    <tr><td>4 km</td><td>Rp18,000</td><td>Rp15,000</td><td>Rp18,000</td></tr>
+                    <tr><td>6 km</td><td>Rp23,000</td><td>Rp20,000</td><td>Rp26,000</td></tr>
+                </table>
+                <h4>Predict Alone (3 min, exercise book), no formula and no discussion:</h4>
+                <ul>
+                    <li>How much does App A charge for 10 km? Show how you decided.</li>
+                    <li>From 2 km to 4 km the distance doubles. Does the fare double? Why, or why not?</li>
+                </ul>
+                <h4>Find the Rule in Pairs — Kit Interactive Media 1 (6 min, Chromebook and book):</h4>
+                <ul>
+                    <li>Type the predictions from the book into the kit first. This opens the next step.</li>
+                    <li>Which part of the fare stays the same on every trip? Which part changes?</li>
+                    <li>What would App A charge for 0 km, and what could that amount be for?</li>
+                    <li>Write a rule for the fare, \(y\) thousand rupiah, for \(x\) km.</li>
+                </ul>
+                <h4>Share (3 min, IFP):</h4>
+                <ul>
+                    <li>Show two different rules or predictions. The class tests each one against the 6 km receipt.</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: If a pair is stuck, ask "How much is added for each extra 2 km?" and then "For each extra 1 km?" Do not give the rule. SEN: a grid with the axes already drawn. EAL glossary card: base fare = tarif awal, gradient = gradien, y-intercept = titik potong sumbu y, parallel = sejajar.</span>
+                <span class="scaffold-text">Extension: When is App C the cheapest choice, and when is it the most expensive?</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E3 EXPLAIN | Key Points</span>
+            <span>[10 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Direct Instruction<br>(Teacher-led)</div>
+            <div class="phase-right">
+                <h4>From the Students' Graph to the Textbook (10 min):</h4>
+                <ul>
+                    <li>Use the students' own App A graph, then open the textbook at page 309.</li>
+                    <li>Gradient = change in \(y\) ÷ change in \(x\). For App A: \((18 - 13) \div (4 - 2) = 2.5\), so Rp2,500 per km.</li>
+                    <li>\(y\)-intercept = the value of \(y\) when \(x = 0\). For App A: \(13 - 2 \times 2.5 = 8\), so a base fare of Rp8,000.</li>
+                    <li>\(y = mx + c\), so \(y = 2.5x + 8\).</li>
+                    <li>Parallel lines have equal gradients: compare App B, \(y = 2.5x + 5\).</li>
+                    <li>Vertical lines have the form \(x = k\).</li>
+                    <li><span class="mindful">Mindful Check:</span> "In \(y = 4x + 2\), which number is the price per km, and how do you know?"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E4 ELABORATE | Textbook Practice — Paired Relay</span>
+            <span>[40 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Pair Work<br>(Student-led relay)</div>
+            <div class="phase-right">
+                <h4>Paired Relay (40 min):</h4>
+                <ul>
+                    <li>Student A does part a while B checks it, then they swap. Both write every answer in their own book.</li>
+                    <li><span class="core-tag">🟢 Core:</span> <span data-cfg="ex.1.core"></span></li>
+                    <li><span class="ext-tag">🔵 Extended:</span> <span data-cfg="ex.1.ext"></span></li>
+                    <li><span class="ext-tag">Extended route:</span> if the first two parts of a Core question are right, move to the next question. Reach the 🔵 set by about minute 20.</li>
+                    <li><span class="char-dev">Critical Thinking:</span> The checking partner must say why an answer is right.</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: Draw the "rise and run" triangle before calculating.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E5 EVALUATE | QED Pack Q1 + Exit Ticket</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual Task<br>(Teacher-monitored)</div>
+            <div class="phase-right">
+                <h4>Practice Check (10 min):</h4>
+                <ul>
+                    <li>Students complete QED Pack Q1: <span data-cfg="qed.1"></span></li>
+                </ul>
+                <h4>Exit Ticket (5 min, exercise book, same for every student):</h4>
+                <ul>
+                    <li>"A taxi costs Rp14,000 for 3 km and Rp20,000 for 5 km. The price per km is always the same. a) Write an equation for the fare, \(y\) thousand rupiah, for \(x\) km. b) Explain what each number in your equation means."</li>
+                    <li>Teacher sorts the books into three piles (both parts right, equation only, not yet) and starts Meeting 2 with the most common difficulty.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==========================================
+         MEETING 2
+    =========================================== -->
+    <h2>📅 Meeting 2: Midpoints, Special Lines and Expanding Brackets (Subtopics 10.1 & 10.2)</h2>
+
+    <h3>Part 1: Straight Lines (45 minutes)</h3>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E1 & E2 | ENGAGE & EXPLORE | Campus Map (Kit)</span>
+            <span>[10 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Whole Class, then Devices<br>(Teacher-led)</div>
+            <div class="phase-right">
+                <h4>Campus Map — Kit Interactive Media 2 (10 min):</h4>
+                <ul>
+                    <li>Hook: "The school wants one water station exactly halfway between the Dorm and the Canteen. Where should it go?" Students point to a place first, then find the coordinates.</li>
+                    <li>Which two paths on the map are parallel? How can you be sure without measuring angles?</li>
+                    <li><span class="ext-tag">🔵 Preview:</span> two paths cross at a right angle. Multiply their gradients. What do you notice?</li>
+                    <li><span class="joyful">Joyful Learning:</span> The closest first guess for the water station wins "Campus Planner" for the day.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E3 EXPLAIN | Key Points</span>
+            <span>[10 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Direct Instruction<br>(Teacher-led, split board)</div>
+            <div class="phase-right">
+                <h4>Split Board (10 min):</h4>
+                <ul>
+                    <li><span class="core-tag">🟢 Core:</span> midpoint = (mean of the \(x\)-coordinates, mean of the \(y\)-coordinates); the equation of a parallel line through a given point on the \(y\)-axis.</li>
+                    <li><span class="ext-tag">🔵 Extended:</span> rearrange \(ax + by = c\), e.g. \(2x + 5y = 20\) → \(y = -\frac{2}{5}x + 4\); perpendicular gradients multiply to \(-1\); perpendicular bisector = perpendicular line through the midpoint.</li>
+                    <li><span class="mindful">Mindful Check:</span> "Why do we add the two \(x\)-coordinates, and not subtract them?"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E4 ELABORATE | Spot the Mistake + Textbook Practice</span>
+            <span>[25 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual / Pair<br>(Student-paced)</div>
+            <div class="phase-right">
+                <h4>Spot the Mistake (5 min), one error each:</h4>
+                <ul>
+                    <li>"The midpoint of \((3, 6)\) and \((9, 12)\) is \((3, 3)\)."</li>
+                    <li>"\(y = -2x + 1\) is parallel to \(y = 2x - 3\)."</li>
+                </ul>
+                <h4>Textbook Practice (20 min):</h4>
+                <ul>
+                    <li><span class="core-tag">🟢 Core:</span> <span data-cfg="ex.2a.core"></span></li>
+                    <li><span class="ext-tag">🔵 Extended:</span> <span data-cfg="ex.2a.ext"></span></li>
+                </ul>
+                <span class="scaffold-text">📌 Teacher note: In Ex 10.7, skip every "find the length" part. Length is taught in 11.1.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h3>Part 2: Expanding Brackets (35 minutes)</h3>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E3 EXPLAIN | Area Model</span>
+            <span>[10 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Direct Instruction<br>(Teacher-led)</div>
+            <div class="phase-right">
+                <h4>Area Model (10 min):</h4>
+                <ul>
+                    <li>Draw a rectangle \(x + 3\) by \(x + 5\) split into four parts. Add the areas: \(x^2 + 3x + 5x + 15 = x^2 + 8x + 15\).</li>
+                    <li>Repeat with a grid for negative numbers: \((x - 7)(x + 6) = x^2 - x - 42\).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E4 ELABORATE | Textbook Practice</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual / Pair<br>(Student-paced)</div>
+            <div class="phase-right">
+                <h4>Textbook Practice (15 min):</h4>
+                <ul>
+                    <li>Start with one Spot the Mistake: "\((x + 6)(x + 4) = x^2 + 24\)."</li>
+                    <li><span class="core-tag">🟢 Core:</span> <span data-cfg="ex.2b.core"></span></li>
+                    <li><span class="ext-tag">🔵 Extended:</span> <span data-cfg="ex.2b.ext"></span></li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: SEN students keep the 2 by 2 grid for every question.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E5 EVALUATE | QED Pack Q2</span>
+            <span>[10 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual Task<br>(Teacher-monitored)</div>
+            <div class="phase-right">
+                <h4>Practice Check (10 min):</h4>
+                <ul>
+                    <li>Students complete QED Pack Q2: <span data-cfg="qed.2"></span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==========================================
+         MEETING 3
+    =========================================== -->
+    <h2>📅 Meeting 3: Factorising and Quadratic Equations (Subtopic 10.2)</h2>
+
+    <p style="font-size: 0.9em;"><strong>📌 Note:</strong> Factorising quadratics and solving quadratic equations are <span class="ext-tag">🔵 Extended only</span>. The <span class="core-tag">🟢 Core</span> path strengthens expanding brackets and finding intercepts of straight lines.</p>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E1 & E2 | ENGAGE & EXPLORE | Tile Floor (Kit)</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Pairs on Devices<br>(All students)</div>
+            <div class="phase-right">
+                <h4>Teacher Hook (3 min):</h4>
+                <ul>
+                    <li><span class="rme">Culturally STEM:</span> A tegel kunci floor in an old Semarang house. "You have 1 large square tile, 5 long tiles and 6 small tiles. Can you make one full rectangle with no gaps?"</li>
+                </ul>
+                <h4>Explore — Kit Interactive Media 3 (9 min):</h4>
+                <ul>
+                    <li>Arrange \(x^2 + 5x + 6\), then \(x^2 + 7x + 12\), then \(x^2 + 6x + 9\). Write the side lengths each time.</li>
+                </ul>
+                <h4>Share (3 min):</h4>
+                <ul>
+                    <li>"How are the two numbers in the side lengths connected to 5 and 6?"</li>
+                    <li><span class="core-tag">🟢 Core</span> sees expanding in reverse; <span class="ext-tag">🔵 Extended</span> names it factorising.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E3 EXPLAIN | Key Points</span>
+            <span>[10 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Direct Instruction<br>(Teacher-led, split board)</div>
+            <div class="phase-right">
+                <h4>Split Board (10 min):</h4>
+                <ul>
+                    <li><span class="core-tag">🟢 Core:</span> the line crosses the \(y\)-axis where \(x = 0\) and the \(x\)-axis where \(y = 0\). Example: \(y = 3x - 12\) crosses at \((0, -12)\) and \((4, 0)\).</li>
+                    <li><span class="ext-tag">🔵 Extended:</span> \(x^2 + bx + c = (x + p)(x + q)\) with \(p + q = b\) and \(pq = c\); \(x^2 - a^2 = (x - a)(x + a)\); if the product is 0, one factor is 0. Example: \(x^2 - 9x + 14 = 0\) → \((x - 2)(x - 7) = 0\) → \(x = 2\) or \(x = 7\).</li>
+                    <li><span class="mindful">Mindful Check:</span> "Why must one side be zero before we factorise?"</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E4 ELABORATE | Spot the Mistake + Textbook Practice</span>
+            <span>[40 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual / Pair<br>(Student-paced)</div>
+            <div class="phase-right">
+                <h4>Spot the Mistake (8 min):</h4>
+                <ul>
+                    <li>🟢 "\((x - 6)(x - 7) = x^2 - 13x - 42\)."</li>
+                    <li>🟢 "\(y = 2x - 4\) crosses the \(x\)-axis at \(-4\)."</li>
+                    <li>🔵 "\(x^2 + x - 6 = (x - 3)(x + 2)\)."</li>
+                    <li>🔵 "\(x^2 - 5x = 0\), so \(x = 5\) only."</li>
+                </ul>
+                <h4>Textbook Practice (32 min):</h4>
+                <ul>
+                    <li><span class="core-tag">🟢 Core:</span> <span data-cfg="ex.3.core"></span></li>
+                    <li><span class="ext-tag">🔵 Extended:</span> <span data-cfg="ex.3.ext"></span></li>
+                    <li>In this meeting, Extended students start the 🔵 set straight after Spot the Mistake.</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: List all factor pairs of the constant first. Extension: write a quadratic equation with solutions \(4\) and \(-3\).</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E5 EVALUATE | QED Pack Q3</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual Task<br>(Teacher-monitored)</div>
+            <div class="phase-right">
+                <h4>Practice Check (15 min):</h4>
+                <ul>
+                    <li>Students complete QED Pack Q3: <span data-cfg="qed.3"></span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==========================================
+         MEETING 4
+    =========================================== -->
+    <h2>📅 Meeting 4: Modelling Lab, Task and Review</h2>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E1 & E2 | ENGAGE & EXPLORE | Cup Stack Lab</span>
+            <span>[30 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Group Work<br>(8 groups of 4 and 1 group of 5)</div>
+            <div class="phase-right">
+                <ul>
+                    <li><strong>Materials for each group:</strong> 8 identical paper cups, 1 ruler. Answers go in the exercise book.</li>
+                </ul>
+                <h4><span class="step u">Understand</span> (5 min):</h4>
+                <ul>
+                    <li>"How tall is a stack of 20 cups? You have only 8."</li>
+                    <li>Which parts make up the height of the stack? What can we ignore?</li>
+                </ul>
+                <h4>Predict (2 min):</h4>
+                <ul>
+                    <li>Each student writes a first prediction alone.</li>
+                </ul>
+                <h4><span class="step f">Formulate</span> (10 min):</h4>
+                <ul>
+                    <li>Measure stacks of 2, 4, 6 and 8 cups. Make a table and a graph. Write a rule for the height \(h\) cm of \(n\) cups.</li>
+                </ul>
+                <h4><span class="step c">Calculate</span> (3 min):</h4>
+                <ul>
+                    <li>Use the rule to find the height of 20 cups.</li>
+                </ul>
+                <h4><span class="step i">Interpret</span> (10 min):</h4>
+                <ul>
+                    <li>The class builds one stack of 20 cups and measures it. How close was each group?</li>
+                    <li>What does the gradient mean? What does the other number mean?</li>
+                    <li>When would the rule stop working?</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: "What does each extra cup add?" Do not give the rule.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>TASK | Task: Straight Lines in Real Life (Assessed, In Class)</span>
+            <span>[25 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual, Assessed<br>(Exercise book, teacher-marked)</div>
+            <div class="phase-right">
+                <h4>Set-up (2 min):</h4>
+                <ul>
+                    <li>Neighbouring students get different versions: alternate <strong>Version A</strong> and <strong>Version B</strong> along each row. Students write "Task, Version A/B" at the top of a new page.</li>
+                    <li>Project <strong>Kit → Worksheet → Chapter 10 Task</strong> with the <strong>A + B</strong> view (both versions side by side), or hand out the printed A and B sheets.</li>
+                </ul>
+                <h4>Task (23 min):</h4>
+                <ul>
+                    <li>Individual work, in the exercise book. Students copy each part with its step label (<span class="step u">Understand</span> <span class="step f">Formulate</span> <span class="step c">Calculate</span> <span class="step i">Interpret</span>) and show all working.</li>
+                    <li>🟢 parts (a)–(f), 8 marks; 🔵 parts (g)–(h), 2 marks. Total 10 marks. The situation is the same for Core and Extended students.</li>
+                    <li>A student who is stuck on (b) after 5 minutes may ask for the hint card (plot the two points on a grid). The student writes "H" next to the part.</li>
+                    <li>Teacher marks with the Task mark scheme and records scores in the score record (separate teacher file).</li>
+                </ul>
+                <span class="scaffold-text">Scaffold students: SEN students may have the questions read aloud and get 5 minutes extra at the start of Exam Practice; EAL students may use the chapter glossary card.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E4 ELABORATE | Exam Practice</span>
+            <span>[15 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual Practice<br>(Student-paced)</div>
+            <div class="phase-right">
+                <h4>Exam Practice (15 min):</h4>
+                <ul>
+                    <li><span class="core-tag">🟢 Core:</span> <span data-cfg="ex.4.core"></span></li>
+                    <li><span class="ext-tag">🔵 Extended:</span> <span data-cfg="ex.4.ext"></span></li>
+                    <li><span class="char-dev">Self-Regulated:</span> Practice is self-checked and not graded.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase-container">
+        <div class="phase-header">
+            <span>E5 EVALUATE | QED Pack Q4 (Chapter Review) + Reflection</span>
+            <span>[10 minutes]</span>
+        </div>
+        <div class="phase-body">
+            <div class="phase-left">Individual Task<br>(Teacher-monitored)</div>
+            <div class="phase-right">
+                <h4>Chapter Review Check (7 min):</h4>
+                <ul>
+                    <li>Students complete QED Pack Q4: <span data-cfg="qed.4"></span></li>
+                </ul>
+                <h4>Reflection (3 min, exercise book):</h4>
+                <ul>
+                    <li><span class="mindful">Mindful Check:</span> Rate your interest in Chapter 10 from 1 to 5.</li>
+                    <li>Write which step was hardest today (Understand, Formulate, Calculate or Interpret) and why.</li>
+                    <li>Collect the exercise books with the Task at the end of the lesson.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- ==========================================
+         PRACTICE COMPILATION & EVALUATION
+    =========================================== -->
+    <h2>📝 Practice Compilation (Textbook, QED & Task)</h2>
+
+    <div class="worksheet-box">
+        <h3>Textbook Exercises per Meeting</h3>
+        <p style="font-size: 0.9em;"><em>Textbook: Morrison &amp; Hamshaw, 3rd ed.</em></p>
+        <p>Meeting 1 (10.1): 🟢 Core: <span data-cfg="ex.1.core"></span> / 🔵 Extended: <span data-cfg="ex.1.ext"></span></p>
+        <p>Meeting 2, Part 1 (10.1): 🟢 Core: <span data-cfg="ex.2a.core"></span> / 🔵 Extended: <span data-cfg="ex.2a.ext"></span></p>
+        <p>Meeting 2, Part 2 (10.2): 🟢 Core: <span data-cfg="ex.2b.core"></span> / 🔵 Extended: <span data-cfg="ex.2b.ext"></span></p>
+        <p>Meeting 3 (10.2): 🟢 Core: <span data-cfg="ex.3.core"></span> / 🔵 Extended: <span data-cfg="ex.3.ext"></span></p>
+        <p>Meeting 4 (exam practice): 🟢 Core: <span data-cfg="ex.4.core"></span> / 🔵 Extended: <span data-cfg="ex.4.ext"></span></p>
+        <p style="font-size: 0.9em;"><strong>📌 Teacher note:</strong> Completing the square, the quadratic formula and factorising with a coefficient of <i>x</i>² other than 1 are in Chapter 14 and are not set here.</p>
+    </div>
+
+    <div class="worksheet-box">
+        <h3>QED Packs</h3>
+        <p><span data-cfg="qedname.1"></span>: <span data-cfg="qed.1"></span></p>
+        <p><span data-cfg="qedname.2"></span>: <span data-cfg="qed.2"></span></p>
+        <p><span data-cfg="qedname.3"></span>: <span data-cfg="qed.3"></span></p>
+        <p><span data-cfg="qedname.4"></span>: <span data-cfg="qed.4"></span></p>
+    </div>
+
+    <div class="worksheet-box">
+        <h3>Assessed Task (Graded, In Class)</h3>
+        <p><strong>Task: Straight Lines in Real Life</strong> (Meeting 4): 25 min, individual, in the exercise book, 10 marks (🟢 8 + 🔵 2), Versions A and B, step labels <span class="step u">Understand</span> <span class="step f">Formulate</span> <span class="step c">Calculate</span> <span class="step i">Interpret</span>. Questions: <strong>Kit → Worksheet → Chapter 10 Task</strong>. Mark scheme and score record: separate teacher file (not in the kit).</p>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h2>📄 EASE Practice Paper (optional, not graded)</h2>
+    <p><em>Optional practice for the EASE Common Assessment (25–29 January 2027). It is not graded; the marks only show how much each question is worth. Do not use a calculator, and show all working steps clearly. Part A is Core and Part B is Extended. Total: 30 marks. Ask your teacher when you want to check your answers.</em></p>
+
+    <div class="worksheet-box">
+        <h3>Part A: Core (18 Marks)</h3>
+        <p>1. The line \(L\) has equation \( y = 4x - 3 \).<br>
+        a) Write down the gradient of \(L\). (1 mark)<br>
+        b) Write down the coordinates of the point where \(L\) crosses the \(y\)-axis. (1 mark)<br>
+        c) Write down the equation of the line parallel to \(L\) that passes through \((0, 5)\). (1 mark)</p>
+        <p>2. The diagram shows a straight line.<br>
+        <svg class="graph" viewBox="0 0 288 328" width="288" height="328" role="img" aria-label="Coordinate grid with x from -2 to 4 and y from -4 to 10, showing one straight line">
+            <g stroke="#cbd5e0" stroke-width="1"><line x1="24" y1="24" x2="24" y2="304"/><line x1="64" y1="24" x2="64" y2="304"/><line x1="104" y1="24" x2="104" y2="304"/><line x1="144" y1="24" x2="144" y2="304"/><line x1="184" y1="24" x2="184" y2="304"/><line x1="224" y1="24" x2="224" y2="304"/><line x1="264" y1="24" x2="264" y2="304"/><line x1="24" y1="304" x2="264" y2="304"/><line x1="24" y1="284" x2="264" y2="284"/><line x1="24" y1="264" x2="264" y2="264"/><line x1="24" y1="244" x2="264" y2="244"/><line x1="24" y1="224" x2="264" y2="224"/><line x1="24" y1="204" x2="264" y2="204"/><line x1="24" y1="184" x2="264" y2="184"/><line x1="24" y1="164" x2="264" y2="164"/><line x1="24" y1="144" x2="264" y2="144"/><line x1="24" y1="124" x2="264" y2="124"/><line x1="24" y1="104" x2="264" y2="104"/><line x1="24" y1="84" x2="264" y2="84"/><line x1="24" y1="64" x2="264" y2="64"/><line x1="24" y1="44" x2="264" y2="44"/><line x1="24" y1="24" x2="264" y2="24"/></g>
+            <g stroke="#333" stroke-width="1.8"><line x1="24" y1="224" x2="272" y2="224"/><line x1="104" y1="304" x2="104" y2="16"/></g>
+            <g font-size="11" fill="#333" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="19" y="238" text-anchor="end">−2</text><text x="59" y="238" text-anchor="end">−1</text><text x="141" y="238" text-anchor="end">1</text><text x="181" y="238" text-anchor="end">2</text><text x="221" y="238" text-anchor="end">3</text><text x="261" y="238" text-anchor="end">4</text><text x="99" y="308" text-anchor="end">−4</text><text x="99" y="268" text-anchor="end">−2</text><text x="99" y="188" text-anchor="end">2</text><text x="99" y="148" text-anchor="end">4</text><text x="99" y="108" text-anchor="end">6</text><text x="99" y="68" text-anchor="end">8</text><text x="99" y="28" text-anchor="end">10</text><text x="99" y="238" text-anchor="end">0</text></g>
+            <g font-size="14" font-style="italic" fill="#333"><text x="276" y="229">x</text><text x="100" y="13">y</text></g>
+            <line x1="24" y1="284" x2="264" y2="44" stroke="#2b6cb0" stroke-width="2.5"/>
+        </svg>
+        a) Find the gradient of the line. (2 marks)<br>
+        b) Write down the equation of the line. (2 marks)</p>
+        <p>3. \(A\) is the point \((2, 7)\) and \(B\) is the point \((8, 3)\). Find the coordinates of the midpoint of \(AB\). (2 marks)</p>
+        <p>4. Write down the equation of the vertical line that passes through \((6, -2)\). (1 mark)</p>
+        <p>5. Expand and simplify.<br>
+        a) \( (x + 4)(x + 9) \) (2 marks) &nbsp;&nbsp;&nbsp; b) \( (x - 3)(x + 8) \) (2 marks)</p>
+        <p>6. The cost, \(y\) thousand rupiah, of a plumber's visit of \(x\) hours is \( y = 50x + 80 \).<br>
+        a) Find the cost of a 3-hour visit. (1 mark)<br>
+        b) Explain what the number 80 means. (1 mark)<br>
+        c) Pak Budi pays Rp330,000. How many hours was the visit? (2 marks)</p>
+    </div>
+
+    <div class="worksheet-box">
+        <h3>Part B: Extended (12 Marks)</h3>
+        <p>7. \(P\) is the point \((1, 4)\) and \(Q\) is the point \((5, 12)\).<br>
+        a) Find the equation of the line \(PQ\). (3 marks)<br>
+        b) Find the equation of the line perpendicular to \(PQ\) that passes through \((0, -1)\). (2 marks)</p>
+        <p>8. Find the gradient of the line \( 3x + 2y = 12 \). (2 marks)</p>
+        <p>9. Factorise.<br>
+        a) \( x^2 - 49 \) (1 mark) &nbsp;&nbsp;&nbsp; b) \( x^2 - 3x - 28 \) (2 marks)</p>
+        <p>10. Solve \( x^2 - 11x + 24 = 0 \). (2 marks)</p>
+    </div>
+
+    <div class="signatures">
+        <div class="signature-block">
+            <div class="signature-title">Acknowledged by,<br><strong>Principal</strong></div>
+            <div class="signature-name">Imas Walijah, S.Pd., M.Ed</div>
+        </div>
+        <div class="signature-block">
+            <div class="signature-title"><br><strong>Subject Teacher</strong></div>
+            <div class="signature-name">Muhammad Ghozian Kafi Ahsan, S.Pd., M.Pd., Gr.</div>
+        </div>
+    </div>
+
+    <div id="print-footer">Made with ❤️ by Mr Ghozi</div>
+    <script>document.getElementById('print-footer').style.display = 'block';</script>
+
+    <script>
+    /* =====================================================================
+       EDIT HERE: textbook exercise numbers, QED pack names and QED links.
+       Each value appears automatically everywhere it is used above.
+       Leave url: '' to show "Link will be added by the teacher".
+       ===================================================================== */
+    const LP_CONFIG = {
+        exercises: {
+            '1':  { core: 'Ex 10.3 Q1a–f; Ex 10.4 Q1a–d, Q4a–d, Q6a–d, Q8a–c', ext: 'Ex 10.3 Q2a, c, d, e; Ex 10.4 Q7a, b' },   // Meeting 1
+            '2a': { core: 'Ex 10.4 Q9, Q10a–c; Ex 10.7 Q1a, b, c, e (midpoint only)', ext: 'Ex 10.4 Q3a, b, f, h; Ex 10.5 Q3, Q7b' },   // Meeting 2, Part 1
+            '2b': { core: 'Ex 10.8 Q1a, b, g, h, k', ext: 'Ex 10.8 Q3a, e; Ex 10.9 Q1a, c' },   // Meeting 2, Part 2
+            '3':  { core: 'Ex 10.8 Q3a–c, f; Ex 10.6 Q1a, c, d, g, Q2a–d', ext: 'Ex 10.10 Q1a, c, h, Q2a, g, j; Ex 10.11 Q1a, b; Ex 10.12 Q1a, d, f, g; Practice questions Q10, Q12b(ii)' },   // Meeting 3
+            '4':  { core: 'Practice questions Q1b, Q5 (any four lines), Q6a, b', ext: 'Practice questions Q9a, Q17a–c' }    // Meeting 4, exam practice
+        },
+        qed: {   // url: full link, e.g. 'https://qed.alhazed.my.id/…'
+            1: { name: '10 Q1 Straight lines G9', url: '' },
+            2: { name: '10 Q2 Midpoints and brackets G9', url: '' },
+            3: { name: '10 Q3 Quadratics G9', url: '' },
+            4: { name: '10 Q4 Chapter 10 review G9', url: '' }
+        }
+    };
+    /* ===================================================================== */
+    (function () {
+        document.querySelectorAll('[data-cfg]').forEach(el => {
+            const [kind, id, lane] = el.dataset.cfg.split('.');
+            const pack = LP_CONFIG.qed[id] || {};
+            const v = kind === 'ex' ? (LP_CONFIG.exercises[id] || {})[lane] : kind === 'qedname' ? pack.name : pack.url;
+            el.textContent = '';
+            if (kind === 'qed' && /^https?:\/\//i.test(v || '')) {
+                const a = document.createElement('a'); a.href = v; a.textContent = v; a.target = '_blank'; a.rel = 'noopener noreferrer'; el.appendChild(a);
+            } else if (kind === 'qed' || !v) {
+                el.className = 'cfg-tbc'; el.textContent = kind === 'qed' ? 'Link will be added by the teacher' : '[to be filled]';
+            } else el.textContent = v;
+        });
+    })();
+    </script>
+</body>
+</html>

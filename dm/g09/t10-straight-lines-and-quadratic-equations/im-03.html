@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Media 3 - Tile Floor</title>
+    <style>
+        :root { --primary: #1a365d; --secondary: #2b6cb0; --accent: #ebf8ff; --success: #38a169; --danger: #e53e3e; --warn: #dd6b20; --bg-color: #f7fafc; --border-color: #e2e8f0; }
+        * { box-sizing: border-box; }
+        body.proj { font-size: 1.3rem; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-color); color: #2d3748; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        header { background: var(--primary); color: white; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 10; }
+        header h1 { margin: 0; font-size: 1.4em; }
+        .hdr-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .badge { background: var(--secondary); padding: 5px 10px; border-radius: 5px; font-size: 0.85em; }
+        .hdr-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 5px; padding: 6px 10px; font-size: 0.85em; cursor: pointer; font-family: inherit; }
+        .hdr-btn:hover, .hdr-btn.on { background: rgba(255,255,255,0.28); }
+        .tabs { display: flex; background: #2d3748; padding: 0 16px; overflow-x: auto; }
+        .tab-btn { background: none; border: none; color: #a0aec0; padding: 14px; font-size: 1.02em; cursor: pointer; font-weight: bold; border-bottom: 4px solid transparent; white-space: nowrap; font-family: inherit; }
+        .tab-btn:hover { color: white; }
+        .tab-btn.active { color: white; border-bottom-color: #63b3ed; }
+        .main-content { flex: 1; padding: 22px; display: flex; flex-direction: column; align-items: center; }
+        .section-container { display: none; width: 100%; max-width: 1200px; animation: fadeIn 0.4s ease-in-out; }
+        .section-container.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .module { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .module h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 1.35em; }
+        .lv { font-size: 0.62em; padding: 3px 9px; border-radius: 12px; color: #fff; font-weight: bold; }
+        .lv.core { background: var(--success); } .lv.ext { background: #3182ce; } .lv.chal { background: #805ad5; }
+        .prompt { font-size: 1.15em; margin: 4px 0 12px; }
+        .tab-btn:disabled { color: #8896aa; cursor: not-allowed; }
+        .controls-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+        button.action-btn { background: var(--secondary); color: white; border: none; padding: 12px 18px; border-radius: 6px; font-size: 1.02em; font-weight: bold; cursor: pointer; font-family: inherit; }
+        button.action-btn:hover { background: var(--primary); }
+        button.action-btn.ghost { background: #718096; }
+        button.action-btn:disabled { background: #a0aec0; cursor: not-allowed; }
+        button:focus-visible, input:focus-visible { outline: 3px solid #f6ad55; outline-offset: 2px; }
+
+        .teacher-bar { display: none; background: #fffaf0; border-bottom: 2px solid var(--warn); padding: 8px 16px; gap: 8px; flex-wrap: wrap; align-items: center; color: #7b341e; font-weight: bold; }
+        body.proj .teacher-bar { display: flex; }
+        body.proj .tabs { display: none; }   /* the jump buttons replace the step tabs */
+        body.proj .section-container { max-width: 1760px; }
+        @media (min-width: 1600px) { body.proj { font-size: 1.6rem; } body.proj header { font-size: 0.75em; } body.proj .teacher-bar { font-size: 0.8em; } body.proj .module { padding: 16px 28px; } body.proj .prompt { margin: 0 0 6px; } }
+        .jump { background: #fff; border: 2px solid var(--warn); color: #7b341e; border-radius: 6px; padding: 8px 14px; font-weight: bold; font-size: 1em; cursor: pointer; font-family: inherit; }
+        .jump.on { background: var(--warn); color: #fff; }
+
+        .layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr); gap: 22px; align-items: start; }
+        .graph svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 215px); min-height: 320px; }
+        .choice { background: #fff; border: 3px solid #cbd5e0; border-radius: 8px; padding: 10px 16px; font-size: 1em; font-weight: bold; cursor: pointer; font-family: inherit; color: var(--primary); }
+        .choice.on { border-color: var(--secondary); background: var(--accent); }
+        .choices { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+        input.txt { padding: 10px 8px; font-size: 1.05em; border: 2px solid #cbd5e0; border-radius: 6px; font-family: inherit; width: 4em; text-align: center; }
+        input.txt:disabled { background: #f0fff4; border-color: var(--success); color: #22543d; opacity: 1; font-weight: bold; }
+        .fb { font-weight: bold; margin-top: 8px; } .fb.ok { color: #276749; } .fb.bad { color: #c53030; } .fb:empty { display: none; }
+        .step-box { background: #f7fafc; border-left: 5px solid var(--secondary); padding: 12px 16px; border-radius: 5px; margin-bottom: 14px; }
+        .step-box p { margin: 4px 0; } .step-box h3 { margin: 0 0 8px; font-size: 1.08em; color: var(--primary); }
+        .line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .eqn { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; font-size: 1.35em; color: var(--primary); font-weight: bold; white-space: nowrap; }
+        i.v { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; }
+        .ask { background: #fffaf0; border-left: 5px solid var(--warn); padding: 14px 18px; border-radius: 5px; margin-bottom: 12px; font-size: 1.25em; font-weight: bold; color: #7b341e; }
+        .pm { width: 46px; height: 46px; flex: 0 0 auto; border-radius: 8px; border: 2px solid var(--secondary); background: #fff; color: var(--secondary); font-size: 1.5rem; line-height: 1; font-weight: bold; cursor: pointer; font-family: inherit; }
+        .pm:disabled { border-color: #cbd5e0; color: #cbd5e0; cursor: not-allowed; }
+        .ctrl { background: #f7fafc; border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .ctrl b { flex: 1; } .ctrl output { font-size: 1.5em; font-weight: bold; color: var(--primary); min-width: 1.4em; text-align: center; }
+        .tray { border: 2px dashed #cbd5e0; border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; }
+        .tray p { margin: 0 0 6px; } .tray svg { max-width: 100%; height: auto; display: block; }
+        input.txt.side { width: 6.5em; font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; }
+        table.area { border-collapse: collapse; margin: 8px 0; font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; font-size: 1.2em; }
+        table.area th { padding: 6px 14px; color: var(--primary); } table.area td { border: 2px solid #744210; padding: 14px 26px; text-align: center; font-weight: bold; }
+        table.area td.a { background: #f6ad55; } table.area td.b { background: #faf089; } table.area td.c { background: #81e6d9; }
+        @media (max-width: 760px) {
+            header { padding: 10px 14px; } header h1 { font-size: 1.15em; }
+            .tabs { padding: 0 4px; } .tab-btn { padding: 12px 9px; font-size: 0.95em; }
+            .main-content { padding: 12px 8px; }
+            .module { padding: 14px 12px; }
+            .layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            .graph svg { max-height: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🟨 Interactive Media 3: Tile Floor</h1>
+        <div class="hdr-tools">
+            <span class="badge">Meeting 3 · Brackets and factorising</span>
+            <button class="hdr-btn" id="resetBtn" type="button">↺ Start again</button>
+            <button class="hdr-btn" id="projBtn" type="button" aria-pressed="false" title="Large text, and buttons to jump to any round">🧑‍🏫 Teacher view</button>
+            <button class="hdr-btn" id="fsBtn" type="button" title="Full screen">⛶ Full screen</button>
+        </div>
+    </header>
+    <div class="teacher-bar" id="jumps"></div>
+    <nav class="tabs" id="tabs" aria-label="Rounds"></nav>
+    <main class="main-content"><div class="section-container active" id="app"></div></main>
+
+    <script>
+    /* =====================================================================
+       EDIT HERE: the rounds. b = number of long tiles (x by 1),
+       c = number of small tiles (1 by 1). There is always one x by x tile.
+       Whether a floor is complete is worked out from the tiles.
+       ===================================================================== */
+    const ROUNDS = [{ b: 5, c: 6 }, { b: 7, c: 12 }, { b: 6, c: 9 }];
+    const X_LEN = 4.6;      // drawn length of x in units: clearly not a whole number
+    /* ===================================================================== */
+    const $ = id => document.getElementById(id);
+    const V = s => `<i class="v">${s}</i>`;
+    const EXT = '<span class="lv ext">🔵 Extended</span>', CORE = '<span class="lv core">🟢 Core</span>';
+    const say = f => `<div class="fb ${f ? (f.ok ? 'ok' : 'bad') : ''}" role="status">${f ? f.msg : ''}</div>`;
+    const STEPS = ROUNDS.map((r, k) => 'Round ' + (k + 1)).concat('Think 🔵');
+    const sq = `${V('x')}²`, term = r => `${sq} + ${r.b}${V('x')} + ${r.c}`;
+    const bracket = n => `(${V('x')} + ${n})`;
+    let S;
+    function fresh() { S = { step: 0, text: {}, r: ROUNDS.map(() => ({ p: 0, q: 0, fb: null })) }; }
+    fresh();
+    const full = k => { const s = S.r[k], R = ROUNDS[k]; return s.p + s.q === R.b && s.p * s.q === R.c; };
+    const done = k => full(k) && !!(S.r[k].fb && S.r[k].fb.ok);
+    const isOpen = k => k === 0 || done(k - 1) && isOpen(k - 1);
+
+    /* ---------- tiles ------------------------------------------------------------ */
+    const U = 40, COL = { big: '#f6ad55', long: '#faf089', small: '#81e6d9' };
+    function tile(x, y, w, h, fill, text) {
+        const [a, b, c, d] = [x * U + 1.5, y * U + 1.5, w * U - 3, h * U - 3].map(v => +v.toFixed(1)), cx = a + c / 2, cy = b + d / 2, m = Math.min(c, d) * (w === h && w > 1 ? 0.36 : 0);
+        return `<rect x="${a}" y="${b}" width="${c}" height="${d}" rx="3" fill="${fill}" stroke="#744210" stroke-width="2"/>`
+            + (m ? `<path d="M${cx} ${cy - m}L${cx + m} ${cy}L${cx} ${cy + m}L${cx - m} ${cy}Z" fill="#fbd38d" stroke="#c05621" stroke-width="2"/>` : '')
+            + (text ? `<text x="${cx}" y="${cy + 7}" text-anchor="middle" font-size="20" font-style="${/x/.test(text) ? 'italic' : 'normal'}" font-weight="bold" font-family="Cambria, 'Times New Roman', serif" fill="#1a202c">${text}</text>` : '');
+    }
+    function floor(k) {
+        const { p, q } = S.r[k], R = ROUNDS[k], N = X_LEN + R.b;
+        let g = tile(0, 0, X_LEN, X_LEN, COL.big, 'x²');
+        for (let i = 0; i < p; i++) g += tile(X_LEN + i, 0, 1, X_LEN, COL.long, 'x');
+        for (let j = 0; j < q; j++) g += tile(0, X_LEN + j, X_LEN, 1, COL.long, 'x');
+        for (let j = 0; j < q; j++) for (let i = 0; i < p; i++) {
+            const n = j * p + i;
+            g += n < R.c ? tile(X_LEN + i, X_LEN + j, 1, 1, COL.small, '1')
+                : `<rect x="${((X_LEN + i) * U + 3).toFixed(1)}" y="${((X_LEN + j) * U + 3).toFixed(1)}" width="${U - 6}" height="${U - 6}" fill="#fff5f5" stroke="#c53030" stroke-width="2.5" stroke-dasharray="6 4"/>`;
+        }
+        if (full(k)) g += `<rect x="-2" y="-2" width="${((X_LEN + p) * U + 4).toFixed(1)}" height="${((X_LEN + q) * U + 4).toFixed(1)}" fill="none" stroke="#38a169" stroke-width="6" rx="4"/>`;
+        return `<svg viewBox="-6 -6 ${(N * U + 12).toFixed(0)} ${(N * U + 12).toFixed(0)}" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Floor with one large square tile, ${p} long tiles on the right, ${q} long tiles below and ${Math.min(R.c, p * q)} small tiles in the corner">${g}</svg>`;
+    }
+    function tray(k) {
+        const { p, q } = S.r[k], R = ROUNDS[k], L = R.b - p - q, n = Math.max(0, R.c - p * q);
+        const row = (count, w, col, t) => count ? `<svg viewBox="0 0 ${(count * (w === 1 ? 1.15 : 1) * U).toFixed(0)} ${w === 1 ? U : U * X_LEN}" width="${count * (w === 1 ? 30 : 24)}" aria-hidden="true">${Array.from({ length: count }, (_, i) => w === 1 ? tile(i * 1.15, 0, 1, 1, col, t) : tile(i, 0, 1, X_LEN, col, t)).join('')}</svg>` : '';
+        return `<div class="tray" id="tray"><p>Long tiles not used: <b>${L}</b></p>${row(L, 2, COL.long, 'x')}<p style="margin-top:8px">Small tiles not used: <b>${n}</b></p>${row(n, 1, COL.small, '1')}</div>`;
+    }
+    function status(k) {
+        const { p, q } = S.r[k], R = ROUNDS[k], gaps = Math.max(0, p * q - R.c), left = Math.max(0, R.c - p * q), L = R.b - p - q;
+        if (full(k)) return { ok: true, msg: '✓ One full rectangle: no gaps, and every tile is used.' };
+        const t = [];
+        if (L) t.push(`${L} long tile${L > 1 ? 's' : ''} not used`);
+        if (gaps) t.push(`${gaps} gap${gaps > 1 ? 's' : ''} in the corner`);
+        if (left) t.push(`${left} small tile${left > 1 ? 's' : ''} left over`);
+        return { ok: false, msg: 'Not complete yet: ' + t.join(', ') + '.' };
+    }
+
+    /* ---------- rounds -------------------------------------------------------------- */
+    function round(k) {
+        const s = S.r[k], R = ROUNDS[k], ok = done(k), left = R.b - s.p - s.q;
+        const step = (key, label) => `<div class="ctrl"><b>${label}</b><button class="pm" type="button" id="${key}m" data-act="${key}:-1" aria-label="${label}: less" ${s[key] && !ok ? '' : 'disabled'}>−</button><output>${s[key]}</output><button class="pm" type="button" id="${key}p" data-act="${key}:1" aria-label="${label}: more" ${left && !ok ? '' : 'disabled'}>+</button></div>`;
+        const side = id => `<input class="txt side" id="${id}${k}" data-t="${id}${k}" data-enter="sides" aria-label="${id === 'a' ? 'First' : 'Second'} side length" autocomplete="off" autocapitalize="off" spellcheck="false" ${ok ? 'disabled' : ''}>`;
+        return `<h2>Round ${k + 1} · <span class="eqn">${term(R)}</span></h2>
+            <p class="prompt">You have 1 large square tile, ${R.b} long tiles and ${R.c} small tiles. Make one full rectangle with no gaps.</p>
+            <div class="layout"><div class="graph">${floor(k)}</div><div>
+            ${step('p', 'Long tiles on the right')}${step('q', 'Long tiles below')}
+            ${full(k) ? '' : tray(k)}${say(status(k))}
+            ${full(k) ? `<div class="step-box" style="margin-top:12px"><h3>How long are the two sides?</h3><p>Use ${V('x')} in your answers.</p><div class="line" style="margin-top:8px">${side('a')}<span>by</span>${side('b')}${ok ? '' : '<button class="action-btn" type="button" data-act="sides">Check</button>'}</div>${say(s.fb)}</div>` : ''}
+            ${ok ? `<div class="step-box"><h3>Area model</h3><table class="area"><tr><th></th><th>${V('x')}</th><th>${s.p}</th></tr><tr><th>${V('x')}</th><td class="a">${sq}</td><td class="b">${s.p}${V('x')}</td></tr><tr><th>${s.q}</th><td class="b">${s.q}${V('x')}</td><td class="c">${s.p * s.q}</td></tr></table>
+                <p class="eqn">${bracket(s.p)}${bracket(s.q)} = ${term(R)}</p></div>
+                <div class="controls-row"><button class="action-btn" type="button" data-next="${k + 1}">Next: ${STEPS[k + 1]} ▶</button></div>` : ''}</div></div>`;
+    }
+    function think() {
+        return `<h2>Think ${EXT}</h2><div class="ask">Two numbers add to ${ROUNDS[0].b} and multiply to ${ROUNDS[0].c}. How does this help you factorise <span class="eqn">${term(ROUNDS[0])}</span>?</div><p class="note">Write your answer in your exercise book.</p>`;
+    }
+    const view = () => S.step < ROUNDS.length ? round(S.step) : think();
+
+    // "x+2", "x + 2" and "2 + x" all give 2
+    function readSide(t) { const m = String(t || '').toLowerCase().replace(/[\s()]/g, '').match(/^(?:x\+(\d+)|(\d+)\+x)$/); return m ? +(m[1] || m[2]) : null; }
+    function act(a) {
+        const [what, arg] = a.split(':'), k = S.step, s = S.r[k], R = ROUNDS[k];
+        if (what === 'p' || what === 'q') { const v = s[what] + +arg; if (v >= 0 && (+arg < 0 || s.p + s.q < R.b)) { s[what] = v; s.fb = null; } }
+        else if (what === 'sides' && full(k)) {
+            const t = ['a', 'b'].map(i => readSide(S.text[i + k])), eq = (i, j) => t[0] === i && t[1] === j;
+            if (t.includes(null)) s.fb = { ok: false, msg: '✗ Each side has an x part and a number part. Write both, joined with +.' };
+            else if (eq(s.p, s.q) || eq(s.q, s.p)) s.fb = { ok: true, msg: '✓ Correct.' };
+            else s.fb = { ok: false, msg: '✗ Look along one edge: one x, then how many tiles that are 1 wide?' };
+        }
+        render();
+    }
+
+    /* ---------- navigation, start again, teacher view, full screen --------------- */
+    function render() {
+        const keep = document.activeElement && document.activeElement.id;
+        const item = (cls, k, ok) => `<button class="${cls}" type="button" data-step="${k}" ${ok ? '' : 'disabled'} ${k === S.step ? 'aria-current="step"' : ''}>${ok ? '' : '🔒 '}${STEPS[k]}</button>`;
+        $('tabs').innerHTML = STEPS.map((s, k) => item('tab-btn' + (k === S.step ? ' active' : ''), k, isOpen(k) || k === S.step)).join('');
+        $('jumps').innerHTML = 'Jump to: ' + STEPS.map((s, k) => item('jump' + (k === S.step ? ' on' : ''), k, true)).join('');
+        $('app').innerHTML = `<div class="module">${view()}</div>`;
+        document.querySelectorAll('[data-t]').forEach(i => i.value = S.text[i.dataset.t] || '');
+        if (keep && $(keep) && !$(keep).disabled) $(keep).focus({ preventScroll: true });
+    }
+    function goStep(k, jump) { if (!jump && !isOpen(k)) return; S.step = k; render(); window.scrollTo(0, 0); }
+    $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) goStep(+b.dataset.step, false); });
+    $('jumps').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) goStep(+b.dataset.step, true); });
+    $('app').addEventListener('input', e => { if (e.target.dataset.t) S.text[e.target.dataset.t] = e.target.value; });
+    $('app').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.enter) { e.preventDefault(); act(e.target.dataset.enter); } });
+    $('app').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.next) goStep(+b.dataset.next, true); else if (b.dataset.act) act(b.dataset.act);
+    });
+    $('resetBtn').onclick = () => { if (confirm('Clear everything and start again?')) { fresh(); render(); } };
+    $('projBtn').onclick = () => { const on = document.body.classList.toggle('proj'); $('projBtn').classList.toggle('on', on); $('projBtn').setAttribute('aria-pressed', on); };
+    function fullScreen() {
+        const d = document;
+        if (d.fullscreenElement) { d.exitFullscreen(); return; }
+        if (d.fullscreenEnabled && d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => window.open(location.href, '_blank'));
+        else window.open(location.href, '_blank');   // inside the kit frame: open on its own
+    }
+    $('fsBtn').onclick = fullScreen;
+    document.addEventListener('keydown', e => {
+        if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === 'f' || e.key === 'F') fullScreen();
+        else if (document.body.classList.contains('proj') && /^[1-9]$/.test(e.key) && +e.key <= STEPS.length) goStep(+e.key - 1, true);
+    });
+    let rz, lastW = window.innerWidth;
+    window.addEventListener('resize', () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rz); rz = setTimeout(render, 150); });
+    render();
+    </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 10 Task</title>
+    <style>
+        :root { --primary: #1a365d; --secondary: #2b6cb0; --accent: #ebf8ff; --success: #38a169; --danger: #e53e3e; --warn: #dd6b20; --bg-color: #f7fafc; --border-color: #e2e8f0;
+                --u: #2b6cb0; --f: #6b46c1; --c: #2f855a; --i: #c05621; --ext: #3182ce; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-color); color: #2d3748; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+        body.proj { font-size: 1.3rem; }
+        header { background: var(--primary); color: white; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 1.4em; }
+        .hdr-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .badge { background: var(--secondary); padding: 5px 10px; border-radius: 5px; font-size: 0.85em; }
+        .hdr-btn { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 5px; padding: 6px 10px; font-size: 0.85em; cursor: pointer; font-family: inherit; }
+        .hdr-btn:hover, .hdr-btn.on { background: rgba(255,255,255,0.28); }
+        .main-content { flex: 1; padding: 18px 22px 24px; display: flex; flex-direction: column; align-items: center; }
+        .wrap { width: 100%; max-width: 1150px; }
+        .wrap.wide { max-width: 1760px; }
+        .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .seg { display: inline-flex; border: 2px solid var(--secondary); border-radius: 8px; overflow: hidden; }
+        .seg button { background: #fff; color: var(--secondary); border: none; padding: 8px 16px; font-weight: bold; font-size: 1em; cursor: pointer; font-family: inherit; }
+        .seg button + button { border-left: 2px solid var(--secondary); }
+        .seg button.on { background: var(--secondary); color: #fff; }
+        .note { color: #4a5568; font-size: 0.92em; }
+
+        .sheets { display: grid; grid-template-columns: 1fr; gap: 18px; }
+        .sheets.both { grid-template-columns: 1fr 1fr; font-size: 0.9em; }
+        .sheet { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 18px 24px 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .sh-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 3px solid var(--primary); padding-bottom: 8px; margin-bottom: 10px; }
+        .sh-title { font-size: 1.35em; font-weight: bold; color: var(--primary); line-height: 1.2; }
+        .sh-title small { display: block; font-size: 0.62em; color: #718096; font-weight: normal; margin-top: 3px; }
+        .ver { flex: 0 0 auto; font-weight: 800; font-size: 1.25em; color: #fff; background: var(--primary); border-radius: 8px; padding: 4px 14px; letter-spacing: 0.5px; }
+        .ver.b { background: #744210; }
+        .rules { font-size: 0.9em; color: #4a5568; margin: 0 0 10px; }
+        .ctx { font-size: 1.08em; line-height: 1.5; margin: 6px 0 10px; }
+        .parts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+        .part { display: grid; grid-template-columns: 2.2em 7.2em 1fr auto; gap: 8px; align-items: baseline; font-size: 1.05em; line-height: 1.45; }
+        .part .pl { font-weight: bold; color: var(--primary); }
+        .part .mk { font-weight: bold; color: #4a5568; white-space: nowrap; }
+        .step { display: inline-block; justify-self: start; font-size: 0.72em; font-weight: bold; text-transform: uppercase; letter-spacing: 0.4px; padding: 2px 7px; border-radius: 4px; color: #fff; }
+        .step.u { background: var(--u); } .step.f { background: var(--f); } .step.c { background: var(--c); } .step.i { background: var(--i); }
+        .ext-head { margin: 14px 0 6px; padding: 6px 10px; border-left: 5px solid var(--ext); background: #ebf8ff; color: var(--primary); font-weight: bold; border-radius: 3px; }
+        .ext-head span { font-weight: normal; color: #4a5568; }
+        .total { text-align: right; font-weight: bold; color: var(--primary); margin-top: 10px; font-size: 0.95em; }
+        .legend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.85em; color: #4a5568; }
+        .kbd { font-size: 0.8em; color: #718096; text-align: center; margin-top: 14px; }
+        kbd { background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 3px; padding: 0 5px; font-family: inherit; }
+
+        /* maths without an external library */
+        .m { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; white-space: nowrap; }
+        .v { font-family: 'Cambria Math', Cambria, 'Times New Roman', serif; font-style: italic; }
+
+        /* hint card: closed by default, never printed (it is inside .main-content) */
+        .hint-btn { background: #fff; border: 2px solid var(--warn); color: #7b341e; border-radius: 8px; padding: 8px 14px; font-weight: bold; font-size: 1em; cursor: pointer; font-family: inherit; }
+        .hint-btn[aria-expanded="true"] { background: var(--warn); color: #fff; }
+        .hint { background: #fffaf0; border: 2px solid var(--warn); border-radius: 10px; padding: 14px 20px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: center; }
+        .hint[hidden] { display: none; }
+        .hint p { flex: 1 1 260px; max-width: 520px; font-size: 1.35em; font-weight: bold; color: #7b341e; line-height: 1.4; margin: 0; }
+        .hint svg { flex: 0 1 460px; width: 100%; max-width: 460px; height: auto; background: #fff; border-radius: 6px; }
+
+        #print { display: none; }
+
+        @media (max-width: 760px) {
+            header { padding: 10px 14px; } header h1 { font-size: 1.15em; }
+            .main-content { padding: 12px 10px 20px; }
+            .sheets.both { grid-template-columns: 1fr; font-size: 1em; }
+            .sheet { padding: 14px 14px 16px; }
+            .part { grid-template-columns: 2em 1fr auto; }
+            .part .step { grid-column: 2; grid-row: 1; }
+            .part .tx { grid-column: 2 / 4; grid-row: 2; }
+            .part .mk { grid-column: 3; grid-row: 1; }
+            .kbd { display: none; }
+        }
+
+        /* ---------- print: Version A and Version B, one full A4 sheet each ---------- */
+        @page { size: A4; margin: 0; }
+        @media print {
+            body { background: none; display: block; font-size: 12.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            header, .main-content { display: none !important; }
+            #print { display: block; }
+            .page { width: 210mm; height: 296mm; padding: 14mm 16mm 12mm; display: flex; flex-direction: column; overflow: hidden; position: relative; break-after: page; page-break-after: always; }
+            .page:last-child { break-after: auto; page-break-after: auto; }
+            .page .sheet { border: none; box-shadow: none; padding: 0; flex: 1; display: flex; flex-direction: column; font-size: 13.5pt; }
+            .page .sh-title { font-size: 17pt; }
+            .page .parts { flex: 1; justify-content: space-evenly; gap: 0; }
+            .page .ext-wrap { display: flex; flex-direction: column; }
+            .page .ext-wrap .parts { gap: 4mm; margin-bottom: 2mm; }
+            .page .footer { position: absolute; bottom: 5mm; left: 0; right: 0; text-align: center; font-size: 8pt; font-style: italic; color: #666; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📝 Chapter 10 Task</h1>
+        <div class="hdr-tools">
+            <span class="badge">Graded · in class · 25 min · 10 marks</span>
+            <button class="hdr-btn" id="projBtn" type="button" title="Bigger text for the projector">🔍 Projector size</button>
+            <button class="hdr-btn" id="fsBtn" type="button" title="Full screen">⛶ Full screen</button>
+            <button class="hdr-btn" id="printBtn" type="button" title="Print Version A and Version B, one A4 page each">🖨️ Print A + B</button>
+        </div>
+    </header>
+    <div class="main-content"><div class="wrap" id="wrap">
+        <div class="bar">
+            <div class="seg" id="verSeg">
+                <button type="button" data-v="A">Version A</button>
+                <button type="button" data-v="B">Version B</button>
+                <button type="button" data-v="AB" title="Both versions side by side, for one projector">A + B</button>
+            </div>
+            <button class="hint-btn" id="hintBtn" type="button" aria-expanded="false" aria-controls="hint">💡 Hint card (teacher)</button>
+            <div class="legend">Steps: <span class="step u">Understand</span> → <span class="step f">Formulate</span> → <span class="step c">Calculate</span> → <span class="step i">Interpret</span></div>
+        </div>
+        <div class="hint" id="hint" hidden></div>
+        <div class="sheets" id="sheets"></div>
+        <p class="kbd"><kbd>A</kbd> <kbd>B</kbd> version · <kbd>S</kbd> A + B side by side · <kbd>H</kbd> hint card · <kbd>F</kbd> full screen · <kbd>P</kbd> print</p>
+    </div></div>
+    <div id="print"></div>
+
+    <script>
+    /* =====================================================================
+       Chapter 10 Task: questions only. The mark scheme and score record
+       are kept in a separate teacher file, never in this kit.
+       Each part: [label, step, text, marks]. step: u, f, c or i.
+       Text is fixed HTML written here (no user input).
+       ===================================================================== */
+    const v = s => `<span class="v">${s}</span>`;
+    const m = s => `<span class="m">${s}</span>`;
+
+    const VERSIONS = {
+        A: {
+            ctx: `A laundry charges a fixed service fee, and then the same price for every kilogram. Washing 3 kg costs Rp26,000. Washing 5 kg costs Rp38,000. The cost of ${v('x')} kg is ${v('y')} thousand rupiah.`,
+            b: 'Find the price per kilogram.',
+            d: 'Find the cost of washing 8 kg.',
+            e: 'Siti pays Rp50,000. How many kilograms does she wash?',
+            g: `Another laundry uses ${m(v('y') + ' = 7' + v('x') + ' + 4')}. For how many kilograms do the two laundries cost the same?`,
+            h: 'You need to wash 9 kg. Which laundry should you choose? Give a reason with numbers.'
+        },
+        B: {
+            ctx: `A bicycle rental in Kota Lama charges a fixed fee, and then the same price for every hour. Renting for 3 hours costs Rp26,000. Renting for 5 hours costs Rp40,000. The cost of ${v('x')} hours is ${v('y')} thousand rupiah.`,
+            b: 'Find the price per hour.',
+            d: 'Find the cost of renting for 8 hours.',
+            e: 'Andi pays Rp47,000. For how many hours does he rent the bicycle?',
+            g: `Another rental uses ${m(v('y') + ' = 8' + v('x') + ' + 2')}. For how many hours do the two rentals cost the same?`,
+            h: 'You need a bicycle for 9 hours. Which rental should you choose? Give a reason with numbers.'
+        }
+    };
+    function build(V) {
+        const q = VERSIONS[V];
+        return {
+            ctx: q.ctx,
+            core: [
+                ['(a)', 'u', 'Write down which part of the cost stays the same and which part changes.', 1],
+                ['(b)', 'f', q.b, 2],
+                ['(c)', 'f', `Write an equation for ${v('y')} in the form ${m(v('y') + ' = ' + v('mx') + ' + ' + v('c'))}.`, 2],
+                ['(d)', 'c', q.d, 1],
+                ['(e)', 'c', q.e, 1],
+                ['(f)', 'i', `What does the number ${v('c')} in your equation mean for the customer?`, 1]
+            ],
+            ext: [['(g)', 'c', q.g, 1], ['(h)', 'i', q.h, 1]]
+        };
+    }
+    const TITLE = 'Task: Straight Lines in Real Life';
+    const HINT = 'Plot the two points. How much does y change when x goes up by 1?';
+    const STEP = { u: 'Understand', f: 'Formulate', c: 'Calculate', i: 'Interpret' };
+
+    // Self-check: 8 Core marks + 2 Extended marks in both versions.
+    ['A', 'B'].forEach(V => {
+        const q = build(V), s = a => a.reduce((t, p) => t + p[3], 0);
+        if (s(q.core) !== 8 || s(q.ext) !== 2) console.error('Marks do not add up: Version ' + V);
+    });
+
+    /* ---------- rendering ---------- */
+    let ver = 'A';
+    function partHtml(p) {
+        return `<li class="part"><span class="pl">${p[0]}</span><span class="step ${p[1]}">${STEP[p[1]]}</span><span class="tx">${p[2]}</span><span class="mk">[${p[3]}]</span></li>`;
+    }
+    function sheetHtml(V) {
+        const q = build(V);
+        return `<div class="sheet">
+            <div class="sh-head">
+                <div class="sh-title">${TITLE}<small>Grade 9 · Chapter 10 · Meeting 4 · 25 minutes · 10 marks (🟢 Core 8 + 🔵 Extended 2)</small></div>
+                <div class="ver${V === 'B' ? ' b' : ''}">Version ${V}</div>
+            </div>
+            <p class="rules">Work on your own. Write <b>“Task, Version ${V}”</b> at the top of a new page in your exercise book. Copy each part with its step label and show all your working.</p>
+            <div class="ctx">${q.ctx}</div>
+            <ol class="parts">${q.core.map(partHtml).join('')}</ol>
+            <div class="ext-wrap">
+                <div class="ext-head">🔵 Extended <span>(2 marks)</span></div>
+                <ol class="parts">${q.ext.map(partHtml).join('')}</ol>
+            </div>
+            <div class="total">Total: 10 marks</div>
+        </div>`;
+    }
+    function render() {
+        document.querySelectorAll('#verSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === ver));
+        const box = document.getElementById('sheets');
+        box.classList.toggle('both', ver === 'AB');
+        document.getElementById('wrap').classList.toggle('wide', ver === 'AB');
+        box.innerHTML = ver === 'AB' ? sheetHtml('A') + sheetHtml('B') : sheetHtml(ver);
+        document.getElementById('print').innerHTML = ['A', 'B'].map(V =>
+            `<div class="page">${sheetHtml(V)}<div class="footer">Made with ❤️ by Mr Ghozi</div></div>`).join('');
+    }
+    /* ---------- hint card: an empty labelled grid ---------- */
+    function hintGrid() {
+        const X = x => 50 + x * 40, Y = y => 16 + (45 - y) * 7;
+        let g = '';
+        for (let y = 0; y <= 45; y++) g += `<path d="M${X(0)} ${Y(y)}H${X(10)}" stroke="${y % 5 ? '#edf2f7' : '#a0aec0'}"/>` + (y % 5 ? '' : `<text x="43" y="${Y(y) + 4}" text-anchor="end">${y}</text>`);
+        for (let x = 0; x <= 10; x++) g += `<path d="M${X(x)} ${Y(0)}V${Y(45)}" stroke="#a0aec0"/><text x="${X(x)}" y="${Y(0) + 17}" text-anchor="middle">${x}</text>`;
+        return `<svg viewBox="0 0 470 370" role="img" aria-label="Empty grid with x from 0 to 10 and y from 0 to 45" font-size="13" fill="#2d3748">${g}<path d="M${X(0)} ${Y(45)}V${Y(0)}H${X(10)}" fill="none" stroke="#2d3748" stroke-width="2"/>
+            <text x="${X(5)}" y="366" text-anchor="middle" font-size="15" font-weight="bold"><tspan font-style="italic">x</tspan></text><text transform="translate(14 ${Y(22.5)}) rotate(-90)" text-anchor="middle" font-size="15" font-weight="bold"><tspan font-style="italic">y</tspan> (thousand rupiah)</text></svg>`;
+    }
+    document.getElementById('hint').innerHTML = `<p>${HINT}</p>${hintGrid()}`;
+    function toggleHint() {
+        const h = document.getElementById('hint'), b = document.getElementById('hintBtn');
+        h.hidden = !h.hidden; b.setAttribute('aria-expanded', !h.hidden);
+    }
+    document.getElementById('hintBtn').onclick = toggleHint;
+    document.getElementById('verSeg').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        ver = b.dataset.v; render();
+    });
+
+    /* ---------- projector size, full screen, print, keyboard ---------- */
+    const projBtn = document.getElementById('projBtn');
+    function setProj(on) { document.body.classList.toggle('proj', on); projBtn.classList.toggle('on', on); }
+    projBtn.onclick = () => setProj(!document.body.classList.contains('proj'));
+    if (window.innerWidth >= 1280 && window.innerHeight >= 700) setProj(true);
+    function fullScreen() {
+        const d = document;
+        if (d.fullscreenElement) { d.exitFullscreen(); return; }
+        if (d.fullscreenEnabled && d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => window.open(location.href, '_blank'));
+        else window.open(location.href, '_blank');   // inside the kit frame: open on its own
+    }
+    document.getElementById('fsBtn').onclick = fullScreen;
+    document.getElementById('printBtn').onclick = () => window.print();
+    document.addEventListener('keydown', e => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const k = e.key.toLowerCase();
+        if (k === 'a' || k === 'b') { ver = k.toUpperCase(); render(); }
+        else if (k === 's') { ver = 'AB'; render(); }
+        else if (k === 'h') toggleHint();
+        else if (k === 'f') fullScreen();
+        else if (k === 'p') window.print();
+    });
+    render();
+    </script>
+</body>
+</html>

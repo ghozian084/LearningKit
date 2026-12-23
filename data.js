@@ -277,6 +277,34 @@ const LEARNING_KIT_DATA = {
             },
           },
         },
+        {
+          id: 10,
+          slug: "t10-straight-lines-and-quadratic-equations",
+          title: "Straight Lines and Quadratic Equations",
+          sections: {
+            lp: {
+              label: "Lesson Plan",
+              files: [
+                { index: 1, file: "lp.html", title: "Lesson Plan" },
+                { index: 2, file: "guide.html", title: "Chapter 10 Guide (students)" },
+              ],
+            },
+            im: {
+              label: "Interactive Media",
+              files: [
+                { index: 1, file: "im-01.html", title: "Interactive Media 1 Fare Finder (Meeting 1)" },
+                { index: 2, file: "im-02.html", title: "Interactive Media 2 Campus Map (Meeting 2)" },
+                { index: 3, file: "im-03.html", title: "Interactive Media 3 Tile Floor (Meeting 3)" },
+              ],
+            },
+            ws: {
+              label: "Worksheet",
+              files: [
+                { index: 1, file: "ws-01.html", title: "Chapter 10 Task (Meeting 4)" },
+              ],
+            },
+          },
+        },
       ],
     },
     {

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 10 Guide - Straight Lines and Quadratic Equations</title>
+    <style>
+        :root { --primary: #1a365d; --secondary: #2b6cb0; --accent: #ebf8ff; --success: #38a169; --danger: #e53e3e; --warn: #dd6b20; --bg-color: #f7fafc; --border-color: #e2e8f0; --core: #38a169; --ext: #3182ce; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg-color); color: #2d3748; margin: 0; }
+        header { background: var(--primary); color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header h1 { margin: 0; font-size: 1.45em; }
+        .badge { background: var(--secondary); padding: 5px 10px; border-radius: 5px; font-size: 0.9em; }
+        main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 40px; }
+        .module { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 20px 24px; margin-bottom: 22px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .module h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 10px; font-size: 1.25em; }
+        .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .tool { border-radius: 8px; padding: 12px 14px; background: var(--accent); border-left: 5px solid var(--secondary); }
+        .tool b { color: var(--primary); display: block; margin-bottom: 3px; }
+        .tool span { font-size: 0.93em; color: #4a5568; }
+        .legend { margin-top: 12px; font-size: 0.93em; color: #4a5568; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 18px; }
+        .card { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; overflow: hidden; }
+        .card-head { background: var(--primary); color: #fff; padding: 12px 16px; display: flex; gap: 12px; align-items: center; }
+        .card-head .no { background: #fff; color: var(--primary); font-weight: bold; border-radius: 50%; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+        .card-head h3 { margin: 0; font-size: 1.08em; line-height: 1.25; }
+        .card-head small { display: block; opacity: 0.8; font-weight: normal; font-size: 0.85em; margin-top: 2px; }
+        .card-body { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+        .row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: start; font-size: 0.97em; }
+        .row .k { font-weight: bold; color: var(--primary); font-size: 0.9em; padding-top: 2px; }
+        .lane { display: block; margin: 2px 0; }
+        .tbc { color: #a0aec0; font-style: italic; }
+        a.kit-link { color: var(--secondary); font-weight: bold; text-decoration: none; border-bottom: 2px solid var(--accent); }
+        a.kit-link:hover { border-bottom-color: var(--secondary); }
+        .fmt { display: inline-block; align-self: flex-start; background: #faf5ff; color: #553c9a; border: 1px solid #d6bcfa; border-radius: 12px; padding: 2px 10px; font-size: 0.85em; font-weight: bold; }
+        .time { font-size: 0.88em; color: #4a5568; background: #f7fafc; border: 1px solid var(--border-color); border-radius: 4px; padding: 4px 8px; }
+        .home { font-size: 0.9em; color: #4a5568; }
+        .task { background: #fffaf0; border-left: 4px solid var(--warn); padding: 7px 10px; border-radius: 4px; font-size: 0.93em; color: #7b341e; }
+        .card-foot { margin-top: auto; padding-top: 4px; }
+        .qed-btn { display: block; width: 100%; text-align: center; background: var(--secondary); color: #fff; border: none; padding: 11px 16px; border-radius: 6px; font-size: 1em; font-weight: bold; text-decoration: none; }
+        .qed-btn:hover { background: var(--primary); }
+        .qed-btn.off { background: #cbd5e0; color: #4a5568; cursor: not-allowed; }
+        .qed-btn.none { background: transparent; color: #a0aec0; border: 2px dashed #cbd5e0; cursor: default; }
+        footer { text-align: center; color: #718096; font-size: 0.85em; padding: 10px 0 0; }
+        @media (max-width: 700px) {
+            header { padding: 12px 16px; } header h1 { font-size: 1.15em; }
+            main { padding: 16px 12px 30px; }
+            .tools { grid-template-columns: 1fr; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🧭 Chapter 10 Guide: Straight Lines and Quadratic Equations</h1>
+        <span class="badge">Grade 9 · 4 meetings</span>
+    </header>
+
+    <main>
+        <div class="module">
+            <h2>How this chapter works</h2>
+            <div class="tools" id="tools"></div>
+            <p class="legend">Meetings: <b>Start</b> (opening activity) → <b>Practise</b> (book exercises, 🟢 Core first, then 🔵 Extended; in Meeting 3, Extended students go straight to the 🔵 set) → <b>Check</b> (QED pack). Book exercises are practice: you check them yourself and they are not graded.<br>Meeting 4 also has a graded <b>Task</b> (25 min), done in class on your own and marked by the teacher. It is the only graded work in this chapter.<br>There is no chapter test. Chapters 9 and 10 are assessed in the <b>EASE Common Assessment</b>, 25–29 January 2027.</p>
+        </div>
+        <div class="grid" id="meetings"></div>
+        <footer id="book-ref"></footer>
+    </main>
+
+    <script>
+    /* =====================================================================
+       EDIT HERE: everything on this page comes from GUIDE.
+       - core / ext : book exercise numbers, e.g. 'Ex 10.3 Q1a–f'.
+                      Use ['…', '…'] when a meeting has two parts.
+                      Leave '' to show "to be filled".
+       - qed.url    : link to the QED pack. Leave '' to show
+                      "Link will be added by the teacher".
+                      Use qed: null for a meeting with no pack.
+       - opener.kit : number of the Interactive Media file in this topic
+                      (1 = im-01.html). Use null when there is no kit page.
+       - format     : how the book practice runs this meeting (small label
+                      on the card), e.g. 'Mini whiteboards'. '' hides it.
+       - timing     : lesson timing shown on the card, or '' to hide it.
+       - extHome    : true when the Extended numbers are optional at home.
+       - task       : short note for a graded task done in class, or ''.
+       - home       : optional practice at home, or ''.
+       ===================================================================== */
+    const GUIDE = {
+        topicId: 10,          // must match the topic id in data.js
+        book: 'Cambridge IGCSE Mathematics Core and Extended, 3rd edition (Morrison & Hamshaw)',
+        qedHome: 'https://qed.alhazed.my.id',
+        meetings: [
+            {
+                title: 'From fares to y = mx + c', sections: '10.1',
+                opener: { text: 'Fare Finder', kit: 1 },
+                core: 'Ex 10.3 Q1a–f; Ex 10.4 Q1a–d, Q4a–d, Q6a–d, Q8a–c', ext: 'Ex 10.3 Q2a, c, d, e; Ex 10.4 Q7a, b',
+                qed: { label: '10 Q1 Straight lines G9', url: '' },
+                format: 'Paired relay',
+                task: ''
+            },
+            {
+                title: 'Midpoints, special lines and expanding brackets', sections: '10.1 – 10.2',
+                opener: { text: 'Campus Map', kit: 2 },
+                core: ['Ex 10.4 Q9, Q10a–c; Ex 10.7 Q1a, b, c, e (midpoint only)', 'Ex 10.8 Q1a, b, g, h, k'],
+                ext: ['Ex 10.4 Q3a, b, f, h; Ex 10.5 Q3, Q7b', 'Ex 10.8 Q3a, e; Ex 10.9 Q1a, c'],
+                qed: { label: '10 Q2 Midpoints and brackets G9', url: '' },
+                format: 'Spot the mistake + textbook practice',
+                timing: 'Part 1, straight lines: Start 10′ · Learn 10′ · Practise 25′. Part 2, expanding brackets: Learn 10′ · Practise 15′ · Check 10′',
+                task: ''
+            },
+            {
+                title: 'Factorising and quadratic equations', sections: '10.2',
+                opener: { text: 'Tile Floor', kit: 3 },
+                core: 'Ex 10.8 Q3a–c, f; Ex 10.6 Q1a, c, d, g, Q2a–d', ext: 'Ex 10.10 Q1a, c, h, Q2a, g, j; Ex 10.11 Q1a, b; Ex 10.12 Q1a, d, f, g; Practice questions Q10, Q12b(ii)',
+                qed: { label: '10 Q3 Quadratics G9', url: '' },
+                format: 'Spot the mistake + textbook practice',
+                task: ''
+            },
+            {
+                title: 'Modelling lab, Task and review', sections: 'review',
+                opener: { text: 'Cup Stack Lab (no kit page)', kit: null },
+                core: 'Practice questions Q1b, Q5 (any four lines), Q6a, b', ext: 'Practice questions Q9a, Q17a–c',
+                qed: { label: '10 Q4 Chapter 10 review G9', url: '' },
+                format: 'Exam practice',
+                timing: 'Start (lab) 30′ · Task 25′ · Exam practice 15′ · Check and reflect 10′',
+                task: 'Task: Straight Lines in Real Life (graded). In class, 25 minutes, on your own, in your exercise book. 10 marks (Core 8 + Extended 2). Exercise books are collected at the end of the lesson.',
+                home: 'The EASE Practice Paper at the end of the lesson plan is not graded.'
+            }
+        ]
+    };
+    /* ===================================================================== */
+
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function orTbc(s) { if (Array.isArray(s)) s = s.filter(Boolean).join('; '); return s ? esc(s) : '<span class="tbc">to be filled</span>'; }
+    function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+
+    // Inside the kit (iframe) a link goes to the kit's hash route so the menu follows;
+    // opened on its own (new tab / file://) it goes straight to the file next to this one.
+    let inKit = false;
+    try { inKit = window.top !== window.self; } catch (_) { inKit = true; }
+    function kitHref(index) {
+        const file = 'im-' + String(index).padStart(2, '0') + '.html';
+        return inKit ? '../../../index.html#/dm/9/' + GUIDE.topicId + '?type=im&index=' + index : file;
+    }
+
+    document.getElementById('tools').innerHTML = [
+        ['📘 Textbook', 'Main practice, written in your exercise book.'],
+        ['📱 QED', 'Digital practice, exit ticket and review (' + GUIDE.qedHome.replace(/^https?:\/\//, '') + ').'],
+        ['🖥️ This kit', 'Opening activities for the whole class.'],
+        ['📝 Task', 'Graded work in Meeting 4, done in class.']
+    ].map(t => `<div class="tool"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+
+    document.getElementById('meetings').innerHTML = GUIDE.meetings.map((m, i) => {
+        let opener = '—';
+        if (m.opener) {
+            opener = m.opener.kit
+                ? `<a class="kit-link" href="${kitHref(m.opener.kit)}" target="${inKit ? '_top' : '_self'}">▶ ${esc(m.opener.text)}</a>`
+                : esc(m.opener.text);
+        }
+        const book = (m.core === null && m.ext === null) ? '—'
+            : `<span class="lane">🟢 Core: ${orTbc(m.core)}</span><span class="lane">🔵 Extended${m.extHome ? ' (optional, at home)' : ''}: ${orTbc(m.ext)}</span>`;
+        let qed;
+        if (!m.qed) qed = `<span class="qed-btn none">No QED pack</span>`;
+        else if (safeUrl(m.qed.url)) qed = `<a class="qed-btn" href="${esc(safeUrl(m.qed.url))}" target="_blank" rel="noopener noreferrer">📱 ${esc(m.qed.label)}</a>`;
+        else qed = `<span class="qed-btn off">📱 ${esc(m.qed.label)}<small style="display: block; font-weight: normal;">Link will be added by the teacher</small></span>`;
+        return `<div class="card">
+            <div class="card-head"><span class="no">${i + 1}</span><h3>${esc(m.title)}<small>Meeting ${i + 1} · ${esc(m.sections)}</small></h3></div>
+            <div class="card-body">
+                ${m.format ? `<span class="fmt">✏️ ${esc(m.format)}</span>` : ''}
+                ${m.timing ? `<div class="time">⏱️ ${esc(m.timing)}</div>` : ''}
+                <div class="row"><span class="k">Start</span><span>${opener}</span></div>
+                <div class="row"><span class="k">Book</span><span>${book}</span></div>
+                ${m.task ? `<div class="task">📝 ${esc(m.task)}</div>` : ''}
+                ${m.home ? `<div class="row home"><span class="k">At home</span><span>Optional practice. ${esc(m.home)}</span></div>` : ''}
+                <div class="card-foot">${qed}</div>
+            </div>
+        </div>`;
+    }).join('');
+
+    document.getElementById('book-ref').textContent = 'Book: ' + GUIDE.book;
+    </script>
+</body>
+</html>

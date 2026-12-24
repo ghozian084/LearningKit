@@ -269,12 +269,6 @@ const LEARNING_KIT_DATA = {
                 { index: 3, file: "im-03.html", title: "Interactive Media 3 Shade the Venn (Meeting 5)" },
               ],
             },
-            ws: {
-              label: "Worksheet",
-              files: [
-                { index: 1, file: "ws-01.html", title: "Chapter 9 Tasks (Task 1 Meeting 3, Task 2 Meeting 5)" },
-              ],
-            },
           },
         },
         {
@@ -295,12 +289,6 @@ const LEARNING_KIT_DATA = {
                 { index: 1, file: "im-01.html", title: "Interactive Media 1 Fare Finder (Meeting 1)" },
                 { index: 2, file: "im-02.html", title: "Interactive Media 2 Campus Map (Meeting 2)" },
                 { index: 3, file: "im-03.html", title: "Interactive Media 3 Tile Floor (Meeting 3)" },
-              ],
-            },
-            ws: {
-              label: "Worksheet",
-              files: [
-                { index: 1, file: "ws-01.html", title: "Chapter 10 Task (Meeting 4)" },
               ],
             },
           },

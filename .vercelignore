@@ -1,2 +1,6 @@
 # Teacher-only keys and score records: never deploy them
 teacher
+
+# Assessed Tasks (Grade 9, Chapters 9 and 10): kept in the repository, not deployed
+dm/g09/t09-sequences-surds-and-sets/ws-01.html
+dm/g09/t10-straight-lines-and-quadratic-equations/ws-01.html

@@ -164,7 +164,7 @@
         <button class="tool-btn active" id="penBtn" onclick="setMode('pen')">✏️ Pen</button>
         <button class="tool-btn" id="eraserBtn" onclick="setMode('eraser')">🧽 Eraser</button>
         <input type="color" id="colorPicker" class="color-picker" value="#000000" onchange="setColor(this.value)" title="Pen colour">
-        <select id="jump" onchange="jumpMeeting(this.value)" title="Jump to a meeting"><option value="0">📅 Overview</option><option value="1">Meeting 1 · Sequences & nth term</option><option value="2">Meeting 2 · Harder sequences & numbers</option><option value="3">Meeting 3 · Surds & Task 1</option><option value="4">Meeting 4 · Sets & Venn diagrams</option><option value="5">Meeting 5 · Task 2 & review</option></select>
+        <select id="jump" onchange="jumpMeeting(this.value)" title="Jump to a meeting"><option value="0">📅 Overview</option><option value="1">Meeting 1 · Sequences & nth term</option><option value="2">Meeting 2 · Harder sequences & numbers</option><option value="3">Meeting 3 · Surds & Task 1</option><option value="4">Meeting 4 · Sets & Venn diagrams</option><option value="5">Meeting 5 · Test, Task 2 & review</option></select>
         <div class="timer-box"><span>⏱️</span><span id="tmr">--:--</span><button class="tool-btn" onclick="timerStart()" title="Start">▶</button><button class="tool-btn" onclick="timerPause()" title="Pause">⏸</button><button class="tool-btn" onclick="timerReset()" title="Reset">↺</button></div>
         <button class="tool-btn clear-btn" onclick="clearCanvas()">🗑️ Clear Slide</button>
     </div>
@@ -193,9 +193,9 @@
 <tr><td>2 (9.1–9.2)</td><td>Harder sequences, types of number</td><td>compare with $n^2$, $n^3$ · 🔵 differences</td></tr>
 <tr><td>3 (9.3)</td><td>Surds · <strong>Task 1</strong></td><td>🔵 $\sqrt{ab} = \sqrt a \times \sqrt b$</td></tr>
 <tr><td>4 (9.4)</td><td>Sets &amp; Venn diagrams</td><td>$\cup$ or · $\cap$ and · $'$ not</td></tr>
-<tr><td>5 (9.4)</td><td><strong>Task 2</strong> · chapter review</td><td>equation from the total</td></tr></table>
+<tr><td>5 (9.4)</td><td>Short test (not graded) · <strong>Task 2</strong> · review</td><td>show what you can do</td></tr></table>
 <div class="content-box mini"><h3><span class="badge bg-exit">WILT</span> I can…</h3><p>① find and use an $n$th term ② name types of number ③ estimate roots (🔵 simplify surds) ④ read and shade Venn diagrams ⑤ solve a Venn problem with an unknown $x$.</p></div>
-<div class="tip">📅 No chapter test: Chapters 9 and 10 are in <strong>EASE, 25–29 January</strong>.</div>
+<div class="tip">📅 No graded chapter test: Chapters 9 and 10 are in <strong>EASE, 25–29 January</strong>.</div>
                     </div>
                     <div class="col-write"><div class="write-label">Notes</div></div>
                 </div>
@@ -715,31 +715,30 @@
                 </div>
             </div>
         </div>
-        <div class="slide" data-meeting="5">
+        <div class="slide" data-meeting="5" data-timer="25">
             <canvas class="drawing-board"></canvas>
             <div class="content-layer">
-                <h2 class="header-title">Meeting 5 · <span class="p-lec tag">Lecture</span> Period 1 · Shade the Venn, then Recap</h2>
+                <h2 class="header-title">Meeting 5 · <span class="p-rev tag">Review</span> Short Test (not graded)</h2>
                 <div class="two-column">
                     <div class="col" style="flex: 1.25;">
-<div class="content-box"><h3><span class="badge bg-hook">8 min</span> 🎯 Interactive Media 3: Shade the Venn</h3><p>Predict first, then check. Who can get five correct in a row?</p></div>
-<div class="rule"><h3>Recap: Venn word problems</h3><ul class="checklist"><li class="step">① Draw the diagram. Put $x$ in the centre.</li><li class="step">② "Only" parts: the set total <strong>minus</strong> $x$.</li><li class="step">③ Put "neither" outside.</li><li class="step">④ All regions add up to the total → solve the equation.</li><li class="step">⑤ Check: add your numbers again.</li></ul></div>
+<div class="rule orange"><h3><span class="badge bg-exit">Short test</span> On paper · 25 min</h3><ul class="checklist"><li>Sit in your new seat. Your teacher gives you the printed test.</li><li>Work on your own.</li><li>Your teacher cannot help you with the method.</li><li>It does <strong>not</strong> count towards your grade: just show what you can do.</li></ul></div>
+<div class="slide-timer" data-min="25">25:00</div>
                     </div>
-                    <div class="col-write"><div class="write-label">Recap</div></div>
+                    <div class="col-write"><div class="write-label">Notices</div></div>
                 </div>
             </div>
         </div>
-        <div class="slide" data-meeting="5">
+        <div class="slide" data-meeting="5" data-timer="10">
             <canvas class="drawing-board"></canvas>
             <div class="content-layer">
-                <h2 class="header-title">Meeting 5 · <span class="p-wedo tag">We Do</span> One Problem Before the Task</h2>
+                <h2 class="header-title">Meeting 5 · <span class="p-wedo tag">We Do</span> Break: Shade the Venn</h2>
                 <div class="two-column">
                     <div class="col" style="flex: 1.25;">
-<div class="question">25 people: 14 drink tea, 12 drink coffee, 3 drink neither. Find $x$, the number who drink both.</div>
-<div style="display: flex; gap: 16px; align-items: center;"><div class="step"><svg viewBox="0 0 300 160" style="width: 290px; height: 154px; flex-shrink: 0;"><rect x="2" y="2" width="296" height="156" fill="#fff"/><rect x="2" y="2" width="296" height="156" fill="none" stroke="#2d3748" stroke-width="2"/><circle cx="115" cy="85" r="55" fill="none" stroke="#2b6cb0" stroke-width="2.5"/><circle cx="185" cy="85" r="55" fill="none" stroke="#dd6b20" stroke-width="2.5"/><text x="60" y="30" font-size="17" font-weight="bold" fill="#2b6cb0" text-anchor="middle">T</text><text x="240" y="30" font-size="17" font-weight="bold" fill="#dd6b20" text-anchor="middle">C</text><text x="284" y="24" font-size="15" text-anchor="middle">𝒰</text><text x="88" y="91" font-size="16" font-weight="bold" text-anchor="middle">14 − x</text><text x="150" y="91" font-size="16" font-weight="bold" text-anchor="middle">x</text><text x="212" y="91" font-size="16" font-weight="bold" text-anchor="middle">12 − x</text><text x="38" y="146" font-size="16" font-weight="bold" text-anchor="middle">3</text></svg></div><div style="flex: 1;"><div class="steps"><div class="stepl step"><span class="n">Equation</span><div>$14 + 12 - x + 3 = 25$</div></div><div class="stepl step"><span class="n">Solve</span><div>$29 - x = 25 \Rightarrow $ <span class="final">$x = 4$</span></div></div><div class="stepl step"><span class="n">Check</span><div>$10 + 4 + 8 + 3 = 25$ ✔</div></div></div>
-</div></div>
-
+<div class="content-box"><h3><span class="badge bg-hook">10 min</span> 🎯 Interactive Media 3</h3><p>Open <strong>Kit → Interactive Media → Shade the Venn</strong>.</p></div>
+<div class="rule"><ul class="checklist"><li>Predict first, then check.</li><li>🟢 Two sets first. 🔵 One three-set diagram to finish.</li><li>Who can get five correct in a row?</li></ul></div>
+<div class="slide-timer" data-min="10">10:00</div>
                     </div>
-                    <div class="col-write"><div class="write-label">Student Working</div></div>
+                    <div class="col-write"><div class="write-label">Our Predictions</div></div>
                 </div>
             </div>
         </div>
@@ -751,7 +750,7 @@
                     <div class="col" style="flex: 1.25;">
                         <div class="rule green">
                             <h3><span class="badge bg-activity">Task 2</span> Independent practice · 25 min</h3>
-                            <ul class="checklist"><li>Your teacher opens <strong>Kit → Worksheet → Chapter 9 Tasks → Task 2</strong>.</li><li>Check your version: <strong>A</strong> or <strong>B</strong>. Write it at the top of a new page.</li><li>Work on your own. Copy the step labels and show all your working.</li><li>🟢 (a)–(f) first (8 marks), then 🔵 (g)–(h) (2 marks).</li><li>Hand in your exercise book at the end of Period 1.</li></ul>
+                            <ul class="checklist"><li>Your teacher opens <strong>Kit → Worksheet → Chapter 9 Tasks → Task 2</strong>.</li><li>Check your version: <strong>A</strong> or <strong>B</strong>. Write it at the top of a new page.</li><li>Work on your own. Copy the step labels and show all your working.</li><li>🟢 (a)–(f) first (8 marks), then 🔵 (g)–(h) (2 marks).</li><li>Hand in your exercise book when the time is over.</li></ul>
                         </div>
                         <div class="slide-timer" data-min="25">25:00</div>
                     </div>
@@ -765,52 +764,9 @@
                 <h2 class="header-title">Meeting 5 · <span class="p-rev tag">Review</span> QED Pack Q5</h2>
                 <div class="two-column">
                     <div class="col" style="flex: 1.25;">
-<div class="rule purple"><h3><span class="badge bg-exit">QED</span> Check · 15 min</h3><ul class="checklist"><li>Open <strong>Kit → Lesson Plan → Chapter 9 Guide → Meeting 5 → QED Pack Q5</strong>.</li><li>Work on your own.</li><li>Period 2 is a chapter review. It is <strong>not graded</strong>.</li></ul></div><div class="slide-timer" data-min="15">15:00</div>
+<div class="rule purple"><h3><span class="badge bg-exit">QED</span> Check · 15 min</h3><ul class="checklist"><li>Open <strong>Kit → Lesson Plan → Chapter 9 Guide → Meeting 5 → QED Pack Q5</strong>.</li><li>Work on your own.</li><li>Chapter review. Not finished? Do the rest at home. Optional practice for <strong>EASE (25–29 January)</strong> is in the Chapter 9 Guide.</li></ul></div><div class="slide-timer" data-min="15">15:00</div>
                     </div>
                     <div class="col-write"><div class="write-label">Common Mistakes</div></div>
-                </div>
-            </div>
-        </div>
-        <div class="slide" data-meeting="5">
-            <canvas class="drawing-board"></canvas>
-            <div class="content-layer">
-                <h2 class="header-title">Meeting 5 · <span class="p-rev tag">Review</span> Common Mistakes: Fix Them!</h2>
-                <div class="two-column">
-                    <div class="col" style="flex: 1.25;">
-<div class="content-box"><p>🔎 Every line is <strong>wrong</strong>. What is the correct version? Then fix the mistakes from our QED results.</p></div>
-<table class="tbl"><tr><th>❌ Wrong</th><th>✔ Correct</th></tr><tr><td style="width: 45%;">$4, 9, 14, 19, \dots$ → $n + 5$</td><td class="step answer">$5n - 1$: the difference multiplies $n$</td></tr><tr><td style="width: 45%;">$n^2$ when $n = 5$ is $10$</td><td class="step answer">$5 \times 5 = 25$</td></tr><tr><td style="width: 45%;">$\sqrt{36 + 64} = 6 + 8 = 14$</td><td class="step answer">$\sqrt{100} = 10$: add first</td></tr><tr><td style="width: 45%;">$\sqrt{40}$ is between 5 and 6</td><td class="step answer">$36 < 40 < 49$: between 6 and 7</td></tr><tr><td style="width: 45%;">$n(A)$ means "A only" </td><td class="step answer">$n(A)$ = "A only" + "both" </td></tr><tr><td style="width: 45%;">$A \cup B$ means "in both" </td><td class="step answer">$\cup$ is <strong>or</strong>; $\cap$ is <strong>and</strong></td></tr></table>
-                    </div>
-                    <div class="col-write"><div class="write-label">From Our QED Results</div></div>
-                </div>
-            </div>
-        </div>
-        <div class="slide" data-meeting="5" data-timer="10">
-            <canvas class="drawing-board"></canvas>
-            <div class="content-layer">
-                <h2 class="header-title">Meeting 5 · <span class="p-youdo tag">You Do</span> Textbook Practice</h2>
-                <div class="two-column">
-                    <div class="col" style="flex: 1.25;">
-                        <div class="rule green">
-                            <h3><span class="badge bg-activity">Textbook</span> Independent practice · 10 min</h3>
-                            <ul class="checklist"><li>🟢 <strong>Core:</strong> Ex 9.12 Q3, Q5</li><li>🔵 <strong>Extended:</strong> Ex 9.12 Q8</li><li>Mixed practice: not graded. Check your own answers.</li></ul>
-                        </div>
-                        <div class="slide-timer" data-min="10">10:00</div>
-                    </div>
-                    <div class="col-write"><div class="write-label">Questions &amp; Help</div></div>
-                </div>
-            </div>
-        </div>
-        <div class="slide" data-meeting="5" data-timer="5">
-            <canvas class="drawing-board"></canvas>
-            <div class="content-layer">
-                <h2 class="header-title">Meeting 5 · <span class="p-rev tag">Review</span> Reflection and EASE</h2>
-                <div class="two-column">
-                    <div class="col" style="flex: 1.25;">
-<div class="rule green"><h3><span class="badge bg-exit">5 min</span> Look back at Chapter 9</h3><ul class="checklist"><li>Fist to five: how interesting was this chapter (1–5)?</li><li>Write <strong>one topic</strong> you will revise: sequences · types of number · surds · sets.</li></ul></div>
-<div class="content-box"><h3>📅 EASE Common Assessment: 25–29 January</h3><p>Chapters 9 and 10. Practice at home is optional: see the <strong>Chapter 9 Guide</strong> and the <strong>EASE Practice Paper</strong>.</p></div>
-<div class="slide-timer" data-min="5">05:00</div>
-                    </div>
-                    <div class="col-write"><div class="write-label">My Revision Topic</div></div>
                 </div>
             </div>
         </div>

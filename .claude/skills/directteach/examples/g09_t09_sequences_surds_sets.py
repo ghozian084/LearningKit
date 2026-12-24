@@ -10,10 +10,10 @@ from directteach import Board, S
 DIR = os.path.join(REPO, 'dm/g09/t09-sequences-surds-and-sets')
 with open(os.path.join(DIR, 'lp.html'), encoding='utf-8') as f:
     EX = {int(k): (c, e) for k, c, e in re.findall(r"^\s+(\d): \{ core: '([^']*)', ext: '([^']*)' \}", f.read(), re.M)}
-assert sorted(EX) == [1, 2, 3, 4, 5]
+assert sorted(EX) == [1, 2, 3, 4]   # Meeting 5 has no textbook exercises in class
 
 b = Board('Board 1 - Sequences, Surds and Sets (Direct Teaching)',
-          ['Overview', 'Sequences & nth term', 'Harder sequences & numbers', 'Surds & Task 1', 'Sets & Venn diagrams', 'Task 2 & review'])
+          ['Overview', 'Sequences & nth term', 'Harder sequences & numbers', 'Surds & Task 1', 'Sets & Venn diagrams', 'Test, Task 2 & review'])
 
 def steps(*rows): return '<div class="steps">' + ''.join(S(a, t) for a, t in rows) + '</div>\n'
 def q(t, step=False): return '<div class="question%s">%s</div>\n' % (' step' if step else '', t)
@@ -59,9 +59,9 @@ b.raw(0, '🗺️ Chapter Roadmap &amp; Success Criteria', r"""<table class="tbl
 <tr><td>2 (9.1–9.2)</td><td>Harder sequences, types of number</td><td>compare with $n^2$, $n^3$ · 🔵 differences</td></tr>
 <tr><td>3 (9.3)</td><td>Surds · <strong>Task 1</strong></td><td>🔵 $\sqrt{ab} = \sqrt a \times \sqrt b$</td></tr>
 <tr><td>4 (9.4)</td><td>Sets &amp; Venn diagrams</td><td>$\cup$ or · $\cap$ and · $'$ not</td></tr>
-<tr><td>5 (9.4)</td><td><strong>Task 2</strong> · chapter review</td><td>equation from the total</td></tr></table>
+<tr><td>5 (9.4)</td><td>Short test (not graded) · <strong>Task 2</strong> · review</td><td>show what you can do</td></tr></table>
 <div class="content-box mini"><h3><span class="badge bg-exit">WILT</span> I can…</h3><p>① find and use an $n$th term ② name types of number ③ estimate roots (🔵 simplify surds) ④ read and shade Venn diagrams ⑤ solve a Venn problem with an unknown $x$.</p></div>
-<div class="tip">📅 No chapter test: Chapters 9 and 10 are in <strong>EASE, 25–29 January</strong>.</div>""")
+<div class="tip">📅 No graded chapter test: Chapters 9 and 10 are in <strong>EASE, 25–29 January</strong>.</div>""")
 
 # ================= MEETING 1 =================
 b.slide(1, 'lec', 'The Stupas of Borobudur', r"""<div class="content-box"><h3><span class="badge bg-hook">Hook</span> 🛕</h3><p>The three circular terraces have <strong>32, 24, 16</strong> stupas. What is the rule? How many would a fourth terrace have?</p></div>
@@ -199,27 +199,13 @@ book(4, 30, [r"""Draw the Venn diagram first, then answer.""", r"""Word problem:
 qed(4, 15, 'For each word problem, check that all regions add up to the total.')
 
 # ================= MEETING 5 =================
-b.slide(5, 'lec', 'Period 1 · Shade the Venn, then Recap', r"""<div class="content-box"><h3><span class="badge bg-hook">8 min</span> 🎯 Interactive Media 3: Shade the Venn</h3><p>Predict first, then check. Who can get five correct in a row?</p></div>
-<div class="rule"><h3>Recap: Venn word problems</h3><ul class="checklist"><li class="step">① Draw the diagram. Put $x$ in the centre.</li><li class="step">② "Only" parts: the set total <strong>minus</strong> $x$.</li><li class="step">③ Put "neither" outside.</li><li class="step">④ All regions add up to the total → solve the equation.</li><li class="step">⑤ Check: add your numbers again.</li></ul></div>""", 'Recap')
-b.slide(5, 'wedo', 'One Problem Before the Task', q(r"""25 people: 14 drink tea, 12 drink coffee, 3 drink neither. Find $x$, the number who drink both.""") + ROW % (
-    '<div class="step">' + venn(('14 − x', 'x', '12 − x', '3'), 290, ('T', 'C')) + '</div>', steps(
-    ('Equation', r"""$14 + 12 - x + 3 = 25$"""),
-    ('Solve', r"""$29 - x = 25 \Rightarrow $ """ + fin('$x = 4$')),
-    ('Check', r"""$10 + 4 + 8 + 3 = 25$ ✔"""))), 'Student Working')
-task(5, 2, 'Hand in your exercise book at the end of Period 1.')
-qed(5, 15, 'Period 2 is a chapter review. It is <strong>not graded</strong>.')
-FIX = [(r"""$4, 9, 14, 19, \dots$ → $n + 5$""", r"""$5n - 1$: the difference multiplies $n$"""),
-       (r"""$n^2$ when $n = 5$ is $10$""", r"""$5 \times 5 = 25$"""),
-       (r"""$\sqrt{36 + 64} = 6 + 8 = 14$""", r"""$\sqrt{100} = 10$: add first"""),
-       (r"""$\sqrt{40}$ is between 5 and 6""", r"""$36 < 40 < 49$: between 6 and 7"""),
-       (r"""$n(A)$ means "A only" """, r"""$n(A)$ = "A only" + "both" """),
-       (r"""$A \cup B$ means "in both" """, r"""$\cup$ is <strong>or</strong>; $\cap$ is <strong>and</strong>""")]
-b.slide(5, 'rev', 'Common Mistakes: Fix Them!', r"""<div class="content-box"><p>🔎 Every line is <strong>wrong</strong>. What is the correct version? Then fix the mistakes from our QED results.</p></div>
-<table class="tbl"><tr><th>❌ Wrong</th><th>✔ Correct</th></tr>""" + ''.join('<tr><td style="width: 45%%;">%s</td><td class="step answer">%s</td></tr>' % x for x in FIX) + '</table>', 'From Our QED Results')
-book(5, 10, [r"""Mixed practice: not graded. Check your own answers."""], 'Extended')
-b.slide(5, 'rev', 'Reflection and EASE', r"""<div class="rule green"><h3><span class="badge bg-exit">5 min</span> Look back at Chapter 9</h3><ul class="checklist"><li>Fist to five: how interesting was this chapter (1–5)?</li><li>Write <strong>one topic</strong> you will revise: sequences · types of number · surds · sets.</li></ul></div>
-<div class="content-box"><h3>📅 EASE Common Assessment: 25–29 January</h3><p>Chapters 9 and 10. Practice at home is optional: see the <strong>Chapter 9 Guide</strong> and the <strong>EASE Practice Paper</strong>.</p></div>
-<div class="slide-timer" data-min="5">05:00</div>""", 'My Revision Topic', 5)
+b.slide(5, 'rev', 'Short Test (not graded)', r"""<div class="rule orange"><h3><span class="badge bg-exit">Short test</span> On paper · 25 min</h3><ul class="checklist"><li>Sit in your new seat. Your teacher gives you the printed test.</li><li>Work on your own.</li><li>Your teacher cannot help you with the method.</li><li>It does <strong>not</strong> count towards your grade: just show what you can do.</li></ul></div>
+<div class="slide-timer" data-min="25">25:00</div>""", 'Notices', 25)
+b.slide(5, 'wedo', 'Break: Shade the Venn', r"""<div class="content-box"><h3><span class="badge bg-hook">10 min</span> 🎯 Interactive Media 3</h3><p>Open <strong>Kit → Interactive Media → Shade the Venn</strong>.</p></div>
+<div class="rule"><ul class="checklist"><li>Predict first, then check.</li><li>🟢 Two sets first. 🔵 One three-set diagram to finish.</li><li>Who can get five correct in a row?</li></ul></div>
+<div class="slide-timer" data-min="10">10:00</div>""", 'Our Predictions', 10)
+task(5, 2, 'Hand in your exercise book when the time is over.')
+qed(5, 15, 'Chapter review. Not finished? Do the rest at home. Optional practice for <strong>EASE (25–29 January)</strong> is in the Chapter 9 Guide.')
 
 out = os.path.join(DIR, 'bd-01.html')
 print('slides', b.build(out), '->', out)

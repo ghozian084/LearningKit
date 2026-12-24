@@ -60,7 +60,7 @@
         <div class="module">
             <h2>How this chapter works</h2>
             <div class="tools" id="tools"></div>
-            <p class="legend">Meetings: <b>Start</b> (opening activity) → <b>Practise</b> (book exercises, 🟢 Core first, then 🔵 Extended; in Meeting 3, Extended students start with surds) → <b>Check</b> (QED pack). Book exercises are practice: you check them yourself and they are not graded.<br>Meetings 3 and 5 also have a graded <b>Task</b> (25 min), done in class on your own and marked by the teacher. The second half of Meeting 5 is a review and is not graded.<br>There is no chapter test. Chapters 9 and 10 are assessed in the <b>EASE Common Assessment</b>, 25–29 January 2027.</p>
+            <p class="legend">Meetings 1 to 4: <b>Start</b> (opening activity) → <b>Practise</b> (book exercises, 🟢 Core first, then 🔵 Extended; in Meeting 3, Extended students start with surds) → <b>Check</b> (QED pack). Book exercises are practice: you check them yourself and they are not graded.<br>Meetings 3 and 5 also have a graded <b>Task</b> (25 min), done in class on your own and marked by the teacher. Meeting 5 also has a <b>short test on paper. It does not count towards your grade</b>: just show what you can do.<br>There is no graded chapter test. Chapters 9 and 10 are assessed in the <b>EASE Common Assessment</b>, 25–29 January 2027.</p>
         </div>
         <div class="grid" id="meetings"></div>
         <footer id="book-ref"></footer>
@@ -78,6 +78,9 @@
        - format     : how the book practice runs this meeting (small label
                       on the card), e.g. 'Mini whiteboards'. '' hides it.
        - timing     : lesson timing shown on the card, or '' to hide it.
+       - opener.label : word shown in place of 'Start', e.g. 'Break' (optional).
+       - test       : short note for a test that is not graded, or leave it out.
+                      Use core: null and ext: null when there is no book work.
        - extHome    : true when the Extended numbers are optional at home.
        - task       : short note for a graded task done in class, or ''.
        - home       : optional practice at home, or ''.
@@ -122,14 +125,15 @@
                 task: ''
             },
             {
-                title: 'Sets (continued) and chapter review', sections: '9.4 + review',
-                opener: { text: 'Shade the Venn', kit: 3 },
-                core: 'Ex 9.12 Q3, Q5', ext: 'Ex 9.12 Q8',
+                title: 'Short test, Task 2 and chapter review', sections: '9.4 + review',
+                opener: { label: 'Break', text: 'Shade the Venn', kit: 3 },
+                core: null, ext: null,
                 qed: { label: 'QED Pack Q5', url: 'https://qed.alhazed.my.id/latihan/PnjlBwCSqzhJPOyeCECA' },
-                format: 'Mixed practice',
-                timing: 'Period 1: Start 8′ · Recap 7′ · Task 25′. Period 2 (review, not graded): Check 15′ · Reteach 10′ · Mixed practice 10′ · Reflect 5′',
-                task: 'Task 2: Sets (graded). In class, 25 minutes, on your own, in your exercise book. 10 marks (Core 8 + Extended 2). Exercise books are collected at the end of Period 1.',
-                home: 'Core: Practice questions Q9, Q10, Q14, Q16. Extended: Practice questions Q6, Q8, Q15, Q18. The EASE Practice Paper at the end of the lesson plan is also optional.'
+                format: 'Short test + Task 2',
+                timing: 'Period 1: Set-up 5′ · Short test 25′ · Break 10′. Period 2: Task 25′ · Check 15′',
+                test: 'On paper, 25 minutes, on your own. It does not count towards your grade. Your teacher gives you the printed test.',
+                task: 'Task 2: Sets (graded). In class, 25 minutes, on your own, in your exercise book. 10 marks (Core 8 + Extended 2). Exercise books are collected at the end of the Task.',
+                home: 'Core: Ex 9.12 Q3, Q5; Practice questions Q9, Q10, Q14, Q16. Extended: Ex 9.12 Q8; Practice questions Q6, Q8, Q15, Q18. The EASE Practice Paper at the end of the lesson plan is also optional. If you do not finish QED Pack Q5 in class, finish it at home.'
             }
         ]
     };
@@ -162,7 +166,7 @@
                 ? `<a class="kit-link" href="${kitHref(m.opener.kit)}" target="${inKit ? '_top' : '_self'}">▶ ${esc(m.opener.text)}</a>`
                 : esc(m.opener.text);
         }
-        const book = (m.core === null && m.ext === null) ? '—'
+        const book = (m.core === null && m.ext === null) ? 'No book exercises in class'
             : `<span class="lane">🟢 Core: ${orTbc(m.core)}</span><span class="lane">🔵 Extended${m.extHome ? ' (optional, at home)' : ''}: ${orTbc(m.ext)}</span>`;
         let qed;
         if (!m.qed) qed = `<span class="qed-btn none">No QED pack</span>`;
@@ -173,7 +177,8 @@
             <div class="card-body">
                 ${m.format ? `<span class="fmt">✏️ ${esc(m.format)}</span>` : ''}
                 ${m.timing ? `<div class="time">⏱️ ${esc(m.timing)}</div>` : ''}
-                <div class="row"><span class="k">Start</span><span>${opener}</span></div>
+                ${m.test ? `<div class="row"><span class="k">Short test</span><span>${esc(m.test)}</span></div>` : ''}
+                <div class="row"><span class="k">${esc((m.opener && m.opener.label) || 'Start')}</span><span>${opener}</span></div>
                 <div class="row"><span class="k">Book</span><span>${book}</span></div>
                 ${m.task ? `<div class="task">📝 ${esc(m.task)}</div>` : ''}
                 ${m.home ? `<div class="row home"><span class="k">At home</span><span>Optional practice. ${esc(m.home)}</span></div>` : ''}

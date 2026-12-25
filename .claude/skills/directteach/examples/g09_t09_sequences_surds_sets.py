@@ -24,7 +24,7 @@ def qed(m, mins, note):
     b.slide(m, 'rev', 'QED Pack Q%d' % m, r"""<div class="rule purple"><h3><span class="badge bg-exit">QED</span> Check · %d min</h3><ul class="checklist"><li>Open <strong>Kit → Lesson Plan → Chapter 9 Guide → Meeting %d → QED Pack Q%d</strong>.</li><li>Work on your own.</li><li>%s</li></ul></div><div class="slide-timer" data-min="%d">%02d:00</div>""" % (mins, m, m, note, mins, mins), 'Common Mistakes', mins)
 def task(m, k, books):
     b.slide(m, 'youdo', 'Task %d (graded)' % k, Board.youdo('Task %d' % k, 25, [
-        r"""Your teacher opens <strong>Kit → Worksheet → Chapter 9 Tasks → Task %d</strong>.""" % k,
+        r"""Your teacher gives or shows you the questions for <strong>Task %d</strong>.""" % k,
         r"""Check your version: <strong>A</strong> or <strong>B</strong>. Write it at the top of a new page.""",
         r"""Work on your own. Copy the step labels and show all your working.""",
         r"""🟢 (a)–(f) first (8 marks), then 🔵 (g)–(h) (2 marks).""", books]), 'Notices', 25)

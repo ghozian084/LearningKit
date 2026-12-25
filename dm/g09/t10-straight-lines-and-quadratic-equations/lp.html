@@ -47,6 +47,7 @@
         /* Print Styles */
         @page { size: A4; margin: 12mm; margin-bottom: 20mm; }
         @media print {
+            a[href*="/latihan/"] { white-space: nowrap; font-size: 0.85em; } /* keep each QED link on one line */
             body { padding: 0; font-size: 9.5pt; }
             .print-btn { display: none !important; }
             .page-break { page-break-before: always; }
@@ -198,6 +199,7 @@
     </ul>
     <p style="font-size: 0.9em;"><strong>Lesson pattern:</strong> E1 + E2 opening activity → E3 key points → E4 textbook practice, 🟢 Core then 🔵 Extended → E5 QED pack. Meetings 1 and 3: 15 + 10 + 40 + 15 min. Meeting 2 (two topics): 10 + 10 + 25 + 10 + 15 + 10 min.</p>
     <p style="font-size: 0.9em;"><strong>Meeting 4 (with the Task):</strong> lab 30 min, <span class="task-tag">TASK</span> 25 min, exam practice 15 min, QED and reflection 10 min. The Task is done individually in the exercise book and marked by the teacher. Textbook exercises are practice (self-checked, not graded). Exercise numbers and QED links are kept in one place (<code>LP_CONFIG</code> at the bottom of this file) and appear automatically below.</p>
+    <p style="font-size: 0.9em;"><strong>🧰 Board:</strong> <strong>Kit → Board → Board 1 (Direct Teaching)</strong> has slides for all four meetings (Lecture → I Do → We Do → You Do), with hidden answers and timers.</p>
     <p style="font-size: 0.9em;"><strong>Assessment:</strong> there is no separate chapter test. The Task in Meeting 4 is the only graded work in this chapter. Chapters 9 and 10 are assessed in the EASE Common Assessment, 25–29 January 2027.</p>
 
     <!-- ==========================================
